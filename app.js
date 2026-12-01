@@ -355,8 +355,8 @@ const CONTENT = {
 { id: 'tool-teacher-note', title_ar: 'مولّد مذكرة أستاذ', title_en: 'Lesson Plan Generator',
   desc_ar: 'أنشئ مذكرة تحضير دروس منظمة وجاهزة للأساتذة.', desc_en: 'Create organized, ready lesson-preparation notes for teachers.',
   url: 'tools/lesson-plan-generator/', icon: ICONS.teacherNoteApp, family: 'edu', tier: 'pro' },
-    { id: 'tool-id-card', title_ar: 'مولّد بطاقات الهوية', title_en: 'ID Card Generator',
-      desc_ar: 'أنشئ بطاقة هوية احترافية بوجهين، بعدة ثيمات ورمز QR حقيقي — يتطلب تسجيل الدخول.', desc_en: 'Generate a professional two-sided ID card with multiple themes and a real QR code — requires login.',
+    { id: 'tool-id-card', title_ar: 'مولّد بطاقات الأعمال', title_en: 'Business Card Maker',
+      desc_ar: 'صمّم بطاقة أعمال (بطاقة زيارة) احترافية بوجهين من 30 تصميمًا جاهزًا مع رمز QR، وحمّلها PNG أو PDF أو اطبعها.', desc_en: 'Design a professional two-sided business card from 30 ready designs with a QR code, then download it as PNG or PDF or print it.',
       url: 'tools/id-cards/', icon: ICONS.idCardApp, family: 'admin', tier: 'pro' },
     { id: 'tool-attendance-payroll', title_ar: 'إدارة الحضور والرواتب', title_en: 'Attendance & Payroll Manager',
       desc_ar: 'نظام متكامل لإدارة المصالح والمناصب والموظفين — يتطلب تسجيل الدخول.', desc_en: 'A complete system for managing departments, positions, and employees — requires login.',
@@ -464,7 +464,7 @@ const CONTENT = {
       desc_ar: 'ملخص مجاني في 32 صفحة لكل دروس الرياضيات للسنة الرابعة متوسط في 6 أبواب: الأعداد والجذور، الحساب الحرفي والمعادلات، الدوال، الإحصاء والاحتمالات، الهندسة المستوية وهندسة الفضاء — تعاريف وطرق وأمثلة محلولة ونصائح للنجاح في الشهادة. اقرأه أو حمّله PDF.',
       desc_en: 'A free 32-page summary of all 4th-year middle-school maths for the BEM exam in 6 parts: numbers and roots, algebra and equations, functions, statistics and probability, plane and solid geometry — definitions, methods, worked examples and exam tips. Read it or download the PDF.',
       url: 'books/bem-math/', icon: ICONS.numbersApp, badge: 'مجاني', badge_en: 'Free' },
-    // English books: bookLang 'en' → shown under the "Eng" filter of books.html (books.html?books=eng)
+    // English books: bookLang 'en' → shown on merabti.com/Eng-books (the "Eng" filter of the books page)
     { id: 'book-eng-cells-kingdom', bookLang: 'en', title_ar: 'Cells Kingdom — مملكة الخلايا بالإنجليزية', title_en: 'Cells Kingdom — Excel as You’ve Never Known It Before',
       desc_ar: 'النسخة الإنجليزية الكاملة من «مملكة الخلايا» في جزء واحد: كتاب PDF في 350 صفحة، 23 فصلًا من الأساسيات إلى الجداول المحورية وPower Query والماكرو. اقرأ أول 20 صفحة مجانًا واطلب الكتاب.',
       desc_en: 'The complete English edition of Cells Kingdom in one volume: a 350-page PDF book, 23 chapters from the basics to PivotTables, Power Query and macros. Read the first 20 pages free and order the book.',
@@ -474,11 +474,13 @@ const CONTENT = {
       desc_en: 'A 234-page PDF book to learn Excel VBA from scratch: 12 chapters, code explained line by line and 6 complete projects. Read the first 20 pages free and order the book.',
       url: 'books/eng-vba/', icon: ICONS.excelApp, badge: 'جديد', badge_en: 'New' },
     { id: 'book-eng-encyclopedia', bookLang: 'en', title_ar: 'Encyclopedia of Excel Functions — النسخة الإنجليزية', title_en: 'Encyclopedia of Excel Functions — 495 Functions',
-      desc_ar: 'موسوعة دوال إكسل بالإنجليزية: 495 دالة، لكل دالة شرح ومثال على شكل ورقة إكسل.',
-      desc_en: 'The Excel functions encyclopedia in English: 495 functions, each explained with a worked example on an Excel sheet.',
+      desc_ar: 'موسوعة دوال إكسل بالإنجليزية: كتاب PDF في 499 صفحة و14 فصلًا، 495 دالة لكل منها شرح وأمثلة على شكل ورقة إكسل، مع مشاريع وتمارين. اقرأ الفصل الأول مجانًا واطلب الكتاب.',
+      desc_en: 'The Excel functions encyclopedia in English: a 499-page PDF book in 14 chapters, 495 functions each explained with worked examples on an Excel sheet, plus projects and exercises. Read the first chapter free and order the book.',
       url: 'books/eng-encyclopedia/', icon: ICONS.excelApp, badge: 'جديد', badge_en: 'New' },
     { id: 'book-eng-excel-shortcuts', bookLang: 'en', title_ar: 'The Mouse Got Eaten by the Cat', title_en: 'The Mouse Got Eaten by the Cat — All Excel Shortcuts',
-      desc_ar: '', desc_en: '', cover: 'images/eng-covers/excel-shortcuts.jpg', icon: ICONS.excelApp, comingSoon: true, soon: true },
+      desc_ar: 'النسخة الإنجليزية من «الفأرة أكلها القط»: كتاب PDF في 132 صفحة، أكثر من 150 اختصارًا في 11 فصلًا، كل اختصار على ورقة إكسل قبل وبعد، مع أمثلة من الواقع وتحديات وبطاقة ملخص. اقرأ أول 20 صفحة مجانًا واطلب الكتاب.',
+      desc_en: 'Work in Excel without the mouse: a 132-page PDF book with more than 150 keyboard shortcuts in 11 chapters, each shown on an Excel sheet before and after, with real-life examples, challenges and a summary card. Read the first 20 pages free and order the book.',
+      url: 'books/eng-excel-shortcuts/', icon: ICONS.excelApp, badge: 'جديد', badge_en: 'New' },
     { id: 'book-eng-macbook-shortcuts', bookLang: 'en', title_ar: 'All MacBook Shortcuts in One Place', title_en: 'All MacBook Shortcuts in One Place',
       desc_ar: '', desc_en: '', cover: 'images/eng-covers/macbook-shortcuts.jpg', icon: ICONS.keyboardApp, comingSoon: true, soon: true },
     { id: 'book-eng-computers', bookLang: 'en', title_ar: 'Everything Professionals Know About Computers', title_en: 'Everything Professionals Know About Computers',
@@ -847,12 +849,15 @@ function courseUrlFor(item){
   return 'courses/player.html?course=' + encodeURIComponent(item.id.replace(/^course-/, ''));
 }
 
-/* Books page: AR / Eng filter. Each button is a real link (books.html?books=ar,
-   books.html?books=eng), so the English list can be shared and opened directly. */
+/* Books page: AR / Eng filter. Each button is a real page: merabti.com/AR-books (AR-books.html)
+   and merabti.com/Eng-books (Eng-books.html), copies of books.html that say which list they show
+   (data-book-lang on <body>). books.html shows the Arabic list; books.html?books=eng (old links) the English one. */
 let activeBookLang = 'ar';
 try {
   const q = new URLSearchParams(location.search).get('books');
-  if (q && /^(en|eng)$/i.test(q)) activeBookLang = 'en';
+  if (document.body && document.body.dataset.bookLang === 'en') activeBookLang = 'en';
+  else if (/\/eng-books(\.html)?\/?$/i.test(location.pathname)) activeBookLang = 'en';
+  else if (q && /^(en|eng)$/i.test(q)) activeBookLang = 'en';
 } catch (e) { /* ignore */ }
 
 function renderBookLangFilter(){
@@ -860,8 +865,8 @@ function renderBookLangFilter(){
   if (!bar) return;
   bar.classList.remove('hidden');
   const opts = [
-    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: 'books.html?books=ar' },
-    { k: 'en', label: 'Eng', title: lang === 'ar' ? 'كتب إنجليزية' : 'English books', href: 'books.html?books=eng' },
+    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: 'AR-books' },
+    { k: 'en', label: 'Eng', title: lang === 'ar' ? 'كتب إنجليزية' : 'English books', href: 'Eng-books' },
   ];
   bar.innerHTML = opts.map(o => `<a class="family-btn ${o.k === activeBookLang ? 'active' : ''}" href="${o.href}" data-book-lang="${o.k}" title="${o.title}" lang="en">${o.label}</a>`).join('');
   bar.querySelectorAll('[data-book-lang]').forEach(btn => {

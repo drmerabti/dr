@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="htmlRoot">
+<html lang="ar" dir="rtl" id="htmlRoot" class="about-scroll">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
@@ -17,13 +17,15 @@
 <link rel="icon" type="image/x-icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="premium.css">
 <link rel="stylesheet" href="../../shared/form-clarity.css">
 <link rel="canonical" href="https://merabti.com/tools/invoice-generator/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../shared/site-logo.css">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 </head>
 <body>
 
@@ -91,6 +93,7 @@
           <div class="field">
             <label data-i18n="template">القالب</label>
             <div class="tpl-strip" id="tplStrip"></div>
+            <div class="prem-line hidden" id="premNote"></div>
           </div>
           <div class="field">
             <label data-i18n="accentColor">اللون الرئيسي</label>
@@ -129,6 +132,10 @@
               </div>
               <img id="logoPreview" class="upload-img" hidden alt="">
             </div>
+          </div>
+          <div class="field">
+            <label data-i18n="orgName">اسم المؤسسة</label>
+            <input type="text" id="orgNameInput" dir="auto" data-i18n-placeholder="orgNamePlaceholder">
           </div>
           <div class="field">
             <label data-i18n="yourContactInfo">بيانات التواصل</label>
@@ -290,6 +297,8 @@
         <div class="invoice-sheet tpl-classic" id="invoiceSheet">
 
           <div class="inv-band"></div>
+          <div class="inv-deco" aria-hidden="true"></div>
+          <div class="inv-hdeco" aria-hidden="true"></div>
           <div class="inv-header">
             <div class="inv-logo-wrap" id="previewLogoWrap" data-sec="org">
               <img id="previewLogo" class="inv-logo" hidden alt="">
@@ -299,7 +308,8 @@
               </button>
             </div>
             <div class="inv-meta">
-              <span id="previewInvoiceNumber" hidden>—</span>
+              <span class="inv-num" id="previewInvoiceNumber" hidden>—</span>
+              <div class="inv-org-name" id="previewOrgName" data-sec="org" hidden></div>
               <div class="inv-meta-row" data-sec="meta">
                 <span class="inv-meta-label" data-i18n="date">Date</span>
                 <span class="inv-meta-value" id="previewDate">—</span>
@@ -315,7 +325,7 @@
 
           <div class="inv-doctype-block" data-sec="meta">
             <div class="inv-doctype-heading" id="previewDocTypeHeading">FACTURE</div>
-            <div class="inv-doctype-ref" id="previewDocTypeRef">—</div>
+            <div class="inv-doctype-ref"><span class="inv-ref-label" data-i18n="refNo">رقم</span><span id="previewDocTypeRef">—</span></div>
           </div>
 
           <table class="inv-table" data-sec="items">
@@ -346,6 +356,11 @@
             </div>
           </div>
 
+          <div class="inv-due" data-sec="totals">
+            <span class="inv-due-label" data-i18n="amountDue">المبلغ المستحق</span>
+            <span class="inv-due-value"><b id="previewDue">0.00</b> <small id="previewDueCur"></small></span>
+          </div>
+
           <div class="inv-words" data-sec="totals">
             <div class="inv-words-label" data-i18n="amountInWords">Amount in Words</div>
             <div class="inv-words-value" id="previewWords">—</div>
@@ -364,6 +379,8 @@
             </button>
           </div>
 
+          <div class="inv-closing"><span data-i18n="thanks">شكرًا لثقتكم</span></div>
+
           <div class="inv-foot"></div>
         </div>
       </div>
@@ -376,6 +393,11 @@
   <div class="gallery-box">
     <div class="gallery-head">
       <h2 data-i18n="gallery">معرض القوالب</h2>
+      <div class="chips" id="gTabs">
+        <button type="button" class="chip on" data-cat="all" data-i18n="cat_all">الكل</button>
+        <button type="button" class="chip prem" data-cat="prem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg><span>Premium</span></button>
+        <button type="button" class="chip" data-cat="free" data-i18n="cat_free">مجانية</button>
+      </div>
       <button class="icon-btn" id="gClose" type="button" aria-label="close" style="margin-inline-start:auto"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="g-grid" id="gGrid"></div>
@@ -406,8 +428,8 @@
 <div class="gallery hidden" id="login" role="dialog" aria-modal="true">
   <div class="login-box">
     <div class="login-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-    <h3 data-i18n="login_title">سجّل دخولك لحفظ فواتيرك</h3>
-    <p data-i18n="login_text"></p>
+    <h3 id="loginTitle" data-i18n="login_title">سجّل دخولك لحفظ فواتيرك</h3>
+    <p id="loginText" data-i18n="login_text"></p>
     <button type="button" class="login-google" id="loginGoogle">
       <svg viewBox="0 0 48 48" style="stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
       <span data-i18n="login_google">الدخول بحساب Google</span>
@@ -463,6 +485,9 @@
   </div>
 </div>
 
+<!-- Premium template: one permanent purchase per template (PayPal, checked by the Worker /api/invoice/*) -->
+<div class="gallery hidden" id="shop" role="dialog" aria-modal="true"><div class="shop-box" id="shopBox"></div></div>
+
 <div class="toast" id="toast"></div>
 <div class="print-root" id="printRoot" aria-hidden="true"></div>
 
@@ -476,6 +501,37 @@
 <script src="i18n.js"></script>
 <script src="numToWords.js"></script>
 <script src="script.js"></script>
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح مولّد الفواتير وعرض السعر وطريقة الاستعمال</summary>
+  <div class="about-body">
+    <h2>مولّد الفواتير: إنشاء فاتورة أو عرض سعر PDF مع حساب TVA</h2>
+    <p>مولّد الفواتير أداة لإنشاء فاتورة أو عرض سعر (Devis) مرتب مع حساب TVA وجاهز للطباعة أو التحميل بصيغة PDF، دون برنامج محاسبة. تناسب صاحب المحل والحرفي والمستقل والمؤسسة الصغيرة التي تصدر عددا قليلا من الفواتير شهريا. تحتسب الأداة المجاميع تلقائيا، وتكتب المبلغ الإجمالي بالحروف، وتحفظ مسودتك تلقائيا في المتصفح فلا تضيع إذا أغلقت الصفحة.</p>
+    <p>فيها ستة عشر قالبا: ستة مجانية وعشرة Premium، وتعمل بالعربية والفرنسية والإنجليزية.</p>
+    <h2>خطوات الاستعمال</h2>
+    <ol>
+      <li>اختر النوع: «فاتورة» أو «عرض سعر»، ثم القالب من المعرض.</li>
+      <li>ارفع الترويسة أو الشعار، واكتب بيانات التواصل بالإضافة من القائمة: هاتف وبريد وعنوان وموقع ومعلومات أخرى.</li>
+      <li>اكتب التاريخ ورقم الفاتورة والمرجع واسم الزبون. الرقم يزيد تلقائيا مع كل فاتورة جديدة.</li>
+      <li>أضف المواد بكميتها وسعر وحدتها، فيُحسب سعر كل سطر، ثم «المبلغ الخام» و«الرسم على القيمة المضافة» و«المبلغ الإجمالي». النسبة الافتراضية 19% ويمكن تغييرها.</li>
+      <li>اضغط «توليد» ليُكتب المبلغ بالحروف. ويمكنك تعديل اسم العملة ووحدتها الفرعية من الإعدادات، فتُحفظ لكل لغة على حدة.</li>
+      <li>أضف توقيعا وملاحظات أو شروط دفع مثل «يُدفع خلال 30 يوم»، ثم اضغط «حفظ»: تُحفظ الفاتورة في جهازك، وإن سجّلت دخولك حُفظت أيضا في حسابك. زر «جديد» يبدأ فاتورة أخرى، و«توليد PDF» أو «طباعة» يخرجان الوثيقة.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>حرفي نجار يسلّم مطبخا لزبون. ينشئ فاتورة رقمها 001، ويضيف ثلاث مواد: خشب، يد عاملة، نقل، بأسعار وكميات مختلفة. يرى المبلغ الخام والرسم والإجمالي معروضة، ويضغط «توليد» فيظهر المبلغ بالحروف كما يُطلب في الفواتير الرسمية. بعد التوقيع يحمّل PDF، وتبقى الفاتورة في قائمة «المحفوظة» ليعدّلها لاحقا إن لزم.</p>
+    <h2>أسئلة شائعة</h2>
+    <h3>أين تُحفظ فواتيري التي أنشأتها؟</h3>
+    <p>تُحفظ تلقائيا في متصفحك على هذا الجهاز وتظهر في قائمة «المحفوظة». وإن سجّلت دخولك وضغطت «حفظ» حُفظت نسخة في حسابك أيضا لتفتحها من جهاز آخر.</p>
+    <h3>كيف أصدر عرض سعر بدل الفاتورة؟</h3>
+    <p>بتغيير النوع إلى «عرض سعر» فيتغير عنوان الوثيقة.</p>
+    <h3>هل قوالب الفواتير تتطلب حسابا؟</h3>
+    <p>التحرير والمعاينة وتصدير القوالب المجانية دون حساب. تصدير قالب Premium بصيغة PDF أو طباعته يتطلب حساب Google وشراء القالب مرة واحدة عبر PayPal.</p>
+    <h3>هل مولّد الفواتير يغني عن المحاسب؟</h3>
+    <p>لا، هي تساعد في تحرير الوثيقة وحساب المجاميع فقط. المسؤولية عن صحة الأسعار والرسوم تبقى عليك.</p>
+    <h3>هل يجوز إنشاء فواتير لعمليات لم تتم؟</h3>
+    <p>لا. الأداة لتحرير فواتير وعروض أسعار حقيقية لعمليات حقيقية، ولا يجوز استعمالها لإصدار فواتير وهمية أو مزورة، والمسؤولية القانونية على من يصدر الوثيقة.</p>
+  </div>
+</details>
+
 <footer class="mrb-footer">
   <p class="footer-links">
     <a href="../../about.html">من نحن</a>

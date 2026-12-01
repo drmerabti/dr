@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://merabti.com/lessons/access-database/lesson-4">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 </head>
@@ -84,6 +85,40 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
 </nav>
+
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح الدرس الرابع: المفتاح الأساسي Primary Key في Access</summary>
+  <div class="about-body">
+    <h2>المفتاح الأساسي (Primary Key) في Access: لماذا يحتاجه كل جدول؟</h2>
+    <p>المفتاح الأساسي عمود خاص يحتوي رقما فريدا لكل صف لا يتكرر أبدا حتى لو تشابهت بقية البيانات، وبه يفرّق Access بين كتابين يحملان العنوان نفسه لمؤلفين مختلفين. الدرس الرابع يضيف مفتاحا أساسيا إلى جدول «Books».</p>
+    <h2>الخطوات والنقاط الأساسية</h2>
+    <ol>
+      <li>افتح جدول «Books» بعرض Design View.</li>
+      <li>أضف حقلا جديدا في أول السطر باسم «رقم الكتاب» ونوعه AutoNumber (رقم تلقائي).</li>
+      <li>اضغط بزر الفأرة الأيمن على الحقل واختر «Primary Key»، فتظهر أيقونة مفتاح بجانب اسمه.</li>
+      <li>احفظ الجدول: يحصل كل صف جديد على رقم فريد تلقائيا دون كتابته يدويا.</li>
+      <li>جرّب تكرار رقم المفتاح أو حذفه فيرفض Access ويعرض رسالة خطأ، وهذا بالضبط ما يضمن تفرد كل صف.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>في مكتبة كتابان بعنوان «الأمير» لمؤلفين مختلفين. بفضل «رقم الكتاب» التلقائي (1 و2) يعرف Access أي كتاب استُعير، فلا يخلط بينهما في الإعارات التي ستُبنى لاحقا على هذا الرقم.</p>
+    <h2>تمرين تطبيقي</h2>
+    <p>جرّب بنفسك: حاول حذف رقم المفتاح الأساسي لأحد الصفوف أو تكراره يدويا، ولاحظ ردّ فعل Access. الحل المتوقع: يرفض العملية ويعرض رسالة خطأ لأنه لا يسمح بتكرار قيمة المفتاح الأساسي أو حذفها.</p>
+    <h2>نصائح</h2>
+    <ul>
+      <li>كل جدول يلزمه مفتاح أساسي مهما كان صغيرا.</li>
+      <li>استعمل AutoNumber ولا تكتب أرقام المفاتيح يدويا.</li>
+    </ul>
+    <h2>أسئلة شائعة</h2>
+    <h3>ما هو المفتاح الأساسي في Access؟</h3>
+    <p>حقل قيمته فريدة في كل صف، يميز السجلات ويُستعمل في العلاقات.</p>
+    <h3>ما AutoNumber؟</h3>
+    <p>نوع بيانات يولّد الأرقام تلقائيا (1، 2، 3...) وهو الأكثر شيوعا للمفتاح الأساسي.</p>
+    <h3>هل أستطيع تكرار قيمة المفتاح؟</h3>
+    <p>لا، يرفض Access التكرار ويعرض رسالة خطأ.</p>
+    <h3>كيف أحدد الحقل كمفتاح أساسي؟</h3>
+    <p>بالزر الأيمن على الحقل ثم «Primary Key».</p>
+  </div>
+</details>
 
 <footer class="site-footer">
   <p>© 2026 د. سفيان مرابطي</p>

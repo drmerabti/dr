@@ -45,14 +45,16 @@
       env_health:'Health', env_edu:'Education', env_fun:'Fun', env_save:'Savings' },
   };
 
+  /* "50/30/20" rule: needs 50% (food 15 + housing 20 + bills 6 + transport 5 + health 4),
+     wants 30% (leisure 20 + education 10), savings 20%. The pct values below add up to exactly 100. */
   const DEF = [
-    { k:'food', icon:'🍞', color:'#E8A33D', pct:18 },
-    { k:'home', icon:'🏠', color:'#5B8DEF', pct:15 },
-    { k:'bills', icon:'💡', color:'#F2C94C', pct:7 },
+    { k:'food', icon:'🍞', color:'#E8A33D', pct:15 },
+    { k:'home', icon:'🏠', color:'#5B8DEF', pct:20 },
+    { k:'bills', icon:'💡', color:'#F2C94C', pct:6 },
     { k:'transport', icon:'🚗', color:'#56CCF2', pct:5 },
-    { k:'health', icon:'💊', color:'#EB5757', pct:5 },
-    { k:'edu', icon:'📚', color:'#9B51E0', pct:15 },
-    { k:'fun', icon:'🎉', color:'#F2994A', pct:15 },
+    { k:'health', icon:'💊', color:'#EB5757', pct:4 },
+    { k:'edu', icon:'📚', color:'#9B51E0', pct:10 },
+    { k:'fun', icon:'🎉', color:'#F2994A', pct:20 },
     { k:'save', icon:'💰', color:'#27AE60', pct:20 },
   ];
   const CUSTOM_COLORS = ['#B15C86','#3A5A7D','#1A8A72','#C0561E','#7A3FA8','#2F5CA8'];

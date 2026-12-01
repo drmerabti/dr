@@ -96,13 +96,17 @@
   els.langBtns.forEach((btn) => btn.addEventListener('click', () => { lang = btn.getAttribute('data-lang'); applyLanguage(); }));
 
   /* ================= Until-today toggle ================= */
+  function localISO(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
   function syncUntilToday() {
     const on = els.untilToday.checked;
     els.dateEnd.disabled = on;
     els.dateEnd.style.opacity = on ? '.4' : '1';
     if (on) {
       const today = new Date();
-      els.dateEnd.value = today.toISOString().slice(0, 10);
+      els.dateEnd.value = localISO(today);
     }
   }
   els.untilToday.addEventListener('change', syncUntilToday);
@@ -116,20 +120,29 @@
     els.emptyHint.classList.remove('hidden');
   }
 
-  function calcDiff(start, end) {
-    let years = end.getFullYear() - start.getFullYear();
-    let months = end.getMonth() - start.getMonth();
-    let days = end.getDate() - start.getDate();
+  // Adds n months to a date, clamping the day to the end of the target month (31 Jan + 1 month = 28/29 Feb).
+  function addMonths(d, n) {
+    const y = d.getFullYear(), m = d.getMonth() + n;
+    const last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d.getDate(), last));
+  }
 
-    if (days < 0) {
-      months -= 1;
-      const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-      days += prevMonth.getDate();
+  // "YYYY-MM-DD" -> local date at midnight (avoids the UTC shift of new Date("YYYY-MM-DD")).
+  function parseDay(str) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function calcDiff(start, end) {
+    let totalMonths = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+    let anchor = addMonths(start, totalMonths);
+    if (anchor > end) {            // the last month is not complete yet
+      totalMonths -= 1;
+      anchor = addMonths(start, totalMonths);
     }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
+    const days = Math.round((end - anchor) / 86400000);
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
 
     const totalDays = Math.round((end - start) / 86400000);
     const totalWeeks = Math.floor(totalDays / 7);
@@ -142,7 +155,7 @@
 
     if (els.untilToday.checked) {
       const today = new Date();
-      els.dateEnd.value = today.toISOString().slice(0, 10);
+      els.dateEnd.value = localISO(today);
     }
 
     if (!els.dateStart.value || !els.dateEnd.value) {
@@ -150,8 +163,8 @@
       return;
     }
 
-    const start = new Date(els.dateStart.value);
-    const end = new Date(els.dateEnd.value);
+    const start = parseDay(els.dateStart.value);
+    const end = parseDay(els.dateEnd.value);
 
     if (start > end) {
       showError(t('errOrder'));

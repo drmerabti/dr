@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /courses/admin.html
+Disallow: /courses/player.html
+Disallow: /trainings/live-room/admin.html
+Disallow: /books/word/build-ad/
 
 Sitemap: https://merabti.com/sitemap.xml

@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://merabti.com/lessons/access-database/lesson-3">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 </head>
@@ -88,6 +89,40 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
 </nav>
+
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح الدرس الثالث: إنشاء جدول وتحديد الحقول وأنواع البيانات في Access</summary>
+  <div class="about-body">
+    <h2>إنشاء جدول في Access وتحديد الحقول وأنواع البيانات</h2>
+    <p>الجدول هو المكان الذي تُخزَّن فيه البيانات فعليا على شكل صفوف وأعمدة، ويسمى كل عمود حقلا (Field) وله نوع بيانات يحدد ما يقبله من نص أو رقم أو تاريخ. في الدرس الثالث تنشئ جدول «Books» (الكتب) بثلاثة حقول: عنوان الكتاب والمؤلف وسنة النشر.</p>
+    <h2>الخطوات والنقاط الأساسية</h2>
+    <ol>
+      <li>في جدول «Table1» المفتوح اضغط «Design View» ثم اكتب اسم الجدول «Books».</li>
+      <li>في عمود «Field Name» اكتب «عنوان الكتاب» وفي «Data Type» اختر Short Text.</li>
+      <li>أضف حقل «المؤلف» بالنوع نفسه، ثم «سنة النشر» بنوع Number.</li>
+      <li>احفظ الجدول بـ Ctrl+S ثم انتقل إلى «Datasheet View» وأدخل بيانات تجريبية.</li>
+      <li>اختيار نوع البيانات الصحيح يمنع الأخطاء: لو اخترت Number لحقل السنة يرفض Access كتابة نص فيه.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>أمينة مكتبة تنشئ جدول «Books» وتدخل ثلاثة كتب: عنوان ومؤلفا وسنة نشر لكل واحد. وحين تحاول كتابة «غير معروف» في حقل السنة يرفض Access، فتفهم أن نوع Number يحمي بياناتها من الأخطاء.</p>
+    <h2>تمرين تطبيقي</h2>
+    <p>جرّب بنفسك: أضف إلى جدول «Books» ثلاثة صفوف بيانات تجريبية، ثلاثة كتب مختلفة بعناوين ومؤلفين وسنوات نشر حقيقية. ثم حاول كتابة نص في حقل السنة لترى كيف يمنعك Access.</p>
+    <h2>نصائح</h2>
+    <ul>
+      <li>سمِّ الحقول بأسماء واضحة بالعربية كما في الدرس.</li>
+      <li>غيّر نوع الحقل في Design View قبل إدخال بيانات كثيرة، فالتغيير بعدها أصعب.</li>
+    </ul>
+    <h2>أسئلة شائعة</h2>
+    <h3>ما الحقل (Field) في Access؟</h3>
+    <p>عمود في الجدول له اسم ونوع بيانات.</p>
+    <h3>ما الفرق بين Short Text وNumber؟</h3>
+    <p>الأول للنصوص القصيرة كالعناوين والأسماء، والثاني للأرقام كسنة النشر.</p>
+    <h3>ما Design View وDatasheet View؟</h3>
+    <p>الأول لتصميم الحقول وأنواعها، والثاني لإدخال البيانات في الجدول.</p>
+    <h3>لماذا يرفض Access النص في حقل رقمي؟</h3>
+    <p>لأن نوع البيانات Number لا يقبل إلا الأرقام، وهذا يحمي سلامة البيانات.</p>
+  </div>
+</details>
 
 <footer class="site-footer">
   <p>© 2026 د. سفيان مرابطي</p>

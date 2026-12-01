@@ -70,7 +70,9 @@ www.merabti.com, claude-test-dr.merabti.workers.dev).
   | `eng-cells-kingdom` | `books/eng-cells-kingdom/` | `Eng-Cells-Kingdom.pdf` | 9.99 |
   | `eng-vba` | `books/eng-vba/` | `Eng-VBA.pdf` | 7.99 |
   | `eng-encyclopedia` | `books/eng-encyclopedia/` | `Eng-Encyclopedia-Excel.pdf` | 7.99 |
+  | `eng-excel-shortcuts` | `books/eng-excel-shortcuts/` | `Eng-Mouse-Excel.pdf` | 5.99 |
 
+  Never reuse an Arabic book's file name for an English book (R2 objects are overwritten by name).
   Routes: `GET /api/paypal/config?bookId=` (no PayPal buttons if the file is not in R2),
   `POST /api/paypal/create-order {bookId}`, `POST /api/paypal/capture-order {orderId}`,
   `GET /api/download/:token` (7 days, 5 downloads).
@@ -81,7 +83,9 @@ www.merabti.com, claude-test-dr.merabti.workers.dev).
   A new paid book: catalog entry + copy the buy box and the two windows from `books/excel-vba/index.html`.
   A paid book with no preview yet: cover only (showcase), as `books/excel-kingdom-2/` was before its release.
 - English books (`books/eng-…`, `<html lang="en">`, left to right): listed with `bookLang: 'en'` in `app.js` and shown
-  under the "Eng" filter of `books.html` (`books.html?books=eng`; "AR" = `books.html?books=ar`). Shared files in
+  under the "Eng" filter of the books page. The filter buttons are real pages: `merabti.com/Eng-books`
+  (`Eng-books.html`) and `merabti.com/AR-books` (`AR-books.html`), copies of `books.html` with `data-book-lang`
+  on `<body>` (keep the three in step); `books.html` shows AR, `books.html?books=eng` still opens Eng. Shared files in
   `books/word/`: `book-en.js` (prices from `window.BOOK_EN` in the page, order windows, left-to-right flipbook)
   and `book-en.css`; `paypal.js` switches its messages to English on these pages.
 - `wrangler.jsonc`: vars `PAYPAL_CLIENT_ID`, `PAYPAL_ENV` (`sandbox` | `live`), R2 binding `BOOKS` → `merabtibooks`.
@@ -200,6 +204,78 @@ border, frame ring, shadow or filter, whatever the page's own logo rules say. CS
   events (mouse + touch, `touch-action: pan-y`) move it 1:1, release snaps (with a small fling). Thumbnails are small
   PNG bitmaps (168 px) made from each design's SVG; the big preview stays SVG.
 - Form fields: `unicode-bidi: plaintext` on every field, so Latin values sit on the left and Arabic on the right.
+
+## Brochure maker Premium templates (tools/brochure-generator)
+
+- 12 free templates in `TEMPLATES` (app.js) + 10 Premium in `premium.js` (`window.BROCHURE_PREMIUM`: `templates`, fr/en
+  `samples` in the order of `K`, `deco(W, helpers)`), merged by app.js; styles in `premium.css` (after style.css).
+  Premium ids: lux, clinic, academy, tech, solar, realty, kids, wedding, travel, islamic. A template may set
+  `fontH` (heading font, CSS `--fh`) and `badge:{ar,fr,en}`. Decorations are drawn for any panel width W (tri 374,
+  bi 561, Z 280.5, A5 559) with literal colours; gradient ids come from `h.uid()`. Same PDF rules as the CV builder
+  (html2canvas: no clip-path / filter / background-clip:text; Arabic never letter-spaced).
+  **No cross or plus shapes in any design** (owner's rule): medical motifs use hearts and the heartbeat line.
+- Gallery order: free and Premium alternate, a free template first (visitors always find free ones); the Premium
+  filter chip comes last.
+- Sale: **$1.99 per template, one permanent purchase, no packs**, PayPal. Editing, preview and saving are free;
+  free templates print / export with no account. Print and PDF of a Premium template go through
+  `requestExport(kind)`: Google sign-in, then the right from the Worker. Admins (`users/{uid}.isAdmin`) export all.
+  Modes from `/api/brochure/config`: live / sandbox · demo (claude-test preview or localhost: simulated payment) · off.
+  A paid but unconfirmed order is kept in localStorage `brochure:pendingOrder` (with the uid).
+- Worker `/api/brochure/*` (worker.js, "Brochure maker Premium templates"), a copy of the CV routes:
+  `GET config`, `GET entitlements`, `POST create-order {template}`, `POST capture-order {orderId}`; Google ID token
+  required. Price and catalogue only in the Worker (`BRO_PRICE`, `BRO_PREMIUM`, keep in step with premium.js).
+  D1 tables `brochure_orders`, `brochure_entitlements` (`env` = live | sandbox). `BROCHURE_SALES` in wrangler.jsonc:
+  **"live"** (owner, 2026-11-22), honoured only on `BRO_LIVE_HOSTS` = dr.merabti.workers.dev. Test-only (sandbox):
+  `BROCHURE_PAYPAL_API`, `BROCHURE_TEST_JWKS`.
+
+## Lesson-plan generator Premium templates (tools/lesson-plan-generator)
+
+- 16 free templates (`t1`…`t16` in `T`, app.js, style.css) + 10 Premium in `premium.js` / `premium.css`:
+  royal, andalus, dashboard, blueprint, cahier, editorial, oasis, botanica, swiss, kids (`PREMIUM_KEYS`; dashboard,
+  editorial and swiss take the plan colour). Premium are shown first in the gallery ("Premium" filter, crown badge, price).
+  A Premium template = A4 794×1123 that fills its page (stage rows `flex: var(--g)`), with the extras that sell it:
+  time-distribution bar / ring, automatic stage icons (`kindOf`), signature and visa boxes.
+  10 more, by subject, in `premium-subjects.js` / `premium-subjects.css` (loaded after premium.js / premium.css, using its
+  helpers through `window.PREMIUM_KIT`; shown first, gallery filter "حسب المادة" = category `subject`): algebra, geometry
+  (maths), mechanics, circuit (electricity), atom, manuscript, chronicle (history), agora (philosophy), calligraphy,
+  lexicon (language). Labels, numbers and symbols over their drawings are HTML, never SVG text. Fonts: Amiri, El Messiri,
+  Reem Kufi, Aref Ruqaa, Baloo Bhaijaan 2 (one Google Fonts link in index.html). No text inside SVG (an SVG drawn as an
+  image cannot load web fonts); no box-shadow on rotated elements (html2canvas misplaces it).
+- Editing and previewing are free for every template, no account. Free templates export (PDF / print) as before, no account.
+  A Premium template exports only after sign-in (the site's Firebase account, any provider) and one purchase:
+  **$1.99 per template, permanent, no packs**, PayPal; rights from the Worker, never from the browser. Admins
+  (`users/{uid}.isAdmin`) export every template. All exports go through `requestExport('pdf' | 'print')`.
+  Modes from `/api/lesson/config`: live / sandbox · demo (claude-test preview or localhost: simulated payment, nothing
+  saved) · off. A paid but unconfirmed order is kept in localStorage `lessonplan:pendingOrder` (with the uid) and
+  captured again on the next sign-in.
+- Worker `/api/lesson/*` (worker.js, "Lesson-plan generator Premium templates"): `GET config` → `{ sales, clientId,
+  currency, price, premium[] }`, `GET entitlements` → `{ owned[] }`, `POST create-order {template}` → `{ id }`,
+  `POST capture-order {orderId}` → `{ ok, orderId, template, owned[] }`; every route but config needs
+  `Authorization: Bearer <Firebase ID token>`. Price and catalogue only in the Worker (`LP_PRICE`, `LP_PREMIUM`: the 20 ids,
+  same order as `PREMIUM_KEYS`). Capture checks owner, status, amount, currency and custom_id; UNIQUE capture_id; D1 tables
+  `lp_orders`, `lp_entitlements` (created on first use, `env` = live | sandbox). `LP_SALES` in wrangler.jsonc: **"live"**
+  (owner, 2026-11-22), honoured only on `LP_LIVE_HOSTS` = dr.merabti.workers.dev. Test-only (sandbox): `LP_PAYPAL_API`, `LP_TEST_JWKS`.
+- PDF export: html2canvas 1.4.1 draws inline `<svg>` in a right-to-left page out of place (or not at all), so `doPdf`
+  first swaps every SVG of the paper for an identical `<img>` (`svgsToImages`). Keep it for any new template.
+  html2canvas also drops the text of an `inline-flex` box: use `display:flex` for boxes with text.
+
+## Invoice generator Premium templates (tools/invoice-generator)
+
+- 16 templates in `TEMPLATES` (script.js): 6 free (classic, modern, elegant, minimal, sidebar, corporate, CSS in
+  `style.css`) + 10 Premium (`premium: true`: royal, prestige, horizon, ledger, arabesque, executive, nova, blueprint,
+  ivory, industrial, CSS in `premium.css`). **$1.99 each, one permanent purchase per template, no packs**, PayPal.
+- Layouts: the sheet's parts keep their elements/ids; `arrangeSheet()` moves them into the wrappers of the template's
+  `layout`: `flow` (free templates' order), `std` (x-top / x-row / table / x-sum / x-end) or `side` (x-side + x-main).
+  Thumbnails re-arrange their clone. Premium sheet rules are scoped `:where(.invoice-sheet.prem)` (never plain `.prem`:
+  it also matches the gallery cards, and a higher specificity would beat the template rules).
+- Decorations: `decoSvg()` returns SVG as `<img src="data:image/svg+xml,…">` (inline `<svg>` parts went missing in
+  html2canvas PDFs) with literal colours, in `.inv-deco` (whole sheet) and `.inv-hdeco` (inside x-top / x-side).
+- Editing, preview and free exports need no account. A Premium PDF / print goes through `requestExport()`: Google
+  sign-in, then the right from the Worker; admins (`users/{uid}.isAdmin`) export all. Modes from `/api/invoice/config`
+  as in the CV builder (demo on the claude-test preview / localhost). Pending order: localStorage `invoiceApp:pendingOrder`.
+- Worker `/api/invoice/*` (worker.js, "Invoice generator Premium templates"): same routes and checks as `/api/cv/*`
+  (`INV_PRICE`, `INV_PREMIUM`, D1 `inv_orders`, `inv_entitlements`). `INV_SALES` in wrangler.jsonc: **"live"** (owner,
+  2026-11-23), honoured only on dr.merabti.workers.dev (`INV_LIVE_HOSTS`).
 
 ## Home order
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="about-scroll">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
@@ -11,20 +11,23 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مولد مذكرة تحضير الدروس للأساتذة — أكاديمية مرابطي</title>
-<meta name="description" content="أنشئ مذكرة تحضير درس منظمة بكل مراحلها في دقائق، واحفظها في حسابك وارجع إليها متى شئت، ثم صدّرها PDF أو اطبعها مباشرة. أداة عملية للأساتذة والمعلمين.">
+<title>مولّد مذكرة تحضير الدرس للأستاذ PDF — أكاديمية مرابطي</title>
+<meta name="description" content="أنشئ مذكرة تحضير الدرس للابتدائي والمتوسط والثانوي بكل مراحلها في دقائق من قوالب جاهزة، واحفظها في حسابك ثم اطبعها أو حمّلها PDF.">
 <script src="/analytics.js"></script>
 <link rel="icon" type="image/x-icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="premium-subjects.css">
 <link rel="stylesheet" href="../../shared/form-clarity.css">
 <link rel="canonical" href="https://merabti.com/tools/lesson-plan-generator/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../shared/site-logo.css">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 </head>
 <body>
 
@@ -235,6 +238,7 @@
         <button type="button" id="zoomIn" data-tip="zoom_in" aria-label="+"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
         <button type="button" id="zoomFit" data-tip="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
+      <div class="prem-note hidden" id="premNote" role="status"></div>
     </div>
     <div class="flat-view" id="pvBox">
       <div class="sheet-holder" id="pvWrap"><div id="pvScale"></div></div>
@@ -309,6 +313,9 @@
   </div>
 </div>
 
+<!-- ============ نافذة شراء قالب Premium ============ -->
+<div class="gallery hidden" id="shop" role="dialog" aria-modal="true"><div class="shop-box" id="shopBox"></div></div>
+
 <div class="toast" id="toast" role="status"></div>
 <div class="print-root" id="printRoot" aria-hidden="true"></div>
 
@@ -323,7 +330,40 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script src="../../shared/form-clarity.js" defer></script>
+<script src="premium.js"></script>
+<script src="premium-subjects.js"></script>
 <script src="app.js"></script>
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح مولّد مذكرة تحضير الدرس وطريقة الاستعمال</summary>
+  <div class="about-body">
+    <h2>مولّد مذكرة تحضير الدرس للأستاذ (الابتدائي والمتوسط والثانوي)</h2>
+    <p>مولّد مذكرة تحضير الدرس أداة تنظم لك مذكرة الدرس (مذكرة الأستاذ) التي يلزم الأستاذ بتقديمها: بياناتها الإدارية، وأهدافها، والوسائل، ومراحل سيرها بنشاط الأستاذ ونشاط التلميذ، والتقويم والواجب. تصدر المذكرة على ورقة A4 بتصميم مرتب وتُطبع أو تُحمّل PDF. هي مصممة للمعلمين والأساتذة في الأطوار الثلاثة، الابتدائي والمتوسط والثانوي، وللمتربص الذي يحضّر أول مذكراته.</p>
+    <p>فيها ستة عشر قالبا مجانيا، وقوالب Premium عشرون منها عشرة مخصصة لمواد بعينها كالرياضيات والفيزياء والتاريخ والفلسفة واللغات.</p>
+    <h2>خطوات الاستعمال</h2>
+    <ol>
+      <li>اختر المستوى التعليمي، وللبدء السريع اضغط «تحميل مثال جاهز لهذا المستوى» فيملأ كل الخانات بمثال كامل تعدّله.</li>
+      <li>في «الترويسة» اكتب المؤسسة والسنة الدراسية والمادة والقسم والتاريخ واسم الأستاذ، وارفع الشعار إن أردت (يبقى في جهازك).</li>
+      <li>في «بيانات الدرس»: العنوان والوحدة ورقم الحصة والمدة بالدقائق.</li>
+      <li>أضف الأهداف أو الكفاءة المستهدفة والوسائل التعليمية بندا بندا.</li>
+      <li>في «سير الدرس» أضف المراحل بأسمائها ومدتها، واكتب في كل مرحلة ما يفعله الأستاذ وما يفعله التلميذ، ورتّبها بالأسهم. يعرض الملخص عدد المراحل ومجموع الدقائق.</li>
+      <li>اكتب التقويم أو الواجب المنزلي، واختر لون المذكرة، وأضف صورة إطار خلف الكتابة إن شئت، ثم اطبع أو حمّل PDF.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>أستاذة رياضيات للسنة الأولى متوسط تحضّر درس «الأعداد العشرية» لحصة من 55 دقيقة. تحمّل المثال الجاهز للمتوسط، وتغير العنوان والأهداف، وتقسم السير إلى أربع مراحل: وضعية انطلاق، بناء التعلمات، استثمار، وتقويم، مع نشاط كل طرف. يظهر المجموع 55 د، فتتأكد أن التوقيت مضبوط. تختار قالبا كلاسيكيا وتطبع المذكرة وتضعها في ملفها.</p>
+    <h2>أسئلة شائعة</h2>
+    <h3>هل تُحفظ مذكرات تحضير الدروس التي أنشئها؟</h3>
+    <p>تُحفظ في هذا الجهاز تلقائيا. وإن سجّلت الدخول حفظتها في حسابك وفتحتها من أي جهاز عبر «مذكراتي».</p>
+    <h3>هل قوالب مذكرة الدرس Premium مدفوعة؟</h3>
+    <p>التحرير والمعاينة مجانيان لكل القوالب، وتصدير Premium يتطلب حساب Google وشراء القالب مرة واحدة عبر PayPal.</p>
+    <h3>هل تناسب مذكرة الدرس منهاج بلدي؟</h3>
+    <p>الخانات عامة: الأهداف أو الكفاءة المستهدفة ومراحل السير، وتستطيع تسمية كل مرحلة كما يطلب منهاجك.</p>
+    <h3>كيف أغيّر ترتيب مراحل الدرس ولون المذكرة؟</h3>
+    <p>تحرّك كل مرحلة للأعلى أو للأسفل بأزرارها، ويمكنك اختيار لون مخصص للمذكرة والعودة إلى الأخضر الافتراضي بزر الاستعادة.</p>
+    <h3>كيف أخفي التقويم من مذكرة الدرس؟</h3>
+    <p>خيار «إظهار في المذكرة» يتحكم في ظهوره أو عدمه.</p>
+  </div>
+</details>
+
 <footer class="mrb-footer">
   <p class="footer-links">
     <a href="../../about.html">من نحن</a>

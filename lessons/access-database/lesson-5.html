@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://merabti.com/lessons/access-database/lesson-5">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 </head>
@@ -86,6 +87,40 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
 </nav>
+
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح الدرس الخامس: العلاقات بين الجداول في Access</summary>
+  <div class="about-body">
+    <h2>العلاقات بين الجداول في Access: علاقة واحد لمتعدد</h2>
+    <p>يمكن استعارة الكتاب نفسه عدة مرات من أشخاص مختلفين، ولو خزّنت ذلك في جدول الكتب لتكررت بيانات الكتاب في كل مرة. حل الدرس الخامس إنشاء جدول ثانٍ «Loans» (الاستعارات) وربطه بجدول الكتب بعلاقة «واحد لمتعدد» (One-to-Many).</p>
+    <h2>الخطوات والنقاط الأساسية</h2>
+    <ol>
+      <li>أنشئ جدول «Loans» بمفتاح أساسي «رقم الاستعارة» من نوع AutoNumber.</li>
+      <li>أضف حقل «رقم الكتاب» من نوع Number، ويُسمى مفتاحا أجنبيا (Foreign Key) لأنه يشير إلى رقم موجود في جدول Books، وحقل «تاريخ الاستعارة» من نوع Date/Time.</li>
+      <li>من تبويب «Database Tools» اضغط «Relationships».</li>
+      <li>اسحب الجدولين إلى النافذة ثم اسحب «رقم الكتاب» من Books إلى الحقل نفسه في Loans.</li>
+      <li>فعّل «Enforce Referential Integrity» ثم «Create»، فيمنعك Access من تسجيل استعارة لكتاب غير موجود.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>أمين المكتبة يسجل استعارة الكتاب رقم 3 مرتين بتاريخين مختلفين. في Loans يتكرر رقم الكتاب في صفين وهذا مقصود: كتاب واحد وعدة استعارات. وإن حاول تسجيل استعارة للكتاب رقم 99 وهو غير موجود رفض Access بفضل سلامة العلاقة.</p>
+    <h2>تمرين تطبيقي</h2>
+    <p>جرّب بنفسك: أضف إلى جدول Loans صفين لاستعارة الكتاب نفسه (نفس رقم الكتاب) بتاريخين مختلفين. تلميح: هذا يوضح فكرة «واحد لمتعدد»: يتكرر رقم الكتاب في Loans بأكثر من صف، وهذا طبيعي ومقصود، على عكس جدول Books الذي يكون رقمه فريدا.</p>
+    <h2>نصائح</h2>
+    <ul>
+      <li>أنشئ الجداول أولا ثم العلاقات، لا العكس.</li>
+      <li>تأكد أن نوع المفتاح الأجنبي مطابق لنوع المفتاح الأساسي.</li>
+    </ul>
+    <h2>أسئلة شائعة</h2>
+    <h3>ما علاقة واحد لمتعدد؟</h3>
+    <p>سجل واحد في جدول (كتاب) يرتبط بعدة سجلات في جدول آخر (استعارات).</p>
+    <h3>ما المفتاح الأجنبي؟</h3>
+    <p>حقل في جدول يشير إلى المفتاح الأساسي في جدول آخر، مثل رقم الكتاب في Loans.</p>
+    <h3>أين أنشئ العلاقات؟</h3>
+    <p>من تبويب Database Tools ثم Relationships.</p>
+    <h3>ما فائدة Enforce Referential Integrity؟</h3>
+    <p>تمنع تسجيل بيانات مرتبطة بسجل غير موجود، فتحمي القاعدة من الأخطاء.</p>
+  </div>
+</details>
 
 <footer class="site-footer">
   <p>© 2026 د. سفيان مرابطي</p>

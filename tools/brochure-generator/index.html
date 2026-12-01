@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="about-scroll">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
@@ -11,19 +11,21 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تصميم مطويات أونلاين بقوالب جاهزة — أكاديمية مرابطي</title>
-<meta name="description" content="صمّم مطوية ثلاثية احترافية من قوالب جاهزة، وعدّل وجهيها الداخلي والخارجي مع معاينة ثلاثية الأبعاد، ثم اطبعها. للمدارس والجمعيات والمؤسسات والتظاهرات.">
+<title>مولّد المطويات: تصميم مطوية أونلاين بقوالب جاهزة — أكاديمية مرابطي</title>
+<meta name="description" content="صمّم مطوية ثلاثية أو ثنائية الطي من قوالب جاهزة (تعليمية، توعوية، إشهارية)، وعدّل الوجهين مع معاينة ثلاثية الأبعاد، ثم حمّلها PDF أو اطبعها.">
 <script src="/analytics.js"></script>
 <link rel="icon" type="image/x-icon" href="../../favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=El+Messiri:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=El+Messiri:wght@400;600;700&family=Amiri:wght@400;700&family=Changa:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="premium.css">
 <link rel="stylesheet" href="../../shared/form-clarity.css">
 <link rel="canonical" href="https://merabti.com/tools/brochure-generator/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../shared/site-logo.css">
+<link rel="stylesheet" href="../../shared/about-tool.css">
 </head>
 <body>
 
@@ -98,6 +100,8 @@
       </div>
     </div>
 
+    <div class="prem-bar hidden" id="premBar"></div>
+
     <div class="flat-view" id="flatView">
       <figure class="sheet-fig">
         <figcaption id="capOut">الوجه الخارجي</figcaption>
@@ -150,6 +154,11 @@
   </div>
 </div>
 
+<!-- Premium template purchase (PayPal) -->
+<div class="gallery hidden" id="shop" role="dialog" aria-modal="true">
+  <div class="shop-box" id="shopBox"></div>
+</div>
+
 <!-- Login prompt -->
 <div class="gallery hidden" id="login" role="dialog" aria-modal="true">
   <div class="login-box">
@@ -177,7 +186,39 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="../../shared/form-clarity.js" defer></script>
+<script src="premium.js"></script>
 <script src="app.js"></script>
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح مولّد المطويات وتصميم مطوية جاهزة للطباعة</summary>
+  <div class="about-body">
+    <h2>مولّد المطويات: تصميم مطوية جاهزة للطباعة أونلاين</h2>
+    <p>مولّد المطويات أداة مجانية لتصميم مطوية جاهزة للطباعة أونلاين دون برنامج تصميم. تبدأ من قالب من معرض فيه اثنا عشر قالبا مجانيا في تصنيفات تعليمية وتوعوية ومدرسية ومؤسساتية وإشهارية وملتقيات علمية ومناسبات دينية، وعشرة قوالب Premium. تناسب المعلم الذي يعدّ مطوية درس، ومسؤول الصحة الذي يحضّر حملة توعية، وصاحب المحل الذي يريد قائمة أسعار أو عرضا ترويجيا.</p>
+    <p>تختار شكل الطي: ثلاثي، أو ثنائي، أو رباعي على شكل Z على ورقة A4 أفقية، أو نصف A5 عمودي.</p>
+    <h2>خطوات الاستعمال</h2>
+    <ol>
+      <li>اختر قالبا من المعرض، مع إمكان البحث أو التصفية بحسب التصنيف.</li>
+      <li>من قسم «التنسيق» غيّر اللون الرئيسي والخط ولغة المطوية، ثم اختر نوع الطي.</li>
+      <li>املأ كل جزء: الغلاف بعنوانه وجهته وشعاره، ثم الطيّة الداخلية والصفحات الداخلية بعناوينها ونصوصها وصورها، وأخيرا الواجهة الخلفية بالهاتف والبريد والعنوان والموقع. وتستطيع إضافة رمز QR يوجّه إلى موقعك.</li>
+      <li>في القوائم اكتب عنصرا في كل سطر، ولإضافة سعر اكتب الاسم ثم الرمز | ثم السعر.</li>
+      <li>بدّل بين العرض المسطّح والعرض ثلاثي الأبعاد، وجرّب الطيّ والفتح لترى كيف سيبدو الورق فعلا.</li>
+      <li>احفظ العمل، ثم حمّل PDF أو اطبع على الوجهين مع القلب على الحافة القصيرة.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>صيدلي يحضّر مطوية توعوية حول التغذية الصحية. يأخذ قالب الفئة التوعوية بثلاث طيّات، فيكتب في الغلاف عنوان الحملة واسم الصيدلية، وفي الصفحات الداخلية نصائح قصيرة في قائمة من أربع نقاط، ويضع في الخلف رقم الهاتف ورمز QR لصفحة الصيدلية. يطبع عشرين نسخة على ورق A4 من الوجهين ثم يطويها.</p>
+    <h2>أسئلة شائعة</h2>
+    <h3>هل قوالب المطويات مجانية؟</h3>
+    <p>القوالب المجانية الاثنا عشر لا تتطلب شراء. قوالب Premium تُعاين وتُعدَّل مجانا، أما تحميلها بصيغة PDF أو طباعتها فتتطلب دخولا بحساب Google وشراء القالب مرة واحدة عبر PayPal.</p>
+    <h3>كيف أضيف صوري وشعاري في المطوية؟</h3>
+    <p>يمكنك رفع شعار وصورة للغلاف وصور في الصفحات الداخلية، وهي اختيارية في كل جزء.</p>
+    <h3>كيف أطبع المطوية على الوجهين بشكل صحيح؟</h3>
+    <p>اطبعها على الوجهين مع القلب على الحافة القصيرة، وهذا ما تنبّهك إليه الصفحة عند الطباعة.</p>
+    <h3>هل أستطيع تصميم مطوية بالفرنسية أو الإنجليزية؟</h3>
+    <p>نعم، لغة المطوية خيار مستقل في قسم التنسيق، وتتغير معها النصوص النموذجية.</p>
+    <h3>لماذا لم يُحفظ تصميم المطوية الذي عملته؟</h3>
+    <p>قد تكون الصور المرفوعة كبيرة جدا فيتعذر الحفظ، فصغّر حجمها وحاول مرة أخرى.</p>
+  </div>
+</details>
+
 <footer class="mrb-footer">
   <p class="footer-links">
     <a href="../../about.html">من نحن</a>

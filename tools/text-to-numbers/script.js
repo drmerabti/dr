@@ -7,7 +7,7 @@
 
   const I18N = {
     ar: {
-      dir: "rtl", pageTitle: "تحويل الأرقام إلى حروف بالعربية والفرنسية — أكاديمية مرابطي",
+      dir: "rtl", pageTitle: "تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف — أكاديمية مرابطي",
       title: "تحويل الأرقام إلى نص",
       inputPlaceholder: "اكتب الرقم هنا... (مثال: 1500.50)",
       currMainLabel: "اسم العملة (اختياري)", currMainPlaceholder: "مثال: دينار جزائري",
@@ -16,6 +16,7 @@
       outputPlaceholder: "النص سيظهر هنا...",
       hint: "اكتب أي رقم (صحيح أو عشري) وسيتحول إلى نص مكتوب — أضف اسم العملة إن أردت.",
       invalid: "يرجى كتابة رقم صحيح.",
+      tooBig: "الرقم كبير جدًا. الحد الأقصى 15 خانة (أقل من كوادريليون).",
       guideWhatTitle: "ما هي الأداة؟",
       guideWhat: "أداة تحويل الأرقام إلى نص تكتب أي رقم أو مبلغ بالحروف بالعربية أو الفرنسية أو الإنجليزية، مع اسم العملة ووحدتها الفرعية إن أردت. تفيدك في كتابة المبالغ في الشيكات والفواتير والعقود والوصولات دون أخطاء.",
       guideHowTitle: "كيف تستعملها؟",
@@ -42,6 +43,7 @@
       outputPlaceholder: "The text will appear here...",
       hint: "Type any number (whole or decimal) to convert it to written words — add a currency name if you like.",
       invalid: "Please enter a valid number.",
+      tooBig: "The number is too large. The maximum is 15 digits (below one quadrillion).",
       guideWhatTitle: "What is this tool?",
       guideWhat: "Number to Words writes any number or amount out in words in Arabic, French or English, with a currency name and its sub-unit if you wish. It helps you write amounts on cheques, invoices, contracts and receipts without mistakes.",
       guideHowTitle: "How to use it",
@@ -68,6 +70,7 @@
       outputPlaceholder: "Le texte apparaîtra ici...",
       hint: "Écrivez un nombre (entier ou décimal) pour le convertir en lettres — ajoutez le nom d'une devise si vous le souhaitez.",
       invalid: "Veuillez saisir un nombre valide.",
+      tooBig: "Le nombre est trop grand. Maximum : 15 chiffres (moins d'un billiard).",
       guideWhatTitle: "Qu'est-ce que cet outil ?",
       guideWhat: "L'outil Nombre en Lettres écrit n'importe quel nombre ou montant en toutes lettres en arabe, en français ou en anglais, avec le nom de la devise et de sa sous-unité si vous le souhaitez. Il vous aide à rédiger les montants des chèques, factures, contrats et reçus sans erreur.",
       guideHowTitle: "Comment l'utiliser ?",
@@ -175,6 +178,14 @@
 
     if (raw === "" || isNaN(num)) {
       els.outputText.textContent = I18N[lang].invalid;
+      els.outputText.classList.remove("is-placeholder");
+      els.outputText.classList.add("is-error");
+      outputIsPlaceholder = false;
+      return;
+    }
+
+    if (Math.abs(num) > MAX_WORDS_NUMBER) {
+      els.outputText.textContent = I18N[lang].tooBig;
       els.outputText.classList.remove("is-placeholder");
       els.outputText.classList.add("is-error");
       outputIsPlaceholder = false;
