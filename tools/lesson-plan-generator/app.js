@@ -1606,7 +1606,7 @@ function applyUiLang(){
   $$('[data-tip]').forEach(el => { el.setAttribute('data-tiptext', t(el.dataset.tip)); el.setAttribute('aria-label', t(el.dataset.tip)); });
   $('langToggle').textContent = uiLang.toUpperCase();
   $$('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.lang === uiLang));
-  document.title = uiLang === 'ar' ? 'مولد مذكرة تحضير الدروس للأساتذة — أكاديمية مرابطي' : t('tool_name') + (uiLang === 'ar' ? ' — أكاديمية مرابطي' : ' — Merabti Academy');
+  document.title = uiLang === 'ar' ? 'مولّد مذكرة تحضير الدرس للأستاذ PDF — أكاديمية مرابطي' : t('tool_name') + (uiLang === 'ar' ? ' — أكاديمية مرابطي' : ' — Merabti Academy');
   $('colorHint').textContent = t('color_hint', { list: COLOR_TPLS.map(k => k.slice(1)).concat((window.PREMIUM_COLOR || []).map(tplName)).join(uiLang === 'ar' ? '، ' : ', ') });
   setAuthMode(authMode);
   renderAuthUI();

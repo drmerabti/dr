@@ -42,3 +42,6 @@ html.about-scroll .workspace{ height: calc(100vh - var(--topbar-h, 0px)); height
 .about-tool.dark h2{ color: #F5C044; }
 .about-tool.dark h3,
 .about-tool.dark > summary::before{ color: #FFD978; }
+
+/* English pages (books/eng-*): left to right */
+.about-tool[dir="ltr"]{ direction: ltr; text-align: left; font-family: var(--font-en, 'Inter', system-ui, sans-serif); }
