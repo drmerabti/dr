@@ -1,0 +1,30 @@
+/* Collapsible "tool explanation" section (<details class="about-tool">).
+   Plain HTML so crawlers read it; colours follow the host page's own variables. */
+
+.about-tool{
+  max-width: 820px; margin: 18px auto 22px; padding: 0 16px;
+  color: var(--ink, #1E2F40); font-family: var(--font-ar, 'Tajawal', system-ui, sans-serif);
+  direction: rtl; text-align: right; position: relative; z-index: 1;
+}
+.about-tool > summary{
+  cursor: pointer; list-style: none; padding: 12px 16px;
+  background: var(--card-bg, #fff); border: 1px solid var(--line, rgba(30,47,64,.12)); border-radius: 14px;
+  font-weight: 700; font-size: .95rem; color: var(--accent-dark, var(--accent, #22415A));
+}
+.about-tool > summary::-webkit-details-marker{ display: none; }
+.about-tool > summary::before{ content: "+ "; color: var(--accent, #2F5770); }
+.about-tool[open] > summary::before{ content: "− "; }
+.about-tool .about-body{
+  margin-top: 10px; padding: 8px 18px 14px; background: var(--card-bg, #fff);
+  border: 1px solid var(--line, rgba(30,47,64,.12)); border-radius: 14px; line-height: 1.9; font-size: .92rem;
+}
+.about-tool h2{ font-size: 1.05rem; color: var(--accent-dark, var(--accent, #22415A)); margin: 16px 0 6px; }
+.about-tool h3{ font-size: .95rem; color: var(--accent, #2F5770); margin: 12px 0 2px; }
+.about-tool p{ margin: 0 0 6px; }
+.about-tool ol, .about-tool ul{ margin: 0; padding-inline-start: 22px; }
+
+/* Full-screen editor pages (html/body fixed at 100% with overflow hidden): let the page scroll
+   below the editor, so the explanation and the footer can be reached. The editor keeps the
+   full window height. Add class "about-scroll" to <html> on those pages. */
+html.about-scroll, html.about-scroll body{ height: auto; min-height: 100%; overflow-y: auto; }
+html.about-scroll .workspace{ height: calc(100vh - var(--topbar-h, 0px)); height: calc(100dvh - var(--topbar-h, 0px)); }
