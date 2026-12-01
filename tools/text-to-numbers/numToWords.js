@@ -6,13 +6,14 @@
 
 const ZERO_WORDS = { en: "Zero", fr: "Zéro", ar: "صفر" };
 const AND_WORDS  = { en: "and", fr: "et", ar: "و" };
+const MAX_WORDS_NUMBER = 999999999999999;   // 15 digits: the largest value the converter supports
 
 /* ---------------------- ENGLISH ---------------------- */
 
 const EN_ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
   "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
 const EN_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
-const EN_SCALES = ["", "Thousand", "Million", "Billion", "Trillion"];
+const EN_SCALES = ["", "Thousand", "Million", "Billion", "Trillion", "Quadrillion"];
 
 function en_threeDigits(n) {
   let str = "";
@@ -51,7 +52,7 @@ function en_integerToWords(num) {
 const FR_ONES = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
   "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
 const FR_TENS_WORDS = { 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante" };
-const FR_SCALES = ["", "mille", "million", "milliard"];
+const FR_SCALES = ["", "mille", "million", "milliard", "billion", "billiard"];
 
 function fr_twoDigits(n) {
   if (n === 0) return "";
@@ -121,6 +122,8 @@ const AR_SCALES = [
   { singular: "ألف", dual: "ألفان", plural: "آلاف" },
   { singular: "مليون", dual: "مليونان", plural: "ملايين" },
   { singular: "مليار", dual: "ملياران", plural: "مليارات" },
+  { singular: "تريليون", dual: "تريليونان", plural: "تريليونات" },
+  { singular: "كوادريليون", dual: "كوادريليونان", plural: "كوادريليونات" },
 ];
 
 function ar_twoDigits(n) {
@@ -181,9 +184,11 @@ function ar_integerToWords(num) {
  * @returns {string}
  */
 function numberToWords(amount, lang, currencyMain, currencySub) {
+  const negative = isFinite(amount) && amount < 0;
   const safeAmount = isFinite(amount) ? Math.abs(amount) : 0;
-  const intPart = Math.floor(safeAmount);
-  const decPart = Math.round((safeAmount - intPart) * 100);
+  let intPart = Math.floor(safeAmount);
+  let decPart = Math.round((safeAmount - intPart) * 100);
+  if (decPart === 100) { intPart += 1; decPart = 0; }   // 1.999 -> 2.00
 
   let intWords, decWords;
   if (lang === "fr") {
@@ -198,6 +203,9 @@ function numberToWords(amount, lang, currencyMain, currencySub) {
   }
 
   const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  if (negative && (intPart > 0 || decPart > 0)) {
+    intWords = (lang === "ar" ? "سالب " : lang === "fr" ? "moins " : "minus ") + intWords;
+  }
   if (lang !== "ar") intWords = cap(intWords);
 
   // No currency: plain number in words
@@ -211,7 +219,8 @@ function numberToWords(amount, lang, currencyMain, currencySub) {
   // With currency
   let sentence = `${intWords} ${currencyMain}`;
   if (decPart > 0) {
-    sentence += ` ${AND_WORDS[lang]} ${decWords}${currencySub ? " " + currencySub : ""}`;
+    const conj = lang === "ar" ? " و" + decWords : ` ${AND_WORDS[lang]} ${decWords}`;   // Arabic "و" is attached to the word
+    sentence += `${conj}${currencySub ? " " + currencySub : ""}`;
   }
   return sentence.trim();
 }

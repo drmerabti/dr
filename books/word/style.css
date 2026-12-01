@@ -113,7 +113,7 @@ svg{ fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; s
   display: flex; align-items: center; gap: 7px;
   padding: 7px 10px; border-radius: 10px;
   background: var(--page-bg); border: 1px solid var(--line);
-  font-size: .84rem; color: var(--ink-soft); white-space: nowrap;
+  font-size: .84rem; color: var(--ink-soft); white-space: normal; min-width: 0; overflow-wrap: anywhere;
 }
 .bk-facts li b{ color: var(--ink); font-weight: 800; }
 .bk-facts svg{ width: 17px; height: 17px; color: var(--brand); flex-shrink: 0; }
