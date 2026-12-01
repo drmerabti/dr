@@ -2057,6 +2057,14 @@ export default {
     }
 
     // ============ خلاف ذلك: خدمة ملفات الموقع كما هي ============
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    // Unknown address: a real 404 status with the site's own 404 page (never a blank page, never a soft 404).
+    if (assetRes.status === 404 && request.method === 'GET' && !path.startsWith('/api/')) {
+      try {
+        const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', request.url)));
+        if (nf.ok) return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+      } catch (e) { /* fall through to the plain asset answer */ }
+    }
+    return assetRes;
   },
 };

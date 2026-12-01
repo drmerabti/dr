@@ -10,6 +10,7 @@
   gtag('config', 'G-6PKBD7XR0M');
 </script>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الدرس 6: إنشاء استعلام — أكاديمية مرابطي</title>
 <meta name="description" content="كيفية إنشاء استعلام في Access لاستخراج بيانات محددة من الجداول باستخدام شروط بحث.">
@@ -17,8 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://merabti.com/lessons/access-database/lesson-6">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
-     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shared/about-tool.css">
 </head>
 <body>
 
@@ -86,6 +86,40 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
 </nav>
+
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح الدرس السادس: إنشاء استعلام Query في Access</summary>
+  <div class="about-body">
+    <h2>إنشاء استعلام (Query) في Access لاستخراج بيانات محددة</h2>
+    <p>الاستعلام يتيح لك كتابة شرط بحث فيتولى Access تصفية النتائج تلقائيا، بدل البحث اليدوي بين مئات الكتب. يشرح الدرس السادس كيف تنشئ استعلاما يعرض الكتب التي مؤلفها ابن خلدون فقط.</p>
+    <h2>الخطوات والنقاط الأساسية</h2>
+    <ol>
+      <li>من تبويب «Create» اضغط «Query Design».</li>
+      <li>أضف جدول «Books» ثم أغلق نافذة إضافة الجداول.</li>
+      <li>اسحب الحقول المطلوب ظهورها (عنوان الكتاب، المؤلف) إلى الشبكة السفلية.</li>
+      <li>في عمود «المؤلف» وصف «Criteria» اكتب «ابن خلدون» ثم اضغط «Run» (علامة التعجب الحمراء).</li>
+      <li>احفظ الاستعلام باسم «كتب ابن خلدون». والاستعلام لا يخزّن نسخة جديدة من البيانات بل يعرض جزءا من الجدول الأصلي وفق شرطك.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>معلم يريد الكتب التي صدرت بعد 1900 فقط. ينشئ استعلاما ثانيا ويكتب في صف Criteria لعمود سنة النشر «>1900»، فيعرض Access الكتب المطابقة. وحين يعدّل بيانات الجدول الأصلي ينعكس التعديل في الاستعلام تلقائيا.</p>
+    <h2>تمرين تطبيقي</h2>
+    <p>جرّب بنفسك: أنشئ استعلاما ثانيا يعرض فقط الكتب التي سنة نشرها أكبر من 1900. تلميح: في عمود «سنة النشر» وصف Criteria اكتب «>1900» فيفهم Access رموز المقارنة بالطريقة نفسها المستعملة في الرياضيات.</p>
+    <h2>نصائح</h2>
+    <ul>
+      <li>سمِّ الاستعلام باسم يصف نتيجته مثل «كتب ابن خلدون».</li>
+      <li>اضغط Run بعد كل تعديل لتتأكد أن النتيجة هي المطلوبة.</li>
+    </ul>
+    <h2>أسئلة شائعة</h2>
+    <h3>ما الاستعلام في Access؟</h3>
+    <p>أداة تعرض جزءا من بيانات الجداول وفق شرط تضعه، دون تخزين نسخة جديدة منها.</p>
+    <h3>أين أكتب شرط البحث؟</h3>
+    <p>في صف «Criteria» تحت العمود المطلوب.</p>
+    <h3>كيف أبحث عن سنة أكبر من قيمة؟</h3>
+    <p>اكتب في Criteria مثلا «>1900» فيفهم Access رموز المقارنة.</p>
+    <h3>كيف أشغّل الاستعلام؟</h3>
+    <p>بزر «Run» (علامة التعجب الحمراء).</p>
+  </div>
+</details>
 
 <footer class="site-footer">
   <p>© 2026 د. سفيان مرابطي</p>

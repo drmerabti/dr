@@ -10,6 +10,7 @@
   gtag('config', 'G-6PKBD7XR0M');
 </script>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الدرس 7: إنشاء نموذج — أكاديمية مرابطي</title>
 <meta name="description" content="كيفية إنشاء نموذج (Form) في Access لإدخال بيانات الكتب بواجهة سهلة بدل الجدول مباشرة.">
@@ -17,8 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://merabti.com/lessons/access-database/lesson-7">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
-     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shared/about-tool.css">
 </head>
 <body>
 
@@ -85,6 +85,40 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
 </nav>
+
+<details class="about-tool" lang="ar" dir="rtl">
+  <summary>شرح الدرس السابع: إنشاء نموذج Form في Access</summary>
+  <div class="about-body">
+    <h2>إنشاء نموذج (Form) في Access لإدخال البيانات بسهولة</h2>
+    <p>الكتابة مباشرة في الجدول (Datasheet View) قد تكون مربكة عندما يحوي أعمدة كثيرة. يمنحك النموذج (Form) واجهة مرتبة، حقلا تحت الآخر بخط واضح، تسهّل الإدخال على أي شخص حتى لو لم يكن ملمّا ببرنامج Access. هذا هو الدرس السابع.</p>
+    <h2>الخطوات والنقاط الأساسية</h2>
+    <ol>
+      <li>حدد جدول «Books» من قائمة الجداول الجانبية.</li>
+      <li>من تبويب «Create» اضغط «Form» فينشئ Access نموذجا تلقائيا بجميع حقول الجدول.</li>
+      <li>انتقل إلى «Layout View» لتعدّل ترتيب الحقول وتنسيقها بالسحب والإفلات.</li>
+      <li>احفظ النموذج باسم «إضافة كتاب» ثم أضف كتابا جديدا منه، فيظهر تلقائيا في جدول Books.</li>
+      <li>النموذج مرتبط بالجدول ارتباطا حيا: أي تعديل منه ينعكس فورا على الجدول، والعكس صحيح.</li>
+    </ol>
+    <h2>مثال عملي</h2>
+    <p>موظفة استقبال تسجل الكتب الجديدة كل يوم. بدل الجدول المزدحم تستعمل نموذج «إضافة كتاب»، فتكتب العنوان والمؤلف والسنة في حقول واضحة وتضغط للانتقال إلى سجل جديد. وحين تنشئ نموذجا لجدول Loans قد يعرض Access نموذجا فرعيا (Subform) تلقائيا إذا كان الجدولان مرتبطين.</p>
+    <h2>تمرين تطبيقي</h2>
+    <p>جرّب بنفسك: أنشئ نموذجا ثانيا لجدول «Loans» (الاستعارات) واستعمله لتسجيل عملية استعارة جديدة. الحل المتوقع: اتبع الخطوات نفسها: حدد جدول Loans ثم Create ثم Form، وقد يعرض Access نموذجا فرعيا إن كان الجدولان مرتبطين.</p>
+    <h2>نصائح</h2>
+    <ul>
+      <li>استعمل Layout View لضبط ترتيب الحقول بدل ترك الترتيب الافتراضي.</li>
+      <li>جرّب النموذج بإضافة سجل ثم افتح الجدول لتتأكد أنه ظهر فيه.</li>
+    </ul>
+    <h2>أسئلة شائعة</h2>
+    <h3>ما النموذج (Form) في Access؟</h3>
+    <p>واجهة مرتبة لإدخال البيانات وعرضها، ترتبط بجدول وتعدّل بياناته مباشرة.</p>
+    <h3>كيف أنشئ نموذجا بسرعة؟</h3>
+    <p>حدد الجدول ثم Create ثم Form.</p>
+    <h3>ما Layout View؟</h3>
+    <p>عرض لتعديل شكل النموذج وترتيب حقوله بالسحب والإفلات.</p>
+    <h3>ما النموذج الفرعي Subform؟</h3>
+    <p>نموذج يظهر داخل آخر ليعرض سجلات الجدول المرتبط.</p>
+  </div>
+</details>
 
 <footer class="site-footer">
   <p>© 2026 د. سفيان مرابطي</p>
