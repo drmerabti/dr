@@ -1903,6 +1903,15 @@ async function handleFree(request, env, path, ctx) {
     return new Response(obj.body, { headers: Object.assign({ 'Content-Length': String(obj.size) }, headers) });
   }
 
+  // health check: open https://dr.merabti.workers.dev/api/free/health — booleans and variable NAMES only, never a value
+  if (path === '/api/free/health' && request.method === 'GET') {
+    const names = Object.keys(env).filter(k => /free|sign/i.test(k));
+    const files = {};
+    for (const [id, b] of Object.entries(FREE_BOOKS)) files[id] = env.BOOKS ? !!(await env.BOOKS.head(b.file)) : false;
+    return json({ signingSecretSet: !!env.FREE_SIGN_SECRET, signingSecretLength: String(env.FREE_SIGN_SECRET || '').length,
+      similarVariableNames: names, r2Bound: !!env.BOOKS, d1Bound: !!env.DB, filesInR2: files, host: new URL(request.url).host });
+  }
+
   if (path === '/api/free/config' && request.method === 'GET') {
     if (!env.PAYPAL_CLIENT_ID) return json({ error: 'PAYPAL_NOT_CONFIGURED' }, 503);
     return json({ clientId: env.PAYPAL_CLIENT_ID, env: env.PAYPAL_ENV || 'sandbox', currency: 'USD',
