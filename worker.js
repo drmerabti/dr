@@ -60,35 +60,17 @@ const BOOK_CATALOG = {
     currency: 'USD',
     file: 'Bac-Math-100.pdf',
   },
-  'excel-vba': {
-    title: 'الإبداع مع Excel VBA',
-    price: '7.99',
-    currency: 'USD',
-    file: 'Ibdaa-VBA.pdf',
-  },
   'research': {
     title: 'من الفكرة إلى النشر',
     price: '7.99',
     currency: 'USD',
     file: 'IdeaToPub.pdf',
   },
-  'excel-kingdom-1': {
-    title: 'مملكة الخلايا — الجزء الأول',
-    price: '6.99',
-    currency: 'USD',
-    file: 'Mamlaka-Excel.pdf',
-  },
   'excel-kingdom-2': {
     title: 'مملكة الخلايا — الجزء الثاني',
     price: '6.99',
     currency: 'USD',
     file: 'Mamlaka-Excel-2.pdf',
-  },
-  'excel-shortcuts': {
-    title: 'الفأرة أكلها القط',
-    price: '4.99',
-    currency: 'USD',
-    file: 'Mouse-Excel.pdf',
   },
   'shortcuts-wiki': {
     title: 'موسوعة الاختصارات',
@@ -540,7 +522,8 @@ async function handlePaypal(request, env, path, ctx) {
       alertLater(ctx, env, 'download:' + row.order_id, { what: 'تحميل الكتاب: استُنفد عدد التحميلات (' + MAX_DOWNLOADS + ')', orderId: row.order_id, bookId: row.book_id, issue: 'DOWNLOAD_LIMIT_REACHED', buyerEmail: row.buyer_email || '' });
       return downloadError(410, 'استُنفد عدد التحميلات', 'يمكن تحميل الكتاب ' + MAX_DOWNLOADS + ' مرات فقط. راسلنا برقم الطلب ' + row.order_id + '.');
     }
-    const book = BOOK_CATALOG[row.book_id];
+    // buyers from before a book became free keep their links (the file is the same R2 object)
+    const book = BOOK_CATALOG[row.book_id] || FREE_BOOKS[row.book_id];
     const headers = {
       'Content-Type': 'application/pdf',
       'Content-Disposition': `attachment; filename="${book.file}"`,

@@ -100,6 +100,14 @@ www.merabti.com, claude-test-dr.merabti.workers.dev).
   `paypal_alerts`: `order:<id>` / `download:<id>`; with no order ID, book + error + hour. Sent with `waitUntil`.
 - `books/word/build-ad/` (PDF ad-page build tool) is not published (`.assetsignore`, `.vercelignore`).
 
+## Free books (/api/free/*, worker.js "Free books")
+
+`excel-functions`, `excel-vba`, `excel-shortcuts`, `excel-kingdom-1` are free (removed from `BOOK_CATALOG`; old buyers' tokens still
+download via `FREE_BOOKS`). Pages load `books/word/free-book.js/.css` (`#freeBox data-free-book`, `#freeDl`). Download needs a Firebase
+sign-in: `POST /api/free/download` → 5-minute signed one-use link (`GET /api/free/file/:token`), logged in D1 `free_downloads`
+(3 per book per account per UTC day). Support: after the download starts, once a day per user (`support-seen`), PayPal USD 1–100
+(`support-order` / `support-capture`, D1 `free_support`). `GET /api/free/stats` (admins). Secret `FREE_SIGN_SECRET` (dashboard).
+
 ## Icons (ICONS in app.js)
 
 One semi-flat set, based on the reference tools icon (`ICONS.tools` is that icon, its fills on the shared gradients).
