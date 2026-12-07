@@ -26,6 +26,11 @@
     }
   ],
 
+  // Free books (/api/free/*, worker.js "Free books"): excel-functions, excel-vba, excel-shortcuts, excel-kingdom-1.
+  // Needs the dashboard secret FREE_SIGN_SECRET (any long random string): it signs the 5-minute download links.
+  // The PDFs are the existing R2 objects (Excel-Functions.pdf, Ibdaa-VBA.pdf, Mouse-Excel.pdf, Mamlaka-Excel.pdf).
+  // Downloads are logged in D1 table free_downloads; GET /api/free/stats (admins) lists them.
+
   // Workers Logs: every console.log (e.g. "[paypal] capture-order FAILED {...}") is kept and searchable in
   // Cloudflare → Workers & Pages → dr → Observability. head_sampling_rate 1 = keep 100 % of requests.
   // E-mail alerts for failed payments / downloads (Cloudflare Email Routing; sender alerts@merabti.com).

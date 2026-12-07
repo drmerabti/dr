@@ -1807,10 +1807,249 @@ async function handleLesson(request, env, path, ctx) {
   return null;
 }
 
+/* =====================================================================
+   Free books (/api/free/*): the four Excel books are free to download for a signed-in
+   user, plus an optional "support the author" PayPal payment. Independent from the paid
+   books (BOOK_CATALOG, /api/paypal/*, /api/download/*), which are untouched.
+     POST /api/free/download      { bookId }  → { url, expiresIn, left }     (Firebase sign-in)
+     GET  /api/free/file/:token               → the PDF (R2), signed, 5 min, one use
+     GET  /api/free/config                    → { clientId, env, min, max, amounts }
+     POST /api/free/support-seen              → { show }  (true once per user per day)
+     POST /api/free/support-order  { amount } → { id }    (PayPal order, USD 1–100)
+     POST /api/free/support-capture { orderId } → { ok }
+     GET  /api/free/stats                     → downloads per book + reader list (admins only)
+   Files stay as they are in R2 (root of bucket merabtibooks). Secret FREE_SIGN_SECRET
+   (dashboard) signs the temporary links. Test-only: FREE_TEST_JWKS (never set in production).
+===================================================================== */
+const FREE_BOOKS = {
+  'excel-functions': { title: 'موسوعة دوال إكسل – الجزء الأول', file: 'Excel-Functions.pdf' },
+  'excel-vba':       { title: 'الإبداع مع Excel VBA',           file: 'Ibdaa-VBA.pdf' },
+  'excel-shortcuts': { title: 'الفأرة أكلها القط',              file: 'Mouse-Excel.pdf' },
+  'excel-kingdom-1': { title: 'مملكة الخلايا — الجزء الأول',     file: 'Mamlaka-Excel.pdf' },
+};
+const FREE_PER_DAY = 3;          // downloads per account, per book, per day (UTC)
+const FREE_LINK_SECONDS = 300;   // a temporary link lives 5 minutes
+const SUPPORT_MIN = 1, SUPPORT_MAX = 100;
+
+function logFree(step, info) { console.log('[free] ' + step + ' ' + JSON.stringify(Object.assign({ step }, info))); }
+
+async function ensureFreeTables(db) {
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS free_downloads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, email TEXT, book_id TEXT NOT NULL,
+      day TEXT NOT NULL, created_at TEXT NOT NULL, used_at TEXT)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS free_dl_idx ON free_downloads (uid, book_id, day)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS free_support_seen (uid TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (uid, day))`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS free_support (
+      order_id TEXT PRIMARY KEY, uid TEXT NOT NULL, email TEXT, amount TEXT NOT NULL, currency TEXT NOT NULL,
+      status TEXT NOT NULL, capture_id TEXT UNIQUE, env TEXT, created_at TEXT NOT NULL, completed_at TEXT)`),
+  ]);
+}
+
+async function freeUser(request, env) {
+  const claims = await firebaseClaims(request, async () => {
+    if (env.FREE_TEST_JWKS) return JSON.parse(env.FREE_TEST_JWKS).keys || [];
+    return googleKeys();
+  });
+  return claims ? { uid: claims.sub, email: String(claims.email || '').slice(0, 200) } : null;
+}
+
+function b64urlStr(bytes) {
+  let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function freeSign(env, payload) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.FREE_SIGN_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64urlStr(new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload))));
+}
+function sameStr(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function dayKey() { return new Date().toISOString().slice(0, 10); }
+
+async function isFreeAdmin(request, user) {
+  // users/{uid}.isAdmin, read with the user's own token (same rule as the rest of the site)
+  const auth = request.headers.get('Authorization') || '';
+  const r = await fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJECT +
+    '/databases/(default)/documents/users/' + encodeURIComponent(user.uid), { headers: { Authorization: auth } });
+  if (!r.ok) return false;
+  const d = await r.json().catch(() => ({}));
+  return !!(d.fields && d.fields.isAdmin && d.fields.isAdmin.booleanValue === true);
+}
+
+function freeError(status, title, text) { return downloadError(status, title, text); }
+
+async function handleFree(request, env, path, ctx) {
+  const origin = new URL(request.url).origin;
+
+  // ---------- the temporary file link (no sign-in header: the signed link is the proof) ----------
+  const fm = path.match(/^\/api\/free\/file\/([A-Za-z0-9_-]{20,300})\.([A-Za-z0-9_-]{20,64})$/);
+  if (fm && (request.method === 'GET' || request.method === 'HEAD')) {
+    if (!env.FREE_SIGN_SECRET) return freeError(503, 'التحميل غير مفعّل', 'حاول لاحقًا.');
+    if (!sameStr(await freeSign(env, fm[1]), fm[2])) return freeError(403, 'رابط غير صالح', 'ارجع إلى صفحة الكتاب واضغط «تحميل مجاني».');
+    let p;
+    try { p = JSON.parse(new TextDecoder().decode(b64urlBytes(fm[1]))); } catch (e) { return freeError(403, 'رابط غير صالح', 'ارجع إلى صفحة الكتاب.'); }
+    const book = FREE_BOOKS[p.b];
+    if (!book || !(p.e > Math.floor(Date.now() / 1000))) {
+      return freeError(410, 'انتهت صلاحية الرابط', 'الرابط صالح بضع دقائق فقط. ارجع إلى صفحة الكتاب واضغط «تحميل مجاني» من جديد.');
+    }
+    const headers = { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${book.file}"`,
+      'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
+    if (request.method === 'HEAD') {
+      const h = await env.BOOKS.head(book.file);
+      return h ? new Response(null, { headers: Object.assign({ 'Content-Length': String(h.size) }, headers) })
+               : freeError(500, 'الملف غير متاح مؤقتًا', 'حاول لاحقًا.');
+    }
+    await ensureFreeTables(env.DB);
+    const obj = await env.BOOKS.get(book.file);
+    if (!obj) {
+      logFree('file MISSING in R2', { bookId: p.b, file: book.file });
+      alertLater(ctx, env, 'free:' + p.b + ':' + hourKey(), { what: 'كتاب مجاني: الملف غير موجود في R2 (' + book.file + ')', bookId: p.b, issue: 'R2_FILE_MISSING' });
+      return freeError(500, 'الملف غير متاح مؤقتًا', 'حدث خطأ من جهتنا، راسلنا على ' + CONTACT_EMAIL);
+    }
+    // one use per link
+    const upd = await env.DB.prepare(`UPDATE free_downloads SET used_at = ? WHERE id = ? AND used_at IS NULL`)
+      .bind(new Date().toISOString(), p.i).run();
+    if (!upd.meta || upd.meta.changes !== 1) {
+      try { await obj.body.cancel(); } catch (e) {}
+      return freeError(410, 'الرابط استُعمل من قبل', 'كل رابط يعمل مرة واحدة. ارجع إلى صفحة الكتاب واضغط «تحميل مجاني».');
+    }
+    return new Response(obj.body, { headers: Object.assign({ 'Content-Length': String(obj.size) }, headers) });
+  }
+
+  if (path === '/api/free/config' && request.method === 'GET') {
+    if (!env.PAYPAL_CLIENT_ID) return json({ error: 'PAYPAL_NOT_CONFIGURED' }, 503);
+    return json({ clientId: env.PAYPAL_CLIENT_ID, env: env.PAYPAL_ENV || 'sandbox', currency: 'USD',
+      min: SUPPORT_MIN, max: SUPPORT_MAX, amounts: [2, 5, 10] });
+  }
+
+  // ---------- everything below needs the site's sign-in ----------
+  const user = await freeUser(request, env);
+  if (!user) return json({ error: 'SIGN_IN_REQUIRED', message: 'سجّل الدخول بحساب الموقع أولاً.' }, 401);
+  await ensureFreeTables(env.DB);
+
+  if (path === '/api/free/download' && request.method === 'POST') {
+    if (!env.FREE_SIGN_SECRET) return json({ error: 'NOT_CONFIGURED', message: 'التحميل غير مفعّل حاليًا.' }, 503);
+    const body = await readJson(request);
+    const bookId = String(body.bookId || '');
+    const book = FREE_BOOKS[bookId];
+    if (!book) return json({ error: 'UNKNOWN_BOOK', message: 'الكتاب غير موجود.' }, 400);
+    const head = env.BOOKS ? await env.BOOKS.head(book.file) : null;
+    if (!head) {
+      logFree('download FILE MISSING', { bookId, file: book.file });
+      alertLater(ctx, env, 'free:' + bookId + ':' + hourKey(), { what: 'كتاب مجاني: الملف غير موجود في R2 (' + book.file + ')', bookId, issue: 'R2_FILE_MISSING' });
+      return json({ error: 'FILE_MISSING', message: 'الملف غير متاح مؤقتًا، حاول لاحقًا.' }, 503);
+    }
+    const now = new Date(), day = dayKey();
+    // the daily limit is checked and the row written in one statement
+    const ins = await env.DB.prepare(`INSERT INTO free_downloads (uid, email, book_id, day, created_at)
+      SELECT ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM free_downloads WHERE uid = ? AND book_id = ? AND day = ?) < ?`)
+      .bind(user.uid, user.email, bookId, day, now.toISOString(), user.uid, bookId, day, FREE_PER_DAY).run();
+    if (!ins.meta || ins.meta.changes !== 1) {
+      return json({ error: 'DAILY_LIMIT', message: 'وصلت إلى الحد اليومي (' + FREE_PER_DAY + ' تحميلات لكل كتاب). حاول غدًا.' }, 429);
+    }
+    const id = ins.meta.last_row_id;
+    const exp = Math.floor(now.getTime() / 1000) + FREE_LINK_SECONDS;
+    const payload = b64urlStr(new TextEncoder().encode(JSON.stringify({ b: bookId, i: id, e: exp, n: randomToken().slice(0, 12) })));
+    const url = origin + '/api/free/file/' + payload + '.' + await freeSign(env, payload);
+    const row = await env.DB.prepare(`SELECT COUNT(*) AS c FROM free_downloads WHERE uid = ? AND book_id = ? AND day = ?`).bind(user.uid, bookId, day).first();
+    logFree('download link', { bookId, id });
+    return json({ ok: true, url, expiresIn: FREE_LINK_SECONDS, left: Math.max(0, FREE_PER_DAY - (row ? row.c : 0)) });
+  }
+
+  if (path === '/api/free/support-seen' && request.method === 'POST') {
+    const r = await env.DB.prepare(`INSERT OR IGNORE INTO free_support_seen (uid, day) VALUES (?, ?)`).bind(user.uid, dayKey()).run();
+    return json({ show: !!(r.meta && r.meta.changes === 1) });
+  }
+
+  if (path === '/api/free/support-order' && request.method === 'POST') {
+    if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET) return json({ error: 'PAYPAL_NOT_CONFIGURED', message: 'الدفع عبر PayPal غير مُفعّل حاليًا.' }, 503);
+    const body = await readJson(request);
+    const raw = String(body.amount == null ? '' : body.amount).trim();
+    const v = /^\d{1,3}(\.\d{1,2})?$/.test(raw) ? parseFloat(raw) : NaN;
+    if (!(v >= SUPPORT_MIN && v <= SUPPORT_MAX)) {
+      return json({ error: 'BAD_AMOUNT', message: 'المبلغ من ' + SUPPORT_MIN + ' إلى ' + SUPPORT_MAX + ' دولار.' }, 400);
+    }
+    const amount = v.toFixed(2);
+    const r = await paypalCall(env, 'POST', '/v2/checkout/orders', {
+      intent: 'CAPTURE',
+      purchase_units: [{ reference_id: 'support', custom_id: 'support:' + user.uid, description: 'Support the author — merabti.com',
+        amount: { currency_code: 'USD', value: amount } }],
+      application_context: { shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW', brand_name: 'merabti.com' },
+    });
+    logFree(r.ok && r.data.id ? 'support create-order ok' : 'support create-order FAILED', {
+      status: r.status, debugId: r.debugId, orderId: r.data.id || null, error: r.ok ? null : paypalError(r.data) });
+    if (!r.ok || !r.data.id) return json({ error: 'CREATE_FAILED', message: 'تعذّر إنشاء الطلب، حاول مرة أخرى.' }, 502);
+    await env.DB.prepare(`INSERT OR IGNORE INTO free_support (order_id, uid, email, amount, currency, status, env, created_at)
+      VALUES (?, ?, ?, ?, 'USD', 'CREATED', ?, ?)`)
+      .bind(r.data.id, user.uid, user.email, amount, env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox', new Date().toISOString()).run();
+    return json({ id: r.data.id });
+  }
+
+  if (path === '/api/free/support-capture' && request.method === 'POST') {
+    if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_SECRET) return json({ error: 'PAYPAL_NOT_CONFIGURED' }, 503);
+    const body = await readJson(request);
+    const orderId = String(body.orderId || '');
+    if (!/^[A-Z0-9]{8,32}$/.test(orderId)) return json({ error: 'BAD_ORDER', message: 'رقم الطلب غير صالح.' }, 400);
+    const row = await env.DB.prepare(`SELECT * FROM free_support WHERE order_id = ? AND uid = ?`).bind(orderId, user.uid).first();
+    if (!row) return json({ error: 'UNKNOWN_ORDER', message: 'الطلب غير موجود.' }, 404);
+    if (row.status === 'COMPLETED') return json({ ok: true, orderId });
+    let r = await paypalCall(env, 'POST', '/v2/checkout/orders/' + orderId + '/capture', null, { 'PayPal-Request-Id': 'support-' + orderId });
+    const issue = r.data && r.data.details && r.data.details[0] && r.data.details[0].issue;
+    logFree(r.ok ? 'support capture ok' : 'support capture FAILED', { orderId, status: r.status, debugId: r.debugId, issue: issue || null });
+    if (!r.ok && issue === 'ORDER_ALREADY_CAPTURED') r = await paypalCall(env, 'GET', '/v2/checkout/orders/' + orderId);
+    else if (!r.ok) {
+      return json({ error: issue === 'INSTRUMENT_DECLINED' ? 'INSTRUMENT_DECLINED' : 'CAPTURE_FAILED',
+        message: issue === 'INSTRUMENT_DECLINED' ? 'رُفضت وسيلة الدفع، اختر وسيلة أخرى.' : 'لم يكتمل الدفع، لم يُخصم أي مبلغ.' }, issue === 'INSTRUMENT_DECLINED' ? 402 : 502);
+    }
+    const unit = ((r.data || {}).purchase_units || [])[0] || {};
+    const cap = ((unit.payments || {}).captures || [])[0] || {};
+    const amt = cap.amount || {};
+    if (r.data.status !== 'COMPLETED' || cap.status !== 'COMPLETED') return json({ error: 'NOT_COMPLETED', message: 'لم يكتمل الدفع.' }, 402);
+    if (unit.custom_id !== 'support:' + user.uid || amt.currency_code !== 'USD' || toCents(amt.value) !== toCents(row.amount)) {
+      logFree('support capture MISMATCH', { orderId, amount: amt });
+      return json({ error: 'MISMATCH', message: 'تعذّر التحقق من الدفع. راسلنا برقم الطلب: ' + orderId }, 400);
+    }
+    try {
+      await env.DB.prepare(`UPDATE free_support SET status = 'COMPLETED', capture_id = ?, completed_at = ? WHERE order_id = ? AND status <> 'COMPLETED'`)
+        .bind(cap.id || '', new Date().toISOString(), orderId).run();
+    } catch (e) { logFree('support capture DUPLICATE', { orderId }); }
+    return json({ ok: true, orderId });
+  }
+
+  if (path === '/api/free/stats' && request.method === 'GET') {
+    if (!(await isFreeAdmin(request, user))) return json({ error: 'FORBIDDEN' }, 403);
+    const perBook = await env.DB.prepare(`SELECT book_id, COUNT(*) AS downloads, COUNT(DISTINCT uid) AS readers FROM free_downloads GROUP BY book_id`).all();
+    const list = await env.DB.prepare(`SELECT email, book_id, created_at FROM free_downloads ORDER BY id DESC LIMIT 2000`).all();
+    const sup = await env.DB.prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(CAST(amount AS REAL)),0) AS total FROM free_support WHERE status = 'COMPLETED' AND env = 'live'`).first();
+    return json({ perBook: perBook.results, downloads: list.results, support: sup });
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    // ============ Free books: sign-in download with a temporary link + optional support (independent) ============
+    if (path.startsWith('/api/free/')) {
+      if (request.method === 'OPTIONS') return cardsPreflight(request);
+      let res;
+      try {
+        res = await handleFree(request, env, path, ctx);
+      } catch (e) {
+        console.log('[free] route error ' + path + ' ' + (e && e.stack || e));
+        res = json({ error: 'SERVER_ERROR', message: 'حدث خطأ في الخادم، حاول مرة أخرى.' }, 500);
+      }
+      const out = withCors(request, res || json({ error: 'NOT_FOUND' }, 404));
+      out.headers.set('Cache-Control', 'no-store');
+      return out;
+    }
 
     // ============ Lesson-plan generator Premium templates (independent from the books, cards, CV and QR) ============
     if (path.startsWith('/api/lesson/')) {
