@@ -1801,6 +1801,11 @@ async function handleLesson(request, env, path, ctx) {
      POST /api/free/support-order  { amount } → { id }    (PayPal order, USD 1–100)
      POST /api/free/support-capture { orderId } → { ok }
      GET  /api/free/stats                     → downloads per book + reader list (admins only)
+     POST /api/free/hit           { bookId }  → { ok }   (no sign-in: a click on a direct PDF link, see FREE_DIRECT)
+     GET  /api/free/counts                    → { min, counts: { bookId: n } }  (only n > FREE_COUNT_MIN)
+   Download counts shown on the pages: the books above = links actually used (free_downloads.used_at);
+   the direct books (PDF in the repo) = one count per visitor per book per day (free_hits, the visitor is a
+   salted hash of the IP and the day, never the IP itself).
    Files stay as they are in R2 (root of bucket merabtibooks). Secret FREE_SIGN_SECRET
    (dashboard) signs the temporary links. Test-only: FREE_TEST_JWKS (never set in production).
 ===================================================================== */
@@ -1810,6 +1815,9 @@ const FREE_BOOKS = {
   'excel-shortcuts': { title: 'الفأرة أكلها القط',              file: 'Mouse-Excel.pdf' },
   'excel-kingdom-1': { title: 'مملكة الخلايا — الجزء الأول',     file: 'Mamlaka-Excel.pdf' },
 };
+// free books whose PDF is a plain link in the repo (books/<id>/files/…): counted by POST /api/free/hit
+const FREE_DIRECT = ['bac-math-summary', 'word-shortcuts', 'python', 'english-claudio', 'computer', 'bem-math'];
+const FREE_COUNT_MIN = 50;       // a count is shown only above this
 const FREE_PER_DAY = 3;          // downloads per account, per book, per day (UTC)
 const FREE_LINK_SECONDS = 300;   // a temporary link lives 5 minutes
 const SUPPORT_MIN = 1, SUPPORT_MAX = 100;
@@ -1822,6 +1830,8 @@ async function ensureFreeTables(db) {
       id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, email TEXT, book_id TEXT NOT NULL,
       day TEXT NOT NULL, created_at TEXT NOT NULL, used_at TEXT)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS free_dl_idx ON free_downloads (uid, book_id, day)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS free_hits (
+      book_id TEXT NOT NULL, day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (book_id, day, visitor))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS free_support_seen (uid TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (uid, day))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS free_support (
       order_id TEXT PRIMARY KEY, uid TEXT NOT NULL, email TEXT, amount TEXT NOT NULL, currency TEXT NOT NULL,
@@ -1910,6 +1920,33 @@ async function handleFree(request, env, path, ctx) {
     for (const [id, b] of Object.entries(FREE_BOOKS)) files[id] = env.BOOKS ? !!(await env.BOOKS.head(b.file)) : false;
     return json({ signingSecretSet: !!env.FREE_SIGN_SECRET, signingSecretLength: String(env.FREE_SIGN_SECRET || '').length,
       similarVariableNames: names, r2Bound: !!env.BOOKS, d1Bound: !!env.DB, filesInR2: files, host: new URL(request.url).host });
+  }
+
+  // ---------- public download counts ----------
+  if (path === '/api/free/hit' && request.method === 'POST') {
+    const body = await readJson(request);
+    const bookId = String(body.bookId || '');
+    if (!FREE_DIRECT.includes(bookId)) return json({ error: 'UNKNOWN_BOOK' }, 400);
+    await ensureFreeTables(env.DB);
+    const day = dayKey();
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '|' + ip + '|' + (env.FREE_SIGN_SECRET || 'free')));
+    const visitor = [...new Uint8Array(digest)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+    await env.DB.prepare(`INSERT OR IGNORE INTO free_hits (book_id, day, visitor) VALUES (?, ?, ?)`).bind(bookId, day, visitor).run();
+    return json({ ok: true });
+  }
+
+  if (path === '/api/free/counts' && request.method === 'GET') {
+    await ensureFreeTables(env.DB);
+    const [a, b] = await env.DB.batch([
+      env.DB.prepare(`SELECT book_id, COUNT(*) AS n FROM free_downloads WHERE used_at IS NOT NULL GROUP BY book_id`),
+      env.DB.prepare(`SELECT book_id, COUNT(*) AS n FROM free_hits GROUP BY book_id`),
+    ]);
+    const counts = {};
+    for (const r of [...(a.results || []), ...(b.results || [])]) {
+      if ((FREE_BOOKS[r.book_id] || FREE_DIRECT.includes(r.book_id)) && r.n > FREE_COUNT_MIN) counts[r.book_id] = r.n;
+    }
+    return json({ min: FREE_COUNT_MIN, counts });
   }
 
   if (path === '/api/free/config' && request.method === 'GET') {
@@ -2039,7 +2076,7 @@ export default {
         res = json({ error: 'SERVER_ERROR', message: 'حدث خطأ في الخادم، حاول مرة أخرى.' }, 500);
       }
       const out = withCors(request, res || json({ error: 'NOT_FOUND' }, 404));
-      out.headers.set('Cache-Control', 'no-store');
+      out.headers.set('Cache-Control', path === '/api/free/counts' && out.status === 200 ? 'public, max-age=300' : 'no-store');
       return out;
     }
 

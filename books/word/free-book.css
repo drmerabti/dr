@@ -10,6 +10,8 @@
 .fbk-btn svg{ width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fbk-btn:hover{ filter: brightness(1.07); }
 .fbk-btn:disabled{ opacity: .65; cursor: wait; }
+.fbk-btn.fbk-soon, .fbk-btn.fbk-soon:disabled{ opacity: 1; cursor: default; filter: none; color: var(--brand-strong, #14532D);
+  background: #EEF5F0; border: 2px dashed rgba(33,115,70,.45); box-shadow: none; }
 .fbk-btn:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
 .fbk-note{ margin: 10px 0 0; font-size: .82rem; font-weight: 700; color: var(--ink-soft); line-height: 1.7; text-align: center; }
 .fbk-msg{ margin: 8px 0 0; min-height: 1.2em; font-size: .88rem; font-weight: 800; color: var(--brand-strong); text-align: center; }
