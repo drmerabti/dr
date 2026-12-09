@@ -196,6 +196,8 @@
     }).catch(function(){ say('تعذّر الاتصال، حاول مرة أخرى.', true); })
       .then(function(){ busy = false; dlBtn.disabled = false; });
   }
+  // data-soon on #freeBox: the download is not open yet ("قريبًا" button, disabled)
+  if (box.hasAttribute('data-soon')) { dlBtn.disabled = true; return; }
   dlBtn.addEventListener('click', onClick);
 
   /* ---------- support the author (after the download starts, once a day) ---------- */

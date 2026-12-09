@@ -1267,7 +1267,15 @@ html:has(body.ui-v2){ scroll-behavior: smooth; }
   }
 }
 .item-grid.book-grid .book-item:focus-visible{ outline: 3px solid var(--ui-brand-glow, #9cc3d6); outline-offset: 4px; }
+.item-grid.book-grid a.book-item{ position: relative; }
 .book-item > .coming-soon-badge{ position: absolute; top: 8px; inset-inline-start: 8px; margin: 0; }
+/* free books: real download count under the cover (shown above 50) */
+.book-dl-count{
+  display: block; margin-top: 10px;
+  font-size: .82rem; font-weight: 700; line-height: 1.4; text-align: center;
+  color: var(--ui-ink-soft, #5a6c7e);
+}
+.book-dl-count b{ font-family: 'Inter', system-ui, sans-serif; font-weight: 800; color: var(--ui-ink, #13283a); }
 
 /* announced, no cover yet: an empty book outline */
 .item-grid.book-grid .book-soon{

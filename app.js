@@ -419,7 +419,7 @@ const CONTENT = {
     { id: 'book-excel', title_ar: 'موسوعة دوال إكسل – الجزء 1', title_en: 'Excel Functions Encyclopedia – Part 1',
       desc_ar: 'كتاب PDF في 261 صفحة: 226 دالة من القائمة الرسمية لـ Microsoft 365، لكل دالة شرح ومثال على شكل ورقة إكسل. اقرأ الفصل الأول وحمّل الكتاب كاملًا مجانًا.',
       desc_en: 'A 261-page PDF book: 226 functions from the official Microsoft 365 list, each explained with a worked example on an Excel sheet. Read the first chapter and download the whole book for free.',
-      url: 'books/excel-functions/', icon: ICONS.excelApp, badge: 'مجاني', badge_en: 'Free' },
+      url: 'books/excel-functions/', icon: ICONS.excelApp, badge: 'مجاني', badge_en: 'Free', downloadSoon: true },
     { id: 'book-excel-shortcuts', title_ar: 'الفأرة أكلها القط — كل اختصارات إكسل', title_en: 'The Cat Ate the Mouse — All Excel Shortcuts',
       desc_ar: 'كتاب PDF في 124 صفحة: قرابة 150 اختصارًا في إكسل بمفاتيح مرسومة وأمثلة على شكل ورقة إكسل، تمارين وبطاقة ملخص. اقرأ أول 20 صفحة وحمّل الكتاب كاملًا مجانًا.',
       desc_en: 'A 124-page PDF book: about 150 Excel keyboard shortcuts with drawn keys and worked examples on Excel sheets, exercises and a summary card. Read the first 20 pages and download the whole book for free.',
@@ -1013,8 +1013,43 @@ function bookCover(item, admin){
   const src = item.cover || item.url + 'cover.webp';
   a.innerHTML = `<img class="book-cover-img" src="${src}" alt="${title}" loading="lazy" decoding="async"
       onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.webp$/,'.jpg');}">
-    ${(item.comingSoon && admin) ? `<span class="coming-soon-badge">${soonTxt}</span>` : ''}`;
+    ${((item.comingSoon && admin) || item.downloadSoon) ? `<span class="coming-soon-badge">${soonTxt}</span>` : ''}`;
+  // free books: real download count under the cover, only above 50 (the Worker filters)
+  const bookId = (item.url.match(/^books\/([^\/]+)\/$/) || [])[1];
+  if (bookId){
+    bookDownloadCounts().then(counts => {
+      const n = counts[bookId];
+      if (!(n > 50) || a.querySelector('.book-dl-count')) return;
+      const c = document.createElement('span');
+      c.className = 'book-dl-count';
+      const num = Number(n).toLocaleString('en-US');
+      c.innerHTML = lang === 'ar' ? `تم تحميله <b dir="ltr">${num}</b> مرة` : `Downloaded <b>${num}</b> times`;
+      a.appendChild(c);
+    });
+  }
   return a;
+}
+
+// Download counts of the free books (GET /api/free/counts on the Worker): one request per
+// page, kept 5 minutes in sessionStorage; {} when the Worker cannot be reached.
+let _bookDlCounts = null;
+function bookDownloadCounts(){
+  if (_bookDlCounts) return _bookDlCounts;
+  const KEY = 'dlcount:v1';
+  try {
+    const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (c && Date.now() - c.t < 5 * 60 * 1000 && c.counts) return (_bookDlCounts = Promise.resolve(c.counts));
+  } catch (e) { /* storage blocked */ }
+  const api = /\.workers\.dev$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://dr.merabti.workers.dev';
+  _bookDlCounts = fetch(api + '/api/free/counts', { credentials: 'omit' })
+    .then(r => r.ok ? r.json() : {})
+    .then(d => {
+      const counts = (d && d.counts) || {};
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), counts })); } catch (e) { /* ignore */ }
+      return counts;
+    })
+    .catch(() => ({}));
+  return _bookDlCounts;
 }
 
 function findItem(listKey, id){

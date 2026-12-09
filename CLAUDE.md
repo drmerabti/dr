@@ -108,6 +108,14 @@ sign-in: `POST /api/free/download` → 5-minute signed one-use link (`GET /api/f
 (3 per book per account per UTC day). Support: after the download starts, once a day per user (`support-seen`), PayPal USD 1–100
 (`support-order` / `support-capture`, D1 `free_support`). `GET /api/free/stats` (admins). Secret `FREE_SIGN_SECRET` (dashboard).
 
+Download counts («تم تحميله 1,250 مرة»), free books only, shown only above 50: `GET /api/free/counts` (public, cached 5 min) →
+`{ counts }`, already filtered by the Worker (`FREE_COUNT_MIN`). Sign-in books count links actually used (`free_downloads.used_at`);
+the six books with a plain PDF link (`FREE_DIRECT`: bac-math-summary, word-shortcuts, python, english-claudio, computer, bem-math)
+send `POST /api/free/hit` on a click (D1 `free_hits`, one per visitor per book per day; the visitor is a salted hash of IP + day,
+never the IP). Page side: `books/shared/dl-count.js` on all ten free pages (under the download button); books page cards: `bookCover()`
+in app.js. `excel-functions` download is closed for now: `data-soon` on `#freeBox` (disabled «قريبًا» button, free-book.js does not bind
+it) and `downloadSoon: true` on its app.js item («قريبًا» badge on the card, the page stays open for the preview).
+
 ## Icons (ICONS in app.js)
 
 One semi-flat set, based on the reference tools icon (`ICONS.tools` is that icon, its fills on the shared gradients).
