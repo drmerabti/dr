@@ -56,7 +56,7 @@ button{ font-family: inherit; }
   box-shadow: 0 2px 8px rgba(21,36,49,.08); flex-shrink: 0;
 }
 html[dir="rtl"] #backBtn svg, html[dir="rtl"] #editorBackBtn svg{ transform: scaleX(-1); }
-.topbar-title{ font-size: 1.05rem; font-weight: 800; }
+.topbar-title{ font-size: 1.05rem; font-weight: 800; margin: 0; }
 .topbar-actions{ display:flex; align-items:center; gap: 10px; margin-inline-start: auto; flex-wrap: wrap; }
 
 .save-indicator{
@@ -89,7 +89,7 @@ html[dir="rtl"] .user-chip{ padding: 6px 14px 6px 8px; }
 /* ---------------- Locked / Auth ---------------- */
 .locked-hero{ text-align: center; max-width: 560px; margin: 30px auto 30px; }
 .locked-icon{ font-size: 2.6rem; margin-bottom: 12px; }
-.locked-hero h1{ font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; margin: 0 0 10px; }
+.locked-hero h1, .locked-hero h2{ font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; margin: 0 0 10px; }
 .locked-hero p{ color: var(--ink-soft); font-size: .95rem; margin: 0; }
 
 .auth-card{
@@ -459,7 +459,7 @@ html[dir="ltr"] .ap-nav-item:hover{ transform: translateX(4px); }
 /* ---- Main content ---- */
 .ap-main{ flex: 1; padding: 22px 26px; min-width: 0; }
 .ap-section-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-.ap-section-head h1{ font-size: 1.25rem; font-weight: 900; color: var(--ink); margin: 0; }
+.ap-section-head h1, .ap-section-head h2{ font-size: 1.25rem; font-weight: 900; color: var(--ink); margin: 0; }
 .ap-head-actions{ display: flex; gap: 8px; }
 
 .ap-btn{
@@ -690,7 +690,7 @@ html[dir="ltr"] .ap-nav-item:hover{ transform: translateX(4px); }
 .ap-summary-card, .ap-summary-card *, .ap-list-card-icon, .ap-nav-icon, .ap-subject-icon,
 .ap-pay-table th, .ap-pay-table td, .ap-att-table th, .ap-att-table td, .ap-day-cell,
 .icon-btn, .icon-btn *, .ap-btn, .ap-btn *, .ap-notif-item, .ap-notif-item-text,
-.ap-notif-panel-title, .ap-section-head h1, .ap-modal h3{
+.ap-notif-panel-title, .ap-section-head h1, .ap-section-head h2, .ap-modal h3{
   cursor: default; -webkit-user-select: none; user-select: none;
 }
 .ap-list-card, .ap-nav-item, .ap-status-chip, .ap-btn, .ap-day-cell, .ap-pay-table tr[data-emp],
