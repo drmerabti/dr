@@ -865,7 +865,7 @@ function renderBookLangFilter(){
   if (!bar) return;
   bar.classList.remove('hidden');
   const opts = [
-    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: 'AR-books' },
+    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: '/books' },
     { k: 'en', label: 'Eng', title: lang === 'ar' ? 'كتب إنجليزية' : 'English books', href: 'Eng-books' },
   ];
   bar.innerHTML = opts.map(o => `<a class="family-btn ${o.k === activeBookLang ? 'active' : ''}" href="${o.href}" data-book-lang="${o.k}" title="${o.title}" lang="en">${o.label}</a>`).join('');
