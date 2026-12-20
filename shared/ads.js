@@ -1,0 +1,162 @@
+/* Manual AdSense slots (one responsive unit, placed only in calm spots).
+   Used as:
+     <link rel="stylesheet" href="/shared/ads.css">
+     <script src="/shared/ads.js" data-inline="before:.about-tool" data-side="main" defer></script>
+   data-inline  where the one in-page ad goes: "before:<selector>" or "after:<selector>".
+                Never inside a tool's work area, never next to its buttons.
+   data-side    (optional) the element whose content the side ads sit beside. A side ad appears
+                only on wide screens, only in empty side margins (checked on every resize), scrolls
+                with the page (never fixed or sticky) and never covers the tool.
+   The AdSense script is loaded once per page (not again if the page already has it).
+   On a preview host (not merabti.com) a dashed box shows where each ad will go.
+   When an AdSense anchor ad (Auto ads > Anchor) shows at the bottom of a phone screen, html gets
+   the class m-anchor-on and --m-anchor-h, so floating buttons move above it (see ads.css). */
+(function(){
+  'use strict';
+  var CLIENT = 'ca-pub-6597793750103940';
+  var SLOT = '4802706743';
+  var me = document.currentScript;
+  var cfgInline = me && me.getAttribute('data-inline');
+  var cfgSide = me && me.getAttribute('data-side');
+  var host = location.hostname.replace(/^www\./, '');
+  var LIVE = host === 'merabti.com';
+  var rtl = (document.documentElement.getAttribute('dir') || document.dir || 'rtl') !== 'ltr';
+  var LABEL = (document.documentElement.lang || 'ar').indexOf('ar') === 0 ? 'إعلان' : 'Advertisement';
+
+  function loadLib(){
+    if (!LIVE) return;
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
+    document.head.appendChild(s);
+  }
+
+  /* fill a box with the ad unit (or a dashed placeholder on previews) */
+  function fill(box){
+    if (box.getAttribute('data-filled')) return;
+    box.setAttribute('data-filled', '1');
+    if (!LIVE){
+      box.classList.add('m-ad-demo');
+      box.setAttribute('data-demo', 'مكان إعلان — Ad');
+      return;
+    }
+    loadLib();
+    var ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', CLIENT);
+    ins.setAttribute('data-ad-slot', SLOT);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', box.classList.contains('m-ad-side') ? 'false' : 'true');
+    box.appendChild(ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ignore */ }
+  }
+
+  function makeBox(kind){
+    var box = document.createElement('div');
+    box.className = 'm-ad m-ad-' + kind;
+    box.setAttribute('data-label', LABEL);
+    box.setAttribute('aria-label', LABEL);
+    return box;
+  }
+
+  /* fill a box when it comes near the screen (saves loading on long pages) */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); fill(e.target); } });
+  }, { rootMargin: '500px 0px' }) : null;
+  function watch(box){ if (io) io.observe(box); else fill(box); }
+
+  /* ---------- the in-page ad ---------- */
+  function placeInline(){
+    if (!cfgInline || document.querySelector('.m-ad-inline')) return;
+    var m = /^(before|after):(.+)$/.exec(cfgInline.trim());
+    if (!m) return;
+    var ref = document.querySelector(m[2]);
+    if (!ref || !ref.parentNode) return;
+    var box = makeBox('inline');
+    ref.parentNode.insertBefore(box, m[1] === 'before' ? ref : ref.nextSibling);
+    watch(box);
+  }
+
+  /* ---------- side ad, in an empty margin on wide screens ---------- */
+  var side = null;
+  function contentRect(el){
+    var l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
+    Array.prototype.forEach.call(el.children, function(c){
+      if (c.classList.contains('m-ad')) return;
+      var cs = getComputedStyle(c);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') return;
+      var x = c.getBoundingClientRect();
+      if (!x.width || !x.height) return;
+      l = Math.min(l, x.left); r = Math.max(r, x.right); t = Math.min(t, x.top); b = Math.max(b, x.bottom);
+    });
+    return l === Infinity ? null : { left: l, right: r, top: t, bottom: b };
+  }
+  function placeSide(){
+    if (!cfgSide) return;
+    var main = document.querySelector(cfgSide);
+    var vw = document.documentElement.clientWidth;
+    var rc = main && contentRect(main);
+    var room = 0, x = 0, w = 0, top = 0, tall = 0;
+    if (rc && vw >= 1180){
+      var gap = 48;
+      room = rtl ? rc.left : vw - rc.right;            /* the end side: left in Arabic, right in English */
+      w = Math.min(300, Math.floor(room - 2 * gap));
+      x = rtl ? Math.round((rc.left - w) / 2) : Math.round(rc.right + (room - w) / 2);
+      top = rc.top + window.scrollY;
+      tall = rc.bottom - rc.top;
+    }
+    var ok = w >= 160 && tall >= 640;
+    if (!ok){ if (side) side.hidden = true; return; }
+    if (!side){
+      side = makeBox('side');
+      document.body.appendChild(side);
+    }
+    side.hidden = false;
+    side.style.width = w + 'px';
+    /* absolute: against the body when it is positioned, else against the page */
+    var ox = window.scrollX, oy = 0;
+    if (getComputedStyle(document.body).position !== 'static'){
+      var br = document.body.getBoundingClientRect();
+      ox = -br.left; oy = -(br.top + window.scrollY);
+    }
+    side.style.left = Math.round(x + ox) + 'px';
+    side.style.top = Math.round(top + oy) + 'px';
+    fill(side);
+  }
+
+  /* ---------- AdSense anchor ad at the bottom: lift floating buttons above it ---------- */
+  function watchAnchor(){
+    var root = document.documentElement;
+    function check(){
+      var a = document.querySelector('ins.adsbygoogle[data-anchor-status="displayed"]');
+      var h = 0;
+      if (a){
+        var r = a.getBoundingClientRect();
+        if (r.height && r.top > window.innerHeight / 2) h = Math.round(r.height);
+      }
+      root.classList.toggle('m-anchor-on', h > 0);
+      if (h) root.style.setProperty('--m-anchor-h', h + 'px'); else root.style.removeProperty('--m-anchor-h');
+    }
+    new MutationObserver(check).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-anchor-status', 'style'] });
+    window.addEventListener('resize', check);
+  }
+
+  function start(){
+    placeInline();
+    placeSide();
+    var t = 0;
+    function later(){ clearTimeout(t); t = setTimeout(placeSide, 200); }
+    window.addEventListener('resize', later);
+    window.addEventListener('load', later);
+    if (cfgSide && 'ResizeObserver' in window){
+      var main = document.querySelector(cfgSide);
+      if (main) new ResizeObserver(later).observe(main);
+    }
+    if (LIVE) watchAnchor();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

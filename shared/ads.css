@@ -1,0 +1,47 @@
+/* Manual AdSense slots (see shared/ads.js). Calm spots only: never fixed, never sticky,
+   never over a tool or next to its buttons. */
+.m-ad{
+  position: relative;
+  box-sizing: border-box;
+  clear: both;
+}
+.m-ad::before{                      /* small grey label above the ad */
+  content: attr(data-label);
+  display: block;
+  margin-bottom: 6px;
+  font: 500 11px/1.2 Tajawal, Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #8a97a3;
+  text-align: center;
+}
+.m-ad-inline{
+  width: calc(100% - 32px);
+  max-width: 970px;
+  margin: 40px auto;                /* clear space from any button above or below */
+}
+.m-ad-side{
+  position: absolute;               /* scrolls with the page */
+  z-index: 1;
+  min-height: 250px;
+}
+.m-ad-side[hidden]{ display: none; }
+.m-ad ins.adsbygoogle[data-ad-status="unfilled"]{ display: none !important; }
+.m-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none; }
+
+/* preview hosts only (not merabti.com): shows where an ad will go */
+.m-ad-demo::after{
+  content: attr(data-demo);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 110px;
+  border: 2px dashed #9fb4c4; border-radius: 12px;
+  background: rgba(255,255,255,.55);
+  color: #5d7385; font: 700 14px/1.3 Tajawal, Inter, system-ui, sans-serif;
+}
+.m-ad-side.m-ad-demo::after{ min-height: 600px; }
+
+/* AdSense anchor ad at the bottom of a phone: lift floating buttons above it */
+html.m-anchor-on .social-sidebar,
+html.m-anchor-on .m-cta,
+html.m-anchor-on .mtabs{
+  margin-bottom: var(--m-anchor-h, 0px);
+}
