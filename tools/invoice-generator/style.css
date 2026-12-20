@@ -619,6 +619,8 @@ html[lang="ar"] .tpl-elegant .inv-customer-value{ font-family:'Amiri', serif; }
   .panel{ position:absolute; inset:0 0 0 auto; z-index:6; }
   .panel-toggle{ right:auto; left:0; transform:translate(0,-50%); border-radius:0 14px 14px 0; }
   .workspace.collapsed .panel-toggle{ left:auto; right:0; }
+  /* phones: the fill panel covers the preview, so its zoom bar would sit on top of the templates gallery */
+  .workspace:not(.collapsed) .stage-bar{ display:none; }
 }
 
 /* ---------- Print: only the invoice ---------- */
