@@ -297,3 +297,17 @@ border, frame ring, shadow or filter, whatever the page's own logo rules say. CS
 
 `SECTIONS_ROW1` = tools, books (`services`), lessons; `SECTIONS_ROW2` = apps, favorites, training.
 The DOM order is the order (RTL: first card on the right; phones keep the same order).
+
+## Ads (shared/ads.js, shared/ads.css)
+
+One responsive AdSense unit (client ca-pub-6597793750103940, slot 4802706743), placed by `shared/ads.js` only in calm
+spots. A page opts in with `<link rel="stylesheet" href="/shared/ads.css">` and
+`<script src="/shared/ads.js" data-inline="before:.about-tool" [data-side="main"] defer></script>`.
+- `data-inline`: the one in-page ad (`before:` / `after:` a selector). Tools and lists: before the "+ شرح" box;
+  book pages: `after:.bk-chapters`; trainings: `after:.about-tool`. Never inside a tool, quiz or next to its buttons.
+- `data-side`: only for tools whose content sits in a centred column; the side ad appears in the empty end margin
+  on wide screens (measured on each resize), scrolls with the page, never fixed or sticky.
+- No ads on legal, contact, about, pricing, 404 or admin pages. The "+ شرح" boxes stay collapsed.
+- Off merabti.com (previews) dashed boxes show the places instead of ads.
+- AdSense anchor ad (Auto ads › Anchor, set in the AdSense account): floating buttons (`.social-sidebar`, `.m-cta`,
+  `.mtabs`) move above it via `html.m-anchor-on`.
