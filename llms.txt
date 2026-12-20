@@ -1,0 +1,89 @@
+# أكاديمية مرابطي (Merabti academy)
+
+> موقع عربي للدكتور سفيان مرابطي (https://merabti.com): أدوات أونلاين وكتب PDF ودروس وتدريبات تفاعلية لتعلم Word وExcel والحاسوب، وإنجاز الأعمال الإدارية والتعليمية.
+
+## عن الموقع والمؤلف
+
+- المؤلف: د. سفيان مرابطي، حاصل على الدكتوراه في إلكترونيك الطاقة، ورئيس مكتب الدراسات في مصنع إسمنت، ومتخصص في التقنية والصيانة الصناعية، وباحث في المشاريع الطاقوية ينشر في مجلات علمية مصنّفة. ([من نحن](https://merabti.com/about))
+- الأكاديمية منصّة تعليمية رقمية تقدّم دروسًا وتدريبات عملية تسهّل استخدام برامج مايكروسوفت مثل Word وExcel وAccess، وأدوات وتطبيقات تساعد على إنجاز المهام الإدارية والتعليمية والتقنية اليومية.
+- اللغات: المحتوى بالعربية؛ توجد واجهة إنجليزية، وبعض الأدوات تدعم الفرنسية أيضًا؛ وللموقع كتب بالإنجليزية.
+
+## الأقسام الرئيسية
+
+- [الأدوات](https://merabti.com/tools): أدوات أونلاين للمكتب والمدرسة والبيت.
+- [الكتب](https://merabti.com/books): كتب PDF عربية، منها مجاني ومنها للطلب. [الكتب الإنجليزية](https://merabti.com/Eng-books).
+- [الدروس](https://merabti.com/lessons): دروس مصورة خطوة بخطوة.
+- [التطبيقات](https://merabti.com/apps): تطبيقات الذكاء الاصطناعي للنصوص.
+- [التدريب](https://merabti.com/resources): اختبارات وتدريبات تفاعلية.
+- [الأسعار](https://merabti.com/pricing)، [سياسة الخصوصية](https://merabti.com/privacy-policy)، [سياسة الاسترداد](https://merabti.com/refund-policy)، [الشروط والأحكام](https://merabti.com/terms-of-service).
+
+## الأدوات الجاهزة
+
+- [مولّد الفواتير](https://merabti.com/tools/invoice-generator/)
+- [منشئ السيرة الذاتية](https://merabti.com/tools/cv-builder/)
+- [مولّد الامتحانات](https://merabti.com/tools/exam-generator/)
+- [مولّد المطويات](https://merabti.com/tools/brochure-generator/)
+- [مولّد بطاقات التشجيع](https://merabti.com/tools/encouragement-cards/)
+- [مولّد الشهادات](https://merabti.com/tools/certificate-generator/)
+- [مولّد الطلب الإداري](https://merabti.com/tools/admin-request/)
+- [مولّد وصل استلام](https://merabti.com/tools/receipt-generator/)
+- [مساعد البريد المهني](https://merabti.com/tools/mail-assistant/)
+- [مولّد مذكرة أستاذ](https://merabti.com/tools/lesson-plan-generator/)
+- [مولّد بطاقات الأعمال](https://merabti.com/tools/id-cards/)
+- [مولّد جدول زمني](https://merabti.com/tools/schedule/)
+- [مولّد QR Code](https://merabti.com/tools/qr-generator/)
+- [إدارة الحضور والرواتب](https://merabti.com/tools/attendance-payroll/) (تتطلب تسجيل الدخول)
+- [تسيير الميزانية الشهرية](https://merabti.com/tools/budget/)
+- [حاسبة الفرق بين تاريخين](https://merabti.com/tools/date-diff/)
+- [محوّل الوحدات](https://merabti.com/tools/unit-converter/)
+- [محوّل هجري/ميلادي](https://merabti.com/tools/hijri/)
+- [تحويل الأرقام إلى نص](https://merabti.com/tools/text-to-numbers/)
+
+## تطبيقات النصوص (تتطلب تسجيل الدخول)
+
+- [كاشف النص الآلي](https://merabti.com/tools/ai-detector/)
+- [تحويل النص من آلي إلى بشري](https://merabti.com/tools/humanizer/)
+
+## الكتب المتاحة (عربية)
+
+- [الملخص الشامل لبكالوريا الرياضيات](https://merabti.com/books/bac-math-summary/)
+- [بكالوريا — 100 تمرين نحو العشرين](https://merabti.com/books/bac-math-100/)
+- [الملخص الشامل — شهادة التعليم المتوسط (رياضيات)](https://merabti.com/books/bem-math/)
+- [حتى لو كنت من قوم ثمود ستفهم برنامج وورد](https://merabti.com/books/word/)
+- [دليل اختصارات برنامج وورد](https://merabti.com/books/word-shortcuts/)
+- [الفأرة أكلها القط — كل اختصارات إكسل](https://merabti.com/books/excel-shortcuts/)
+- [الإبداع مع Excel VBA — برمج أعمالك بنفسك](https://merabti.com/books/excel-vba/)
+- [مملكة الخلايا — إكسل كأن لم تعرفه من قبل (الجزء الأول)](https://merabti.com/books/excel-kingdom-1/)
+- [مملكة الخلايا — إكسل كأن لم تعرفه من قبل (الجزء الثاني)](https://merabti.com/books/excel-kingdom-2/)
+- [موسوعة الاختصارات — Wiki Shortcuts](https://merabti.com/books/shortcuts-wiki/)
+- [كل اختصارات ماكبوك في مكان واحد](https://merabti.com/books/macbook-shortcuts/)
+- [برمجة بايثون كأن لم تعرفها من قبل](https://merabti.com/books/python/)
+- [تعلم الإنجليزية مع Claudio](https://merabti.com/books/english-claudio/)
+- [كل ما يعرفه المحترفون عن الحاسوب](https://merabti.com/books/computer/)
+- [من الفكرة إلى النشر — منهجية البحث العلمي](https://merabti.com/books/research/)
+
+## الكتب المتاحة (إنجليزية)
+
+- [Cells Kingdom](https://merabti.com/books/eng-cells-kingdom/)
+- [Creativity with Excel VBA](https://merabti.com/books/eng-vba/)
+- [Encyclopedia of Excel Functions](https://merabti.com/books/eng-encyclopedia/)
+- [The Mouse Got Eaten by the Cat](https://merabti.com/books/eng-excel-shortcuts/)
+
+## الدروس المتاحة
+
+- [حلول عملية للحاسوب](https://merabti.com/lessons/pc-solutions/)
+- [أتمتة إكسل بلغة VBA](https://merabti.com/lessons/excel-vba/)
+- [اختصارات لوحة المفاتيح في وورد](https://merabti.com/lessons/word-shortcuts/)
+- [اختصارات لوحة المفاتيح في إكسل](https://merabti.com/lessons/excel-shortcuts/)
+
+## التدريبات المتاحة
+
+- [تدريب شامل في وورد](https://merabti.com/trainings/word-training/)
+- [تدريب شامل في إكسل](https://merabti.com/trainings/excel-training/)
+- [التدريب على لوحة المفاتيح](https://merabti.com/trainings/keyboard-typing/)
+- [غرفة التدريب المباشر](https://merabti.com/trainings/live-room/)
+
+## التواصل
+
+- [صفحة اتصل بنا](https://merabti.com/contact)
+- البريد الإلكتروني: contact@merabti.com

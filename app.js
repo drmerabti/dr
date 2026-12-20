@@ -554,14 +554,14 @@ const CONTENT = {
 // big = shown as a large frameless icon on the home page, glow = its hover / tap halo colour
 // Home order (right to left in RTL, top to bottom on phones): tools, books, lessons, then the rest.
 const SECTIONS_ROW1 = [
-  { key: 'tools',      icon: ICONS.tools,     badge: 'badge-tools',     href: 'tools.html',     big: true,     glow: '#3D7BC0' },
-  { key: 'services',  icon: ICONS.services, badge: 'badge-services',  href: 'books.html',     big: true,    glow: '#3D7BC0' },
-  { key: 'lessons',   icon: ICONS.lessons,  badge: 'badge-lessons',   href: 'lessons.html',   big: true,  glow: '#3D7BC0' },
+  { key: 'tools',      icon: ICONS.tools,     badge: 'badge-tools',     href: '/tools',     big: true,     glow: '#3D7BC0' },
+  { key: 'services',  icon: ICONS.services, badge: 'badge-services',  href: '/books',     big: true,    glow: '#3D7BC0' },
+  { key: 'lessons',   icon: ICONS.lessons,  badge: 'badge-lessons',   href: '/lessons',   big: true,  glow: '#3D7BC0' },
 ];
 const SECTIONS_ROW2 = [
-  { key: 'apps',       icon: ICONS.apps,      badge: 'badge-apps',      href: 'apps.html',      big: true,      glow: '#3D7BC0' },
+  { key: 'apps',       icon: ICONS.apps,      badge: 'badge-apps',      href: '/apps',      big: true,      glow: '#3D7BC0' },
   { key: 'favorites',  icon: ICONS.favorites, badge: 'badge-favorites', href: 'favorites.html', big: true, glow: '#3D7BC0' },
-  { key: 'trainings', icon: ICONS.training, badge: 'badge-training',  href: 'resources.html', big: true, glow: '#3D7BC0' },
+  { key: 'trainings', icon: ICONS.training, badge: 'badge-training',  href: '/resources', big: true, glow: '#3D7BC0' },
 ];
 const SECTIONS = [...SECTIONS_ROW1, ...SECTIONS_ROW2];
 
@@ -865,8 +865,8 @@ function renderBookLangFilter(){
   if (!bar) return;
   bar.classList.remove('hidden');
   const opts = [
-    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: 'AR-books' },
-    { k: 'en', label: 'Eng', title: lang === 'ar' ? 'كتب إنجليزية' : 'English books', href: 'Eng-books' },
+    { k: 'ar', label: 'AR', title: lang === 'ar' ? 'كتب عربية' : 'Arabic books', href: '/books' },
+    { k: 'en', label: 'Eng', title: lang === 'ar' ? 'كتب إنجليزية' : 'English books', href: '/Eng-books' },
   ];
   bar.innerHTML = opts.map(o => `<a class="family-btn ${o.k === activeBookLang ? 'active' : ''}" href="${o.href}" data-book-lang="${o.k}" title="${o.title}" lang="en">${o.label}</a>`).join('');
   bar.querySelectorAll('[data-book-lang]').forEach(btn => {
@@ -1135,8 +1135,8 @@ function initSearch(){
 
   const searchIndex = buildSearchIndex();
   const pageByKey = {
-    lessons: 'lessons.html', apps: 'apps.html', tools: 'tools.html',
-    trainings: 'resources.html', services: 'books.html',
+    lessons: '/lessons', apps: '/apps', tools: '/tools',
+    trainings: '/resources', services: '/books',
   };
 
   searchInput.addEventListener('input', () => {

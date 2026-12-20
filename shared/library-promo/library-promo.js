@@ -28,7 +28,7 @@
   var script = document.currentScript;
   // .../shared/library-promo/library-promo.js → site root
   var root = script ? script.src.replace(/shared\/library-promo\/[^\/]*$/, '') : '/';
-  var BOOKS_URL = root + 'books.html';
+  var BOOKS_URL = '/books';
 
   function lang() {
     return (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'ar';
