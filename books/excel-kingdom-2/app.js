@@ -182,7 +182,7 @@ fillPrices(document);
 })();
 
 /* =====================================================================
-   Free preview (files/excel-kingdom-2-preview.pdf (the first 20 pages)), drawn with pdf.js. Two
+   Free preview (files/excel-kingdom-2-preview.pdf (cover + contents)), drawn with pdf.js. Two
    reading modes on every screen:
      book = a real book that opens right-to-left (StPageFlip),
      pdf  = pages one under the other, as in a PDF reader.

@@ -182,7 +182,7 @@ fillPrices(document);
 })();
 
 /* =====================================================================
-   Free preview (files/macbook-shortcuts-preview.pdf (the first 20 pages)), drawn with pdf.js. Two
+   Free preview (files/macbook-shortcuts-preview.pdf (cover + contents)), drawn with pdf.js. Two
    reading modes on every screen:
      book = a real book that opens right-to-left (StPageFlip),
      pdf  = pages one under the other, as in a PDF reader.
