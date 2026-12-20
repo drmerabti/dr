@@ -182,7 +182,7 @@ fillPrices(document);
 })();
 
 /* =====================================================================
-   Free preview (files/bac-math-100-preview.pdf: the first 25 pages), drawn with pdf.js. Two
+   Free preview (files/bac-math-100-preview.pdf: cover + contents), drawn with pdf.js. Two
    reading modes on every screen:
      book = a real book that opens right-to-left (StPageFlip),
      pdf  = pages one under the other, as in a PDF reader.
