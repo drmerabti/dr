@@ -45,3 +45,10 @@ html.m-anchor-on .m-cta,
 html.m-anchor-on .mtabs{
   margin-bottom: var(--m-anchor-h, 0px);
 }
+
+.m-ad[hidden]{ display: none; }
+/* book pages on phones: the floating download button must not cover the last ad */
+@media (max-width: 860px){
+  .m-ad-2{ margin-bottom: 96px; }
+  .pv-list-end + .m-ad, .m-ad + .pv-list-end{ margin-top: 28px; }
+}

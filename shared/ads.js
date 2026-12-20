@@ -2,8 +2,8 @@
    Used as:
      <link rel="stylesheet" href="/shared/ads.css">
      <script src="/shared/ads.js" data-inline="before:.about-tool" data-side="main" defer></script>
-   data-inline  where the one in-page ad goes: "before:<selector>" or "after:<selector>".
-                Never inside a tool's work area, never next to its buttons.
+   data-inline  where the in-page ads go: "before:<selector>" or "after:<selector>" (see the rules
+                below for several ads, fallbacks and @mobile / @desktop). Never next to a tool's buttons.
    data-side    (optional) the element whose content the side ads sit beside. A side ad appears
                 only on wide screens, only in empty side margins (checked on every resize), scrolls
                 with the page (never fixed or sticky) and never covers the tool.
@@ -68,16 +68,46 @@
   }, { rootMargin: '500px 0px' }) : null;
   function watch(box){ if (io) io.observe(box); else fill(box); }
 
-  /* ---------- the in-page ad ---------- */
+  /* ---------- in-page ads ----------
+     data-inline holds one or more rules separated by "|". A rule is one or more
+     "before:<selector>" / "after:<selector>" targets separated by "," (the first one found wins),
+     optionally ending with "@mobile" (screens up to 860px) or "@desktop" (wider).
+     Rules are checked again when the page changes (e.g. a book preview built after loading),
+     so a box follows its target or waits for it. */
+  var rules = [];
+  var MOBILE = window.matchMedia('(max-width: 860px)');
+  function parseRules(){
+    if (!cfgInline) return;
+    cfgInline.split('|').forEach(function(raw, i){
+      raw = raw.trim(); if (!raw) return;
+      var media = null, m = /@(mobile|desktop)$/.exec(raw);
+      if (m){ media = m[1]; raw = raw.slice(0, m.index).trim(); }
+      var targets = raw.split(',').map(function(t){
+        var x = /^(before|after):(.+)$/.exec(t.trim());
+        return x ? { pos: x[1], sel: x[2].trim() } : null;
+      }).filter(Boolean);
+      if (targets.length) rules.push({ media: media, targets: targets, box: null, n: i });
+    });
+  }
   function placeInline(){
-    if (!cfgInline || document.querySelector('.m-ad-inline')) return;
-    var m = /^(before|after):(.+)$/.exec(cfgInline.trim());
-    if (!m) return;
-    var ref = document.querySelector(m[2]);
-    if (!ref || !ref.parentNode) return;
-    var box = makeBox('inline');
-    ref.parentNode.insertBefore(box, m[1] === 'before' ? ref : ref.nextSibling);
-    watch(box);
+    rules.forEach(function(r){
+      var on = !r.media || (r.media === 'mobile') === MOBILE.matches;
+      var ref = null, pos = null;
+      if (on){
+        for (var k = 0; k < r.targets.length; k++){
+          var el = document.querySelector(r.targets[k].sel);
+          if (el && el.parentNode && el.getClientRects().length){ ref = el; pos = r.targets[k].pos; break; }
+        }
+      }
+      if (!ref){ if (r.box) r.box.hidden = true; return; }
+      if (!r.box){ r.box = makeBox('inline'); r.box.classList.add('m-ad-' + (r.n + 1)); }
+      r.box.hidden = false;
+      var want = pos === 'before' ? ref : ref.nextSibling;
+      if (r.box.parentNode !== ref.parentNode || (pos === 'before' ? ref.previousSibling !== r.box : ref.nextSibling !== r.box)){
+        ref.parentNode.insertBefore(r.box, want);
+      }
+      if (!r.box.getAttribute('data-filled')) watch(r.box);
+    });
   }
 
   /* ---------- side ad, in an empty margin on wide screens ---------- */
@@ -145,7 +175,20 @@
   }
 
   function start(){
+    parseRules();
     placeInline();
+    if (rules.length){
+      var ti = 0;
+      var again = function(){ clearTimeout(ti); ti = setTimeout(placeInline, 300); };
+      new MutationObserver(function(list){
+        for (var i = 0; i < list.length; i++){
+          var t = list[i].target;
+          if (t.closest && t.closest('.m-ad')) continue;     /* the ad's own changes */
+          again(); return;
+        }
+      }).observe(document.body, { subtree: true, childList: true });
+      window.addEventListener('resize', again);
+    }
     placeSide();
     var t = 0;
     function later(){ clearTimeout(t); t = setTimeout(placeSide, 200); }

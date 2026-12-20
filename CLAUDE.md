@@ -303,8 +303,12 @@ The DOM order is the order (RTL: first card on the right; phones keep the same o
 One responsive AdSense unit (client ca-pub-6597793750103940, slot 4802706743), placed by `shared/ads.js` only in calm
 spots. A page opts in with `<link rel="stylesheet" href="/shared/ads.css">` and
 `<script src="/shared/ads.js" data-inline="before:.about-tool" [data-side="main"] defer></script>`.
-- `data-inline`: the one in-page ad (`before:` / `after:` a selector). Tools and lists: before the "+ شرح" box;
-  book pages: `after:.bk-chapters`; trainings: `after:.about-tool`. Never inside a tool, quiz or next to its buttons.
+- `data-inline`: in-page ads, rules split by `|`; a rule is `before:`/`after:` a selector, with `,` fallbacks and an
+  optional `@mobile` (≤ 860px) / `@desktop`; rules are re-checked when the page changes. Tools and lists: before the
+  "+ شرح" box; number-to-text: under the result (`after:.output-wrap`); QR: under the tool (`after:.qr-layout`);
+  trainings: `after:.about-tool`. Book pages (owner's choice): phones = one ad right under the preview pages
+  (before `.pv-list-end`, else after `#preview`) and one at the end (before `.bk-foot`); computers = under the
+  chapters list. Never inside a tool, quiz or next to its buttons.
 - `data-side`: only for tools whose content sits in a centred column; the side ad appears in the empty end margin
   on wide screens (measured on each resize), scrolls with the page, never fixed or sticky.
 - No ads on legal, contact, about, pricing, 404 or admin pages. The "+ شرح" boxes stay collapsed.
