@@ -1393,3 +1393,46 @@ html:has(body.ui-v2){ scroll-behavior: smooth; }
   .ui-v2 #sectionGrid .section-card.icon-card h3,
   .ui-v2 .section-grid-row2 .section-card.icon-card h3{ font-size: .92rem; }
 }
+
+/* ---------- Phones: one contact button instead of the floating icon bar ----------
+   Fixed on the left in both languages, lifted above an AdSense anchor ad (--m-anchor-h, set by shared/ads.js). */
+.social-fab{ display: none; }
+@media (max-width: 760px){
+  main{ padding-bottom: 90px; }
+  .social-fab{
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; z-index: 11;
+    left: 14px; right: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom) + var(--m-anchor-h, 0px));
+    width: 48px; height: 48px; padding: 0;
+    border: 0; border-radius: 50%;
+    background: var(--ui-brand, #1D5C78); color: #fff;
+    box-shadow: 0 8px 22px rgba(19,40,58,.28);
+    cursor: pointer;
+  }
+  .social-fab svg{ width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .social-fab .sf-close{ display: none; }
+  html.social-open .social-fab .sf-open{ display: none; }
+  html.social-open .social-fab .sf-close{ display: block; }
+
+  .social-sidebar,
+  .ui-v2 .social-sidebar{
+    top: auto; right: auto; left: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom) + var(--m-anchor-h, 0px));
+    transform: translateY(8px);
+    flex-direction: column;
+    gap: 8px; padding: 8px;
+    max-width: none;
+    margin-bottom: 0;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  }
+  html.social-open .social-sidebar,
+  html.social-open .ui-v2 .social-sidebar{
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .ui-v2 .social-icon,
+  .ui-v2 .social-icon svg{ width: 36px; height: 36px; }
+}

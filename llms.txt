@@ -11,7 +11,7 @@
 ## الأقسام الرئيسية
 
 - [الأدوات](https://merabti.com/tools): أدوات أونلاين للمكتب والمدرسة والبيت.
-- [الكتب](https://merabti.com/books): كتب PDF عربية، منها مجاني ومنها للطلب. [الكتب الإنجليزية](https://merabti.com/Eng-books).
+- [الكتب](https://merabti.com/books): كتب PDF عربية، منها مجاني ومنها للطلب. [الكتب الإنجليزية](https://merabti.com/eng-books).
 - [الدروس](https://merabti.com/lessons): دروس مصورة خطوة بخطوة.
 - [التطبيقات](https://merabti.com/apps): تطبيقات الذكاء الاصطناعي للنصوص.
 - [التدريب](https://merabti.com/resources): اختبارات وتدريبات تفاعلية.

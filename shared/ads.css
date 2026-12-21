@@ -40,7 +40,6 @@
 .m-ad-side.m-ad-demo::after{ min-height: 600px; }
 
 /* AdSense anchor ad at the bottom of a phone: lift floating buttons above it */
-html.m-anchor-on .social-sidebar,
 html.m-anchor-on .m-cta,
 html.m-anchor-on .mtabs{
   margin-bottom: var(--m-anchor-h, 0px);
