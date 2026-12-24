@@ -96,7 +96,7 @@ const I3D = (() => {
     fill: (d, color) => `<path d="${d}" fill="${color}"/>`,
     rect: (x, y, w, h, r, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`,
     dot: (cx, cy, r, color) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`,
-    text: (x, y, s, size, color) => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="700" text-anchor="middle" direction="ltr" fill="${color}">${s}</text>`,
+    text: (x, y, s, size, color) => `<text x="${x}" y="${y}" font-family="Tajawal, sans-serif" font-size="${size}" font-weight="700" text-anchor="middle" direction="ltr" fill="${color}">${s}</text>`,
     // four-point sparkle (AI)
     spark: (cx, cy, r, m = 'gold') => solid(`path d="M${cx} ${cy - r}Q${cx + r * .18} ${cy - r * .18} ${cx + r} ${cy}Q${cx + r * .18} ${cy + r * .18} ${cx} ${cy + r}Q${cx - r * .18} ${cy + r * .18} ${cx - r} ${cy}Q${cx - r * .18} ${cy - r * .18} ${cx} ${cy - r}Z"`, m, 1.5),
     star: (cx, cy, r, m = 'gold', depth = 1.5) => {

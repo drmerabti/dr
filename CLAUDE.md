@@ -120,7 +120,9 @@ it) and `downloadSoon: true` on its app.js item («قريبًا» badge on the c
 
 **Tool icons (soft 3D, sample under owner review)** — the `tools` items use `TOOL_ICONS` (app.js, after `ICON_DEFS`),
 all drawn with the `I3D` kit: extruded solid + top-lit gradient (`t3-*` in `ICON_DEFS`) + ground shadow; one colour per
-family: admin blue, calc green, edu orange, home purple, pdf red. A new tool icon is added there. The flat set below
+family: admin blue, calc green, edu orange, home purple, pdf red. A new tool icon is added there. Lettering inside icons
+is Tajawal (the site font), never Arial or a system font (owner's rule); preview pictures for the owner are rendered with
+Tajawal loaded too. The flat set below
 still covers every other icon until the owner approves the 3D style for the rest.
 
 One semi-flat set, based on the reference tools icon (`ICONS.tools` is that icon, its fills on the shared gradients).
