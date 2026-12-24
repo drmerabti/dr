@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!-- Built by _build/build.js — edit the sources there, not this file. -->
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number to Words Converter — Write Amounts in Words for Cheques</title>
+<meta name="description" content="Free number to words converter: write any number or amount in words with dollars, pounds, euros or rupees and cents, for cheques, invoices and contracts.">
+<link rel="canonical" href="https://merabti.com/tools/text-to-numbers/en/">
+<link rel="alternate" hreflang="ar" href="https://merabti.com/tools/text-to-numbers/">
+<link rel="alternate" hreflang="en" href="https://merabti.com/tools/text-to-numbers/en/">
+<link rel="alternate" hreflang="fr" href="https://merabti.com/tools/text-to-numbers/fr/">
+<link rel="alternate" hreflang="es" href="https://merabti.com/tools/text-to-numbers/es/">
+<link rel="alternate" hreflang="pt" href="https://merabti.com/tools/text-to-numbers/pt/">
+<link rel="alternate" hreflang="hi" href="https://merabti.com/tools/text-to-numbers/hi/">
+<link rel="alternate" hreflang="tr" href="https://merabti.com/tools/text-to-numbers/tr/">
+<link rel="alternate" hreflang="id" href="https://merabti.com/tools/text-to-numbers/id/">
+<link rel="alternate" hreflang="de" href="https://merabti.com/tools/text-to-numbers/de/">
+<link rel="alternate" hreflang="x-default" href="https://merabti.com/tools/text-to-numbers/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Number to Words Converter — Write Amounts in Words for Cheques">
+<meta property="og:description" content="Free number to words converter: write any number or amount in words with dollars, pounds, euros or rupees and cents, for cheques, invoices and contracts.">
+<meta property="og:url" content="https://merabti.com/tools/text-to-numbers/en/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6PKBD7XR0M');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/text-to-numbers/style.css">
+<script src="/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/shared/about-tool.css">
+<link rel="stylesheet" href="/shared/ads.css">
+</head>
+<body>
+
+<div class="topbar" dir="rtl">
+  <a href="/tools" class="icon-btn" id="backBtn" aria-label="Back to the site" title="Back to the site">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+  </a>
+  <div class="ui-lang" dir="ltr">
+    <button type="button" class="ui-lang-btn" id="uiLangBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uiLangMenu" aria-label="Interface language: English" title="Interface language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>
+      <span id="uiLangCode">EN</span>
+    </button>
+    <ul class="ui-lang-menu" id="uiLangMenu" hidden>
+        <li><a href="/tools/text-to-numbers/" data-lang="ar" hreflang="ar" lang="ar"><b>AR</b><span>العربية</span></a></li>
+        <li><a href="/tools/text-to-numbers/en/" data-lang="en" hreflang="en" lang="en" aria-current="true"><b>EN</b><span>English</span></a></li>
+        <li><a href="/tools/text-to-numbers/fr/" data-lang="fr" hreflang="fr" lang="fr"><b>FR</b><span>Français</span></a></li>
+        <li><a href="/tools/text-to-numbers/es/" data-lang="es" hreflang="es" lang="es"><b>ES</b><span>Español</span></a></li>
+        <li><a href="/tools/text-to-numbers/pt/" data-lang="pt" hreflang="pt" lang="pt"><b>PT</b><span>Português</span></a></li>
+        <li><a href="/tools/text-to-numbers/hi/" data-lang="hi" hreflang="hi" lang="hi"><b>HI</b><span>हिन्दी</span></a></li>
+        <li><a href="/tools/text-to-numbers/tr/" data-lang="tr" hreflang="tr" lang="tr"><b>TR</b><span>Türkçe</span></a></li>
+        <li><a href="/tools/text-to-numbers/id/" data-lang="id" hreflang="id" lang="id"><b>ID</b><span>Bahasa Indonesia</span></a></li>
+        <li><a href="/tools/text-to-numbers/de/" data-lang="de" hreflang="de" lang="de"><b>DE</b><span>Deutsch</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1 class="title" id="titleText">Number to Words</h1>
+
+  <div class="field">
+    <input type="text" inputmode="decimal" id="inputNumber" class="big-input" placeholder="Type a number... (e.g. 1,500.50)" autocomplete="off">
+  </div>
+
+  <div class="currency-field">
+    <label class="mini-label" id="currencyLabel" for="currency">Currency</label>
+    <select id="currency" class="mini-input"><option value="">No currency</option></select>
+  </div>
+
+  <div class="currency-row" id="customCurrency" hidden>
+    <div class="field field-small">
+      <label class="mini-label" id="currMainLabel" for="currencyMain">Currency name</label>
+      <input type="text" id="currencyMain" class="mini-input" placeholder="e.g. Shilling" dir="auto">
+    </div>
+    <div class="field field-small">
+      <label class="mini-label" id="currSubLabel" for="currencySub">Sub-unit name (optional)</label>
+      <input type="text" id="currencySub" class="mini-input" placeholder="e.g. Cent" dir="auto">
+    </div>
+  </div>
+
+  <button type="button" class="generate-btn" id="convertBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="gen-icon"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+    <span id="genLabel">Generate</span>
+  </button>
+
+  <div class="field output-wrap">
+    <div class="output-card">
+      <div class="output-head">
+        <label class="out-lang"><span id="outLangLabel">Result language</span><select id="outLang"><option value="ar">AR العربية</option><option value="en" selected>EN English</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="pt">PT Português</option><option value="hi">HI हिन्दी</option><option value="tr">TR Türkçe</option><option value="id">ID Bahasa Indonesia</option><option value="de">DE Deutsch</option></select></label>
+        <button type="button" class="copy-btn" id="copyBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+      <div class="big-output is-placeholder" id="outputText" aria-live="polite">The words will appear here...</div>
+    </div>
+  </div>
+
+  <p class="hint" id="hintText">Type any number, whole, decimal or negative, and pick a currency if you need one.</p>
+
+  <section class="tool-guide">
+    <div class="guide-card">
+      <h2 class="guide-title" id="guideWhatTitle">What is this tool?</h2>
+      <p class="guide-text" id="guideWhat">Number to Words writes any number or amount out in words in nine languages, with a currency and its sub-unit if you wish. It helps you write amounts on cheques, invoices, contracts and receipts without mistakes.</p>
+    </div>
+
+    <div class="guide-card">
+      <h2 class="guide-title" id="guideHowTitle">How to use it</h2>
+      <ol class="guide-steps" id="guideSteps">
+        <li>Type the number in the large field, whole or decimal (e.g. 1,500.50).</li>
+        <li>Pick a currency from the list if you need one, then click “Generate” or press Enter.</li>
+        <li>For words in another language, choose it in the list above the result, then click “Copy”.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h2 class="guide-title" id="guideFaqTitle">Frequently asked questions</h2>
+      <div class="guide-faq" id="guideFaq">
+        <details><summary>Can I keep the page in English and get the words in another language?</summary><p>Yes. Choose the language in the list above the result: the result changes at once and the page stays in English.</p></details>
+        <details><summary>How are decimals written?</summary><p>Without a currency they are read digit by digit after the word “Point”. With a currency they become the sub-unit, such as “Fifty Cents”.</p></details>
+        <details><summary>Can I type commas in large numbers?</summary><p>Yes: 1,500.50 is read as one thousand five hundred and fifty hundredths.</p></details>
+      </div>
+    </div>
+
+    <a class="guide-video" href="https://youtu.be/-32NH-gmDSE" target="_blank" rel="noopener">
+      <svg class="guide-video-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+      <span id="guideVideoText">Watch the video tutorial (in Arabic)</span>
+    </a>
+  </section>
+</main>
+
+<details class="about-tool" lang="en" dir="ltr">
+  <summary>About the number to words converter</summary>
+  <div class="about-body">
+<h2>Number to words converter for cheques, invoices and contracts</h2>
+<p>This free tool converts numbers to words: type a figure or an amount and get it spelled out, with the currency and its cents. It is used wherever an amount has to be written in words:</p>
+<ul>
+  <li><strong>Cheques (checks)</strong>: the “amount in words” line.</li>
+  <li><strong>Invoices and receipts</strong>: the total in words under the figures.</li>
+  <li><strong>Contracts</strong>: prices, instalments and penalties.</li>
+  <li><strong>Official documents</strong>: purchase orders, statements and declarations.</li>
+</ul>
+<h2>How to use it, step by step</h2>
+<ol>
+  <li>Type the number in the large field.</li>
+  <li>Choose a currency, keep “No currency”, or pick “Other” and type the name and sub-unit yourself.</li>
+  <li>Click “Generate” or press Enter.</li>
+  <li>To get the words in another language, use the “Result language” list above the result. The result changes at once and the page stays in English.</li>
+  <li>Click “Copy” and paste the text into your document.</li>
+</ol>
+<h2>Currencies, cents and pence</h2>
+<p>With a currency from the list, the singular and plural are chosen for you:</p>
+<ul>
+  <li>US dollars and cents: One Thousand Five Hundred US Dollars and Fifty Cents</li>
+  <li>Pounds and pence: One Pound Sterling and One Penny</li>
+  <li>Euros: Twenty-One Euros</li>
+  <li>Indian rupees and paise: Two Hundred Fifty Indian Rupees and Seventy-Five Paise</li>
+</ul>
+<p>With “Other”, the name is written exactly as you type it, so enter the plural form if you need it.</p>
+<h2>Large, decimal and negative numbers</h2>
+<ul>
+  <li>Up to 15 digits (below one quadrillion) are supported.</li>
+  <li>Decimals are rounded to two places (three for the Tunisian dinar). Without a currency they are read digit by digit after “Point”.</li>
+  <li>Use a dot for decimals; commas may separate thousands: 1,500,000.50.</li>
+  <li>Negative numbers start with “Minus”: Minus Forty-Five Point Zero Seven.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+  <li><strong>0</strong>: Zero</li>
+  <li><strong>21</strong>: Twenty-One</li>
+  <li><strong>101</strong>: One Hundred One</li>
+  <li><strong>1,001</strong>: One Thousand One</li>
+  <li><strong>1,000,000</strong>: One Million</li>
+  <li><strong>$2,450.99</strong>: Two Thousand Four Hundred Fifty US Dollars and Ninety-Nine Cents</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do you write an amount in words on a cheque?</h3>
+<p>Write the whole amount, then the currency, then the cents, for example: One Thousand Two Hundred Fifty US Dollars and Seventy-Five Cents. Add “only” at the end so that nothing can be written after it.</p>
+<h3>How do you write 1,000,000 in words?</h3>
+<p>One Million.</p>
+<h3>Is it “one hundred and one” or “one hundred one”?</h3>
+<p>British English usually says “one hundred and one”; American cheques often omit “and” and keep it for the cents. This tool follows the American style.</p>
+<h3>How are cents written in words?</h3>
+<p>Pick the currency: 0.05 dollars becomes “Five Cents”.</p>
+<h3>Is my number sent to a server?</h3>
+<p>No. The conversion runs inside your browser.</p>
+  </div>
+</details>
+
+<footer class="site-footer">
+  <p>© 2026 <span id="ownerName">Dr Soufiane Merabti</span></p>
+  <p class="footer-links">
+    <a href="/about" id="footAbout">About us</a>
+    <a href="/contact" id="footContact">Contact us</a>
+    <a href="/privacy-policy" id="footPrivacy">Privacy policy</a>
+    <a href="/terms-of-service" id="footTerms">Terms of service</a>
+  </p>
+</footer>
+
+<script src="/tools/text-to-numbers/numToWords.js"></script>
+<script src="/tools/text-to-numbers/i18n.js"></script>
+<script src="/tools/text-to-numbers/script.js"></script>
+<script src="/site-nav.js"></script>
+<script src="/shared/ads.js" data-inline="after:.output-wrap" data-side="main" defer></script>
+</body>
+</html>

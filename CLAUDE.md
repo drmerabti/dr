@@ -298,6 +298,20 @@ border, frame ring, shadow or filter, whatever the page's own logo rules say. CS
   (`INV_PRICE`, `INV_PREMIUM`, D1 `inv_orders`, `inv_entitlements`). `INV_SALES` in wrangler.jsonc: **"live"** (owner,
   2026-11-23), honoured only on dr.merabti.workers.dev (`INV_LIVE_HOSTS`).
 
+## Number to Words (tools/text-to-numbers)
+
+- 9 languages (ar, en, fr, es, pt, hi, tr, id, de). One static page per interface language: `/tools/text-to-numbers/`
+  (Arabic, also x-default) and `/tools/text-to-numbers/<lang>/`. **The nine `index.html` files are built**: edit
+  `i18n.js` (strings, titles, descriptions, currency order), `_build/content/<lang>.html` (long explanation,
+  `{{w:NUMBER:CUR:LANG}}` = converter output) or the template in `_build/build.js`, then run
+  `node tools/text-to-numbers/_build/build.js`. `node tools/text-to-numbers/_build/test.js` checks the converter.
+- Interface language (globe button, URL) and result language (list above the result) are separate; picking an
+  interface language also sets the result language. Switching is in place (`history.pushState`).
+- Only the Arabic main address redirects on a first visit (saved `t2n_ui`, else browser language; never robots).
+- `numToWords.js`: grammar per language + `CURRENCIES` (18, with gender / plural forms). Hindi uses लाख / करोड़.
+  The invoice generators have their own separate `numToWords.js`.
+- The top bar is `dir="rtl"` in every language so nothing moves when the language changes.
+
 ## Home order
 
 `SECTIONS_ROW1` = tools, books (`services`), lessons; `SECTIONS_ROW2` = apps, favorites, training.

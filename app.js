@@ -449,7 +449,7 @@ const CONTENT = {
   ============================== */
   tools: [
     { id: 'tool-text-to-numbers', title_ar: 'تحويل الأرقام إلى نص', title_en: 'Number to Words',
-      desc_ar: 'حوّل أي رقم إلى نص مكتوب بالعربية أو الإنجليزية أو الفرنسية، مع إمكانية إضافة اسم العملة.', desc_en: 'Convert any number into written words in Arabic, English, or French, with an optional currency name.',
+      desc_ar: 'حوّل أي رقم أو مبلغ إلى نص مكتوب بتسع لغات، مع العملة وأجزائها.', desc_en: 'Write any number or amount in words in nine languages, with a currency and its cents.',
       url: 'tools/text-to-numbers/', icon: ICONS.numToTextApp, family: ['admin', 'calc'], tier: 'free' },
     { id: 'tool-invoice-generator', title_ar: 'مولّد الفواتير', title_en: 'Invoice Generator',
       desc_ar: 'أنشئ فاتورة احترافية مع شعار، توقيع، ضريبة، وتحويل المبلغ إلى حروف — بثلاث لغات.',

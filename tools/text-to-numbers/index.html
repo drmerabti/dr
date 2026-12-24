@@ -1,6 +1,40 @@
 <!DOCTYPE html>
+<!-- Built by _build/build.js — edit the sources there, not this file. -->
 <html lang="ar" dir="rtl" id="htmlRoot">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){
+  try{
+    var L=["ar","en","fr","es","pt","hi","tr","id","de"], s=localStorage.getItem('t2n_ui');
+    if(!s){ var old=localStorage.getItem('t2n_lang'); if(old==='en'||old==='fr') s=old; }
+    if(!s){
+      if(/bot|crawl|spider|slurp|mediapartners|lighthouse|pagespeed|inspectiontool|headless|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+      var n=navigator.languages||[navigator.language];
+      for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(L.indexOf(c)>-1){ s=c; break; } }
+    }
+    if(s && s!=='ar' && L.indexOf(s)>-1) location.replace('/tools/text-to-numbers/'+s+'/'+location.search+location.hash);
+  }catch(e){}
+})();
+</script>
+<title>تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف — أكاديمية مرابطي</title>
+<meta name="description" content="حوّل أي رقم أو مبلغ إلى حروف عربية صحيحة مع العملة (دينار، ريال، درهم، جنيه) وأجزائها، لكتابة المبلغ بالحروف في الشيكات والفواتير والعقود. مجانًا وبتسع لغات.">
+<link rel="canonical" href="https://merabti.com/tools/text-to-numbers/">
+<link rel="alternate" hreflang="ar" href="https://merabti.com/tools/text-to-numbers/">
+<link rel="alternate" hreflang="en" href="https://merabti.com/tools/text-to-numbers/en/">
+<link rel="alternate" hreflang="fr" href="https://merabti.com/tools/text-to-numbers/fr/">
+<link rel="alternate" hreflang="es" href="https://merabti.com/tools/text-to-numbers/es/">
+<link rel="alternate" hreflang="pt" href="https://merabti.com/tools/text-to-numbers/pt/">
+<link rel="alternate" hreflang="hi" href="https://merabti.com/tools/text-to-numbers/hi/">
+<link rel="alternate" hreflang="tr" href="https://merabti.com/tools/text-to-numbers/tr/">
+<link rel="alternate" hreflang="id" href="https://merabti.com/tools/text-to-numbers/id/">
+<link rel="alternate" hreflang="de" href="https://merabti.com/tools/text-to-numbers/de/">
+<link rel="alternate" hreflang="x-default" href="https://merabti.com/tools/text-to-numbers/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف — أكاديمية مرابطي">
+<meta property="og:description" content="حوّل أي رقم أو مبلغ إلى حروف عربية صحيحة مع العملة (دينار، ريال، درهم، جنيه) وأجزائها، لكتابة المبلغ بالحروف في الشيكات والفواتير والعقود. مجانًا وبتسع لغات.">
+<meta property="og:url" content="https://merabti.com/tools/text-to-numbers/">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
 <script>
@@ -9,30 +43,37 @@
   gtag('js', new Date());
   gtag('config', 'G-6PKBD7XR0M');
 </script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف — أكاديمية مرابطي</title>
-<meta name="description" content="حوّل أي رقم أو مبلغ إلى حروف بالعربية أو الفرنسية أو الإنجليزية مع اسم العملة، لكتابة المبلغ بالحروف في الشيكات والفواتير والعقود.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/text-to-numbers/style.css">
 <script src="/analytics.js"></script>
-<link rel="canonical" href="https://merabti.com/tools/text-to-numbers/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
      crossorigin="anonymous"></script>
-<link rel="stylesheet" href="../../shared/about-tool.css">
+<link rel="stylesheet" href="/shared/about-tool.css">
 <link rel="stylesheet" href="/shared/ads.css">
 </head>
 <body>
 
-<div class="topbar">
+<div class="topbar" dir="rtl">
   <a href="/tools" class="icon-btn" id="backBtn" aria-label="رجوع للموقع" title="رجوع للموقع">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
   </a>
-  <div class="lang-switch" role="group" aria-label="Language switcher">
-    <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-    <button type="button" class="lang-btn" data-lang="en">EN</button>
-    <button type="button" class="lang-btn" data-lang="fr">FR</button>
+  <div class="ui-lang" dir="ltr">
+    <button type="button" class="ui-lang-btn" id="uiLangBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uiLangMenu" aria-label="لغة الواجهة: العربية" title="لغة الواجهة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>
+      <span id="uiLangCode">AR</span>
+    </button>
+    <ul class="ui-lang-menu" id="uiLangMenu" hidden>
+        <li><a href="/tools/text-to-numbers/" data-lang="ar" hreflang="ar" lang="ar" aria-current="true"><b>AR</b><span>العربية</span></a></li>
+        <li><a href="/tools/text-to-numbers/en/" data-lang="en" hreflang="en" lang="en"><b>EN</b><span>English</span></a></li>
+        <li><a href="/tools/text-to-numbers/fr/" data-lang="fr" hreflang="fr" lang="fr"><b>FR</b><span>Français</span></a></li>
+        <li><a href="/tools/text-to-numbers/es/" data-lang="es" hreflang="es" lang="es"><b>ES</b><span>Español</span></a></li>
+        <li><a href="/tools/text-to-numbers/pt/" data-lang="pt" hreflang="pt" lang="pt"><b>PT</b><span>Português</span></a></li>
+        <li><a href="/tools/text-to-numbers/hi/" data-lang="hi" hreflang="hi" lang="hi"><b>HI</b><span>हिन्दी</span></a></li>
+        <li><a href="/tools/text-to-numbers/tr/" data-lang="tr" hreflang="tr" lang="tr"><b>TR</b><span>Türkçe</span></a></li>
+        <li><a href="/tools/text-to-numbers/id/" data-lang="id" hreflang="id" lang="id"><b>ID</b><span>Bahasa Indonesia</span></a></li>
+        <li><a href="/tools/text-to-numbers/de/" data-lang="de" hreflang="de" lang="de"><b>DE</b><span>Deutsch</span></a></li>
+    </ul>
   </div>
 </div>
 
@@ -43,14 +84,19 @@
     <input type="text" inputmode="decimal" id="inputNumber" class="big-input" placeholder="اكتب الرقم هنا... (مثال: 1500.50)" autocomplete="off">
   </div>
 
-  <div class="currency-row">
+  <div class="currency-field">
+    <label class="mini-label" id="currencyLabel" for="currency">العملة</label>
+    <select id="currency" class="mini-input"><option value="">بدون عملة</option></select>
+  </div>
+
+  <div class="currency-row" id="customCurrency" hidden>
     <div class="field field-small">
-      <label class="mini-label" id="currMainLabel">اسم العملة (اختياري)</label>
-      <input type="text" id="currencyMain" class="mini-input" placeholder="مثال: دينار جزائري">
+      <label class="mini-label" id="currMainLabel" for="currencyMain">اسم العملة</label>
+      <input type="text" id="currencyMain" class="mini-input" placeholder="مثال: أوقية" dir="auto">
     </div>
     <div class="field field-small">
-      <label class="mini-label" id="currSubLabel">اسم الوحدة الفرعية (اختياري)</label>
-      <input type="text" id="currencySub" class="mini-input" placeholder="مثال: سنتيم">
+      <label class="mini-label" id="currSubLabel" for="currencySub">اسم الوحدة الفرعية (اختياري)</label>
+      <input type="text" id="currencySub" class="mini-input" placeholder="مثال: خمس" dir="auto">
     </div>
   </div>
 
@@ -60,36 +106,41 @@
   </button>
 
   <div class="field output-wrap">
-    <div class="big-output" id="outputText">النص سيظهر هنا...</div>
-    <button type="button" class="copy-btn" id="copyBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span id="copyLabel">نسخ</span>
-    </button>
+    <div class="output-card">
+      <div class="output-head">
+        <label class="out-lang"><span id="outLangLabel">لغة النتيجة</span><select id="outLang"><option value="ar" selected>AR العربية</option><option value="en">EN English</option><option value="fr">FR Français</option><option value="es">ES Español</option><option value="pt">PT Português</option><option value="hi">HI हिन्दी</option><option value="tr">TR Türkçe</option><option value="id">ID Bahasa Indonesia</option><option value="de">DE Deutsch</option></select></label>
+        <button type="button" class="copy-btn" id="copyBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span id="copyLabel">نسخ</span>
+        </button>
+      </div>
+      <div class="big-output is-placeholder" id="outputText" aria-live="polite">النص سيظهر هنا...</div>
+    </div>
   </div>
 
-  <p class="hint" id="hintText">اكتب أي رقم (صحيح أو عشري) وسيتحول إلى نص مكتوب — أضف اسم العملة إن أردت.</p>
+  <p class="hint" id="hintText">اكتب أي رقم (صحيح أو عشري أو سالب)، واختر العملة إن أردت.</p>
 
   <section class="tool-guide">
     <div class="guide-card">
       <h2 class="guide-title" id="guideWhatTitle">ما هي الأداة؟</h2>
-      <p class="guide-text" id="guideWhat">أداة تحويل الأرقام إلى نص تكتب أي رقم أو مبلغ بالحروف بالعربية أو الفرنسية أو الإنجليزية، مع اسم العملة ووحدتها الفرعية إن أردت. تفيدك في كتابة المبالغ في الشيكات والفواتير والعقود والوصولات دون أخطاء.</p>
+      <p class="guide-text" id="guideWhat">أداة تحويل الأرقام إلى نص تكتب أي رقم أو مبلغ بالحروف بتسع لغات، مع العملة ووحدتها الفرعية إن أردت. تفيدك في كتابة المبالغ في الشيكات والفواتير والعقود والوصولات دون أخطاء.</p>
     </div>
 
     <div class="guide-card">
       <h2 class="guide-title" id="guideHowTitle">كيف تستعملها؟</h2>
       <ol class="guide-steps" id="guideSteps">
         <li>اكتب الرقم في الخانة الكبيرة، صحيحًا أو عشريًا (مثال: 1500.50).</li>
-        <li>أضف اسم العملة ووحدتها الفرعية إن أردت (مثال: دينار جزائري، سنتيم)، ثم اضغط «توليد» أو زر Enter.</li>
-        <li>اضغط «نسخ» لنسخ النص المكتوب بالحروف، ثم ألصقه في الشيك أو الفاتورة أو أي مستند.</li>
+        <li>اختر العملة من القائمة إن أردت، ثم اضغط «توليد» أو زر Enter.</li>
+        <li>لكتابة النتيجة بلغة أخرى اخترها من القائمة أعلى خانة النتيجة، ثم اضغط «نسخ».</li>
       </ol>
     </div>
 
     <div class="guide-card">
       <h2 class="guide-title" id="guideFaqTitle">أسئلة شائعة</h2>
       <div class="guide-faq" id="guideFaq">
-        <details><summary>كيف أحصل على النص بالفرنسية أو الإنجليزية؟</summary><p>اختر FR أو EN من أعلى الصفحة ثم اضغط «توليد» من جديد، فيُكتب الرقم بلغة الواجهة التي اخترتها.</p></details>
-        <details><summary>كيف تُكتب الأرقام بعد الفاصلة؟</summary><p>تُحسب إلى رقمين بعد الفاصلة، وتُكتب بعد كلمة «فاصلة»، أو كوحدة فرعية مثل «خمسون سنتيم» إذا أضفت اسم العملة.</p></details>
-        <details><summary>هل أكتب الفاصلة أم النقطة في الرقم العشري؟</summary><p>كلاهما يصلح: اكتب 1500.50 أو 1500,50 وستحصل على النتيجة نفسها.</p></details>
+        <details><summary>كيف أحصل على النص بالفرنسية أو الإسبانية مع بقاء الواجهة بالعربية؟</summary><p>اختر اللغة من القائمة التي أعلى خانة النتيجة، فتتغير النتيجة فورًا وتبقى الواجهة كما هي.</p></details>
+        <details><summary>كيف تُكتب الأرقام بعد الفاصلة؟</summary><p>تُقرّب إلى رقمين (ثلاثة في الدينار التونسي)، وتُكتب بعد كلمة «فاصلة»، أو كوحدة فرعية مثل «خمسون سنتيمًا» إذا اخترت العملة.</p></details>
+        <details><summary>هل أكتب الفاصلة أم النقطة في الرقم العشري؟</summary><p>كلاهما يصلح في الواجهة العربية: اكتب 1500.50 أو 1500,50 وستحصل على النتيجة نفسها.</p></details>
       </div>
     </div>
 
@@ -103,44 +154,77 @@
 <details class="about-tool" lang="ar" dir="rtl">
   <summary>شرح أداة تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف</summary>
   <div class="about-body">
-    <h2>تحويل الأرقام إلى حروف: كتابة المبلغ بالحروف بالعربية والفرنسية</h2>
-    <p>أداة تحويل الأرقام إلى حروف (كتابة المبلغ بالحروف) لا تكتفي بترجمة الأرقام كلمة بكلمة، بل تطبّق قواعد كل لغة. ففي العربية تستعمل صيغة المثنى والجمع الصحيحة للآلاف والملايين والمليارات: «ألفان» و«ثلاثة آلاف»، «مليونان» و«ثلاثة ملايين»، وتكتب المئات مثل «مئتان» و«ثلاثمائة». وفي الفرنسية تراعي قواعد «quatre-vingts» و«soixante-dix» و«et un». وفي الإنجليزية تفصل الأرقام إلى مجموعات من ثلاث خانات.</p>
-    <p>تفيد هذه القواعد من يكتب شيكا أو فاتورة أو عقدا أو وثيقة رسمية يشترط فيها كتابة المبلغ بالحروف.</p>
-    <h2>ملاحظات في الاستعمال</h2>
-    <ol>
-      <li>تدعم الأداة الأرقام حتى 15 خانة (أقل من كوادريليون) في العربية والفرنسية والإنجليزية، وتعرض رسالة تنبيه إن تجاوزت ذلك. فالعدد 2000000000000 يُكتب «تريليونان» في العربية.</li>
-      <li>الكسر يُقرّب إلى رقمين بعد الفاصلة. بدون عملة يُكتب الجزء العشري بعد كلمة «فاصلة»، ومع العملة يُكتب كوحدة فرعية مثل «خمسون سنتيم».</li>
-      <li>الأرقام السالبة تُكتب بكلمة «سالب» في العربية و«moins» في الفرنسية و«minus» في الإنجليزية قبل الرقم.</li>
-      <li>غيّر لغة الواجهة قبل الضغط على «توليد» فتتغير لغة النص الناتج معها.</li>
-      <li>الرقم صفر يُكتب «صفر» في العربية، وتُكتب الحروف الأولى في الفرنسية والإنجليزية بحرف كبير في بداية النص.</li>
-    </ol>
-    <h2>مثال عملي</h2>
-    <p>محاسب يحرر شيكا بمبلغ 1500.50 دينار جزائري. يكتب الرقم، ويضع «دينار جزائري» في خانة العملة و«سنتيم» في خانة الوحدة الفرعية، فيحصل على نص مثل «ألف وخمسمائة دينار جزائري وخمسون سنتيم». ينسخ النص بزر «نسخ» ويلصقه في الخانة المخصصة للمبلغ بالحروف. ولو اختار اللغة الفرنسية وكتب 1250.75 دون عملة لحصل على «Mille deux cent cinquante virgule soixante-quinze»، وهو ما يتوقعه المتلقي في وثيقة بالفرنسية.</p>
-    <h2>أسئلة إضافية</h2>
-    <h3>هل أنسخ المبلغ بالحروف مباشرة إلى الشيك؟</h3>
-    <p>راجع النص دائما قبل اعتماده، فالمسؤولية عن صحة المبلغ المكتوب تبقى على من يوقّع الوثيقة.</p>
-    <h3>هل يعمل تحويل الأرقام إلى حروف دون إنترنت؟</h3>
-    <p>التحويل يتم داخل المتصفح بملفات الصفحة نفسها، فلا يرسل الرقم إلى أي خادم.</p>
-    <h3>كيف يُكتب الرقم المركب مثل 21 أو 1102 بالعربية؟</h3>
-    <p>تتبع الأداة ترتيب الوحدات قبل العشرات: 21 تُكتب «واحد وعشرون»، و1102 تُكتب «ألف ومائة واثنان»، و3000000 تُكتب «ثلاثة ملايين».</p>
-    <h3>ماذا أكتب في خانة العملة عند كتابة المبلغ بالحروف؟</h3>
-    <p>أي اسم تريده: «دينار جزائري» أو «يورو» أو «دولار»، ويُترك فارغا إن أردت الرقم وحده.</p>
+<h2>تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف (التفقيط)</h2>
+<p>أداة مجانية لتفقيط الأرقام: تكتب الرقم أو المبلغ فتحصل عليه بالحروف وفق قواعد العدد والمعدود، مع اسم العملة وأجزائها. تُستعمل حيث يُطلب المبلغ مكتوبًا بالحروف:</p>
+<ul>
+  <li><strong>الشيكات</strong>: خانة المبلغ بالحروف.</li>
+  <li><strong>الفواتير والوصولات</strong>: عبارة «أوقفت هذه الفاتورة عند مبلغ…».</li>
+  <li><strong>العقود</strong>: قيمة العقد والأقساط والغرامات.</li>
+  <li><strong>الوثائق الرسمية والإدارية</strong>: المحاضر وسندات الطلب وكشوف المصاريف.</li>
+</ul>
+<h2>طريقة الاستعمال خطوة بخطوة</h2>
+<ol>
+  <li>اكتب الرقم في الخانة الكبيرة (الأرقام العربية ١٢٣ مقبولة أيضًا).</li>
+  <li>اختر العملة من القائمة، أو اتركها «بدون عملة»، أو اختر «عملة أخرى» واكتب اسمها ووحدتها الفرعية بنفسك.</li>
+  <li>اضغط «توليد» أو زر Enter.</li>
+  <li>لتكتب النتيجة بلغة أخرى، اخترها من قائمة «لغة النتيجة» أعلى خانة النتيجة: تتغير النتيجة فورًا وتبقى الواجهة بالعربية.</li>
+  <li>اضغط «نسخ» ثم ألصق النص في مستندك.</li>
+</ol>
+<h2>العملات وأجزاؤها</h2>
+<p>عند اختيار العملة من القائمة تضبط الأداة المفرد والمثنى والجمع والتمييز المنصوب، والمذكر والمؤنث:</p>
+<ul>
+  <li>دينار جزائري وسنتيم: ألف وخمسمائة دينار جزائري وخمسون سنتيمًا</li>
+  <li>ريال سعودي وهللة: ثلاثة ريالات سعودية وخمس وعشرون هللة</li>
+  <li>جنيه مصري وقرش: ألفا جنيه مصري</li>
+  <li>درهم مغربي وسنتيم: أحد عشر درهمًا مغربيًا وخمسة سنتيمات</li>
+  <li>دينار تونسي ومليم (ثلاثة أرقام بعد الفاصلة): اثنا عشر دينارًا تونسيًا وثلاثمائة وخمسة وأربعون مليمًا</li>
+  <li>ليرة (مؤنثة): إحدى وعشرون ليرة تركية</li>
+</ul>
+<p>وفي «عملة أخرى» يُكتب الاسم كما أدخلته دون تصريف، فاختر الصيغة المناسبة للعدد.</p>
+<h2>الأرقام الكبيرة والعشرية والسالبة</h2>
+<ul>
+  <li>تقبل الأداة حتى 15 خانة (أقل من كوادريليون).</li>
+  <li>يُقرَّب الكسر إلى رقمين (ثلاثة في الدينار التونسي). بدون عملة يُكتب بعد كلمة «فاصلة»، ومع العملة يُكتب كوحدة فرعية.</li>
+  <li>في الواجهة العربية الفاصلة والنقطة كلتاهما علامة عشرية: 1500.50 أو 1500,50. ولفصل الآلاف استعمل مسافة: 1 500 000.</li>
+  <li>السالب يُكتب بكلمة «سالب»، مثل: سالب خمسة وأربعون فاصلة صفر سبعة.</li>
+</ul>
+<h2>أمثلة عملية</h2>
+<ul>
+  <li><strong>0</strong>: صفر</li>
+  <li><strong>21</strong>: واحد وعشرون</li>
+  <li><strong>101</strong>: مائة وواحد</li>
+  <li><strong>1001 دينار</strong>: ألف ودينار جزائري واحد</li>
+  <li><strong>25 000 دينار</strong>: خمسة وعشرون ألف دينار جزائري</li>
+  <li><strong>1 000 000</strong>: مليون</li>
+</ul>
+<h2>أسئلة شائعة</h2>
+<h3>كيف أكتب المبلغ بالحروف في الشيك؟</h3>
+<p>اكتب المبلغ بالأرقام، واختر عملتك، ثم انسخ النتيجة إلى خانة المبلغ بالحروف. راجع النص قبل التوقيع، ويحسن إضافة «فقط لا غير» في آخره حتى لا يُزاد عليه.</p>
+<h3>ما معنى تفقيط المبلغ؟</h3>
+<p>التفقيط هو كتابة المبلغ بالحروف إلى جانب كتابته بالأرقام، لمنع تغييره أو الخلاف في قراءته.</p>
+<h3>كيف أكتب 21 ألف دينار بالحروف؟</h3>
+<p>واحد وعشرون ألف دينار جزائري.</p>
+<h3>كيف أكتب المبلغ بالحروف بالفرنسية؟</h3>
+<p>اختر FR من قائمة «لغة النتيجة». مثال 1500.50 دينار: Mille cinq cents dinars algériens et cinquante centimes.</p>
+<h3>هل يُرسل الرقم إلى خادم؟</h3>
+<p>لا، التحويل يتم داخل متصفحك.</p>
   </div>
 </details>
 
 <footer class="site-footer">
-  <p>© 2026 د. سفيان مرابطي</p>
+  <p>© 2026 <span id="ownerName">د. سفيان مرابطي</span></p>
   <p class="footer-links">
-    <a href="/about">من نحن</a>
-    <a href="/contact">اتصل بنا</a>
-    <a href="/privacy-policy">سياسة الخصوصية</a>
-    <a href="/terms-of-service">الشروط والأحكام</a>
+    <a href="/about" id="footAbout">من نحن</a>
+    <a href="/contact" id="footContact">اتصل بنا</a>
+    <a href="/privacy-policy" id="footPrivacy">سياسة الخصوصية</a>
+    <a href="/terms-of-service" id="footTerms">الشروط والأحكام</a>
   </p>
 </footer>
 
-<script src="numToWords.js"></script>
-<script src="script.js"></script>
-<script src="../../site-nav.js"></script>
+<script src="/tools/text-to-numbers/numToWords.js"></script>
+<script src="/tools/text-to-numbers/i18n.js"></script>
+<script src="/tools/text-to-numbers/script.js"></script>
+<script src="/site-nav.js"></script>
 <script src="/shared/ads.js" data-inline="after:.output-wrap" data-side="main" defer></script>
 </body>
 </html>

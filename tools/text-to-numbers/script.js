@@ -1,158 +1,133 @@
 // ============================================================
-// script.js — Number to Words tool UI logic
+// script.js — Number to Words tool UI logic.
+// Two separate languages: the interface language (the URL, the globe
+// button) and the result language (the list above the result).
+// Needs numToWords.js and i18n.js.
 // ============================================================
-
 (function () {
   "use strict";
 
-  const I18N = {
-    ar: {
-      dir: "rtl", pageTitle: "تحويل الأرقام إلى حروف وكتابة المبلغ بالحروف — أكاديمية مرابطي",
-      title: "تحويل الأرقام إلى نص",
-      inputPlaceholder: "اكتب الرقم هنا... (مثال: 1500.50)",
-      currMainLabel: "اسم العملة (اختياري)", currMainPlaceholder: "مثال: دينار جزائري",
-      currSubLabel: "اسم الوحدة الفرعية (اختياري)", currSubPlaceholder: "مثال: سنتيم",
-      generate: "توليد", copy: "نسخ", copied: "تم النسخ!",
-      outputPlaceholder: "النص سيظهر هنا...",
-      hint: "اكتب أي رقم (صحيح أو عشري) وسيتحول إلى نص مكتوب — أضف اسم العملة إن أردت.",
-      invalid: "يرجى كتابة رقم صحيح.",
-      tooBig: "الرقم كبير جدًا. الحد الأقصى 15 خانة (أقل من كوادريليون).",
-      guideWhatTitle: "ما هي الأداة؟",
-      guideWhat: "أداة تحويل الأرقام إلى نص تكتب أي رقم أو مبلغ بالحروف بالعربية أو الفرنسية أو الإنجليزية، مع اسم العملة ووحدتها الفرعية إن أردت. تفيدك في كتابة المبالغ في الشيكات والفواتير والعقود والوصولات دون أخطاء.",
-      guideHowTitle: "كيف تستعملها؟",
-      guideSteps: [
-        "اكتب الرقم في الخانة الكبيرة، صحيحًا أو عشريًا (مثال: 1500.50).",
-        "أضف اسم العملة ووحدتها الفرعية إن أردت (مثال: دينار جزائري، سنتيم)، ثم اضغط «توليد» أو زر Enter.",
-        "اضغط «نسخ» لنسخ النص المكتوب بالحروف، ثم ألصقه في الشيك أو الفاتورة أو أي مستند.",
-      ],
-      guideFaqTitle: "أسئلة شائعة",
-      guideFaq: [
-        ["كيف أحصل على النص بالفرنسية أو الإنجليزية؟", "اختر FR أو EN من أعلى الصفحة ثم اضغط «توليد» من جديد، فيُكتب الرقم بلغة الواجهة التي اخترتها."],
-        ["كيف تُكتب الأرقام بعد الفاصلة؟", "تُحسب إلى رقمين بعد الفاصلة، وتُكتب بعد كلمة «فاصلة»، أو كوحدة فرعية مثل «خمسون سنتيم» إذا أضفت اسم العملة."],
-        ["هل أكتب الفاصلة أم النقطة في الرقم العشري؟", "كلاهما يصلح: اكتب 1500.50 أو 1500,50 وستحصل على النتيجة نفسها."],
-      ],
-      guideVideo: "شاهد شرح الأداة بالفيديو",
-    },
-    en: {
-      dir: "ltr", pageTitle: "Number to Words — Merabti Academy",
-      title: "Number to Words",
-      inputPlaceholder: "Type a number here... (e.g. 1500.50)",
-      currMainLabel: "Currency name (optional)", currMainPlaceholder: "e.g. US Dollar",
-      currSubLabel: "Sub-unit name (optional)", currSubPlaceholder: "e.g. Cent",
-      generate: "Generate", copy: "Copy", copied: "Copied!",
-      outputPlaceholder: "The text will appear here...",
-      hint: "Type any number (whole or decimal) to convert it to written words — add a currency name if you like.",
-      invalid: "Please enter a valid number.",
-      tooBig: "The number is too large. The maximum is 15 digits (below one quadrillion).",
-      guideWhatTitle: "What is this tool?",
-      guideWhat: "Number to Words writes any number or amount out in words in Arabic, French or English, with a currency name and its sub-unit if you wish. It helps you write amounts on cheques, invoices, contracts and receipts without mistakes.",
-      guideHowTitle: "How to use it",
-      guideSteps: [
-        "Type the number in the large field, whole or decimal (e.g. 1500.50).",
-        "Add a currency name and its sub-unit if you like (e.g. Dollar, Cent), then click “Generate” or press Enter.",
-        "Click “Copy” to copy the text in words, then paste it into your cheque, invoice or any document.",
-      ],
-      guideFaqTitle: "Frequently asked questions",
-      guideFaq: [
-        ["How do I get the text in French or Arabic?", "Choose FR or عربي at the top of the page and click “Generate” again: the number is written in the interface language you picked."],
-        ["How are decimals written?", "They are rounded to two decimal places and written after the word “point”, or as a sub-unit such as “Fifty cents” when you add a currency name."],
-        ["Should I type a comma or a dot for decimals?", "Either works: type 1500.50 or 1500,50 and you will get the same result."],
-      ],
-      guideVideo: "Watch the video tutorial",
-    },
-    fr: {
-      dir: "ltr", pageTitle: "Nombre en Lettres — Académie Merabti",
-      title: "Nombre en Lettres",
-      inputPlaceholder: "Écrivez un nombre ici... (ex. 1500.50)",
-      currMainLabel: "Nom de la devise (optionnel)", currMainPlaceholder: "ex. Dinar Algérien",
-      currSubLabel: "Nom de la sous-unité (optionnel)", currSubPlaceholder: "ex. Centime",
-      generate: "Générer", copy: "Copier", copied: "Copié !",
-      outputPlaceholder: "Le texte apparaîtra ici...",
-      hint: "Écrivez un nombre (entier ou décimal) pour le convertir en lettres — ajoutez le nom d'une devise si vous le souhaitez.",
-      invalid: "Veuillez saisir un nombre valide.",
-      tooBig: "Le nombre est trop grand. Maximum : 15 chiffres (moins d'un billiard).",
-      guideWhatTitle: "Qu'est-ce que cet outil ?",
-      guideWhat: "L'outil Nombre en Lettres écrit n'importe quel nombre ou montant en toutes lettres en arabe, en français ou en anglais, avec le nom de la devise et de sa sous-unité si vous le souhaitez. Il vous aide à rédiger les montants des chèques, factures, contrats et reçus sans erreur.",
-      guideHowTitle: "Comment l'utiliser ?",
-      guideSteps: [
-        "Saisissez le nombre dans le grand champ, entier ou décimal (ex. 1500.50).",
-        "Ajoutez le nom de la devise et de sa sous-unité si vous le souhaitez (ex. Dinar Algérien, Centime), puis cliquez sur « Générer » ou appuyez sur Entrée.",
-        "Cliquez sur « Copier » pour copier le texte en lettres, puis collez-le dans votre chèque, votre facture ou tout autre document.",
-      ],
-      guideFaqTitle: "Questions fréquentes",
-      guideFaq: [
-        ["Comment obtenir le texte en arabe ou en anglais ?", "Choisissez عربي ou EN en haut de la page puis cliquez de nouveau sur « Générer » : le nombre est écrit dans la langue de l'interface choisie."],
-        ["Comment les décimales sont-elles écrites ?", "Elles sont arrondies à deux chiffres après la virgule et écrites après le mot « virgule », ou comme sous-unité, par exemple « cinquante centimes », si vous ajoutez une devise."],
-        ["Faut-il taper une virgule ou un point ?", "Les deux fonctionnent : tapez 1500.50 ou 1500,50 et vous obtiendrez le même résultat."],
-      ],
-      guideVideo: "Regarder la vidéo explicative",
-    },
-  };
-
-  let lang = localStorage.getItem("t2n_lang") || "ar";
+  const { I18N, ORDER, BASE, pathOf, CURRENCY_ORDER } = window.T2N;
+  const SITE = "https://merabti.com";
+  const UI_KEY = "t2n_ui";      // set only when the visitor picks a language
+  const OUT_KEY = "t2n_out";    // { ui, out }: result language chosen under an interface language
 
   const $ = (id) => document.getElementById(id);
-  const els = {
-    htmlRoot: $("htmlRoot"),
-    pageTitle: $("pageTitle"),
-    titleText: $("titleText"),
-    inputNumber: $("inputNumber"),
-    currMainLabel: $("currMainLabel"),
-    currencyMain: $("currencyMain"),
-    currSubLabel: $("currSubLabel"),
-    currencySub: $("currencySub"),
-    genLabel: $("genLabel"),
-    convertBtn: $("convertBtn"),
-    outputText: $("outputText"),
-    copyBtn: $("copyBtn"),
-    copyLabel: $("copyLabel"),
-    hintText: $("hintText"),
-    backBtn: $("backBtn"),
-    langBtns: document.querySelectorAll(".lang-btn"),
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
 
-  let outputIsPlaceholder = true;
+  const root = document.documentElement;
+  let ui = ORDER.includes(root.lang) ? root.lang : "ar";
+  let out = ui;
+  try {
+    const saved = JSON.parse(store.get(OUT_KEY) || "null");
+    if (saved && saved.ui === ui && ORDER.includes(saved.out)) out = saved.out;
+  } catch (e) { /* ignore a damaged value */ }
 
-  function applyLanguage() {
-    const dict = I18N[lang];
-    els.htmlRoot.setAttribute("lang", lang);
-    els.htmlRoot.setAttribute("dir", dict.dir);
-    document.title = dict.pageTitle;
-    els.titleText.textContent = dict.title;
-    els.inputNumber.placeholder = dict.inputPlaceholder;
-    els.currMainLabel.textContent = dict.currMainLabel;
-    els.currencyMain.placeholder = dict.currMainPlaceholder;
-    els.currSubLabel.textContent = dict.currSubLabel;
-    els.currencySub.placeholder = dict.currSubPlaceholder;
-    els.genLabel.textContent = dict.generate;
-    els.copyLabel.textContent = dict.copy;
-    els.hintText.textContent = dict.hint;
-    applyGuide(dict);
+  // what the result box shows: null (placeholder), { error } or { parsed }
+  let result = null;
 
-    if (outputIsPlaceholder) {
-      els.outputText.textContent = dict.outputPlaceholder;
-      els.outputText.classList.add("is-placeholder");
+  const input = $("inputNumber");
+  const currency = $("currency");
+  const custom = $("customCurrency");
+  const main = $("currencyMain");
+  const sub = $("currencySub");
+  const output = $("outputText");
+  const outSelect = $("outLang");
+  const menuBtn = $("uiLangBtn");
+  const menu = $("uiLangMenu");
+
+  const setText = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+  const capital = (s, lang) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
+
+  /* ---------- result ---------- */
+
+  function render() {
+    const t = I18N[ui];
+    let text = t.outputPlaceholder, lang = ui, cls = "is-placeholder";
+    if (result && result.parsed) {
+      const words = numberToWords(result.parsed, out, {
+        currency: currency.value, main: main.value, sub: sub.value,
+      });
+      if (words === null) { text = t.tooBig; cls = "is-error"; }
+      else { text = words; lang = out; cls = ""; }
+    } else if (result) {
+      text = t[result.error];
+      cls = "is-error";
     }
-
-    els.langBtns.forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    localStorage.setItem("t2n_lang", lang);
+    output.textContent = text;
+    output.lang = lang;
+    output.dir = I18N[lang].dir;
+    output.classList.toggle("is-placeholder", cls === "is-placeholder");
+    output.classList.toggle("is-error", cls === "is-error");
+    $("copyBtn").disabled = cls !== "";
   }
 
-  // قسم الشرح أسفل الأداة: ما هي، كيف تستعملها، أسئلة شائعة، رابط الفيديو
-  function applyGuide(dict) {
-    $("guideWhatTitle").textContent = dict.guideWhatTitle;
-    $("guideWhat").textContent = dict.guideWhat;
-    $("guideHowTitle").textContent = dict.guideHowTitle;
-    $("guideSteps").replaceChildren(...dict.guideSteps.map((step) => {
+  function generate() {
+    const parsed = parseAmount(input.value.trim(), ui);
+    result = parsed.error ? { error: parsed.error } : { parsed };
+    render();
+  }
+
+  /* ---------- currency list ---------- */
+
+  function fillCurrencies() {
+    const t = I18N[ui];
+    const chosen = currency.value;
+    const local = CURRENCY_ORDER[ui];
+    const codes = local.concat(Object.keys(CURRENCIES).filter((c) => !local.includes(c)));
+    currency.replaceChildren(
+      new Option(t.currencyNone, ""),
+      ...codes.map((c) => new Option(capital(CURRENCIES[c][ui][0].sg, ui) + " (" + c + ")", c)),
+      new Option(t.currencyCustom, "custom")
+    );
+    currency.value = chosen;
+    custom.hidden = currency.value !== "custom";
+  }
+
+  /* ---------- interface language ---------- */
+
+  function applyInterface() {
+    const t = I18N[ui];
+    root.lang = ui;
+    root.dir = t.dir;
+    document.title = t.pageTitle;
+    const url = SITE + pathOf(ui);
+    const head = [
+      ['meta[name="description"]', "content", t.metaDesc],
+      ['link[rel="canonical"]', "href", url],
+      ['meta[property="og:title"]', "content", t.pageTitle],
+      ['meta[property="og:description"]', "content", t.metaDesc],
+      ['meta[property="og:url"]', "content", url],
+    ];
+    head.forEach(([sel, attr, value]) => {
+      const el = document.head.querySelector(sel);
+      if (el) el.setAttribute(attr, value);
+    });
+
+    setText("titleText", t.title);
+    input.placeholder = t.inputPlaceholder;
+    setText("currencyLabel", t.currencyLabel);
+    setText("currMainLabel", t.currMainLabel);
+    main.placeholder = t.currMainPlaceholder;
+    setText("currSubLabel", t.currSubLabel);
+    sub.placeholder = t.currSubPlaceholder;
+    setText("genLabel", t.generate);
+    setText("copyLabel", t.copy);
+    setText("outLangLabel", t.outLangLabel);
+    setText("hintText", t.hint);
+    setText("guideWhatTitle", t.guideWhatTitle);
+    setText("guideWhat", t.guideWhat);
+    setText("guideHowTitle", t.guideHowTitle);
+    $("guideSteps").replaceChildren(...t.guideSteps.map((step) => {
       const li = document.createElement("li");
       li.textContent = step;
       return li;
     }));
-    $("guideFaqTitle").textContent = dict.guideFaqTitle;
-    $("guideFaq").replaceChildren(...dict.guideFaq.map(([q, a]) => {
+    setText("guideFaqTitle", t.guideFaqTitle);
+    $("guideFaq").replaceChildren(...t.guideFaq.map(([q, a]) => {
       const item = document.createElement("details");
       const summary = document.createElement("summary");
       const answer = document.createElement("p");
@@ -161,61 +136,128 @@
       item.append(summary, answer);
       return item;
     }));
-    const videoText = $("guideVideoText");
-    if (videoText) videoText.textContent = dict.guideVideo;
+    setText("guideVideoText", t.guideVideo);
+    setText("ownerName", t.owner);
+    setText("footAbout", t.about);
+    setText("footContact", t.contact);
+    setText("footPrivacy", t.privacy);
+    setText("footTerms", t.terms);
+    $("backBtn").setAttribute("aria-label", t.back);
+    $("backBtn").title = t.back;
+    setText("uiLangCode", ui.toUpperCase());
+    menuBtn.setAttribute("aria-label", t.uiLangLabel + ": " + t.name);
+    menuBtn.title = t.uiLangLabel;
+    menu.querySelectorAll("a").forEach((a) => {
+      if (a.dataset.lang === ui) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".m-ad").forEach((box) => {
+      box.setAttribute("data-label", t.ad);
+      box.setAttribute("aria-label", t.ad);
+    });
+    fillCurrencies();
+    outSelect.value = out;
+    render();
   }
 
-  els.langBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      lang = btn.getAttribute("data-lang");
-      applyLanguage();
-    });
-  });
+  /* The long explanation below the tool is static HTML in each language's page
+     (for search engines); after a switch it is read from that page. */
+  const about = document.querySelector(".about-tool");
+  const aboutBody = about.querySelector(".about-body");
+  const aboutCache = { [ui]: Promise.resolve(aboutBody.innerHTML) };
 
-  els.convertBtn.addEventListener("click", () => {
-    const raw = els.inputNumber.value.trim().replace(",", ".");
-    const num = parseFloat(raw);
-
-    if (raw === "" || isNaN(num)) {
-      els.outputText.textContent = I18N[lang].invalid;
-      els.outputText.classList.remove("is-placeholder");
-      els.outputText.classList.add("is-error");
-      outputIsPlaceholder = false;
-      return;
+  function loadAbout(lang) {
+    if (!aboutCache[lang]) {
+      aboutCache[lang] = fetch(pathOf(lang))
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then((html) => new DOMParser().parseFromString(html, "text/html")
+          .querySelector(".about-tool .about-body").innerHTML);
+      aboutCache[lang].catch(() => { delete aboutCache[lang]; });
     }
+    return aboutCache[lang];
+  }
 
-    if (Math.abs(num) > MAX_WORDS_NUMBER) {
-      els.outputText.textContent = I18N[lang].tooBig;
-      els.outputText.classList.remove("is-placeholder");
-      els.outputText.classList.add("is-error");
-      outputIsPlaceholder = false;
-      return;
-    }
+  function showAbout(lang) {
+    about.lang = lang;
+    about.dir = I18N[lang].dir;
+    about.querySelector("summary").textContent = I18N[lang].aboutSummary;
+    aboutBody.replaceChildren();
+    loadAbout(lang)
+      .then((html) => { if (ui === lang) aboutBody.innerHTML = html; })
+      .catch(() => { if (ui === lang) location.reload(); });
+  }
 
-    const main = els.currencyMain.value.trim();
-    const sub = els.currencySub.value.trim();
-    const words = numberToWords(num, lang, main || null, sub || null);
+  // a new interface language also becomes the result language
+  function switchTo(lang) {
+    if (lang === ui) return;
+    ui = lang;
+    out = lang;
+    applyInterface();
+    showAbout(lang);
+  }
 
-    els.outputText.textContent = words;
-    els.outputText.classList.remove("is-placeholder", "is-error");
-    outputIsPlaceholder = false;
+  /* ---------- the globe menu ---------- */
+
+  function openMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) ORDER.forEach((l) => loadAbout(l).catch(() => {}));   // so the switch is instant
+  }
+
+  menuBtn.addEventListener("click", () => openMenu(menu.hidden));
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !e.target.closest(".ui-lang")) openMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { openMenu(false); menuBtn.focus(); }
+  });
+  menu.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-lang]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;   // open in a new tab as usual
+    e.preventDefault();
+    const lang = link.dataset.lang;
+    store.set(UI_KEY, lang);
+    store.set(OUT_KEY, JSON.stringify({ ui: lang, out: lang }));
+    openMenu(false);
+    menuBtn.focus();
+    if (lang === ui) return;
+    history.pushState(null, "", pathOf(lang) + location.search + location.hash);
+    switchTo(lang);
   });
 
-  els.inputNumber.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") els.convertBtn.click();
+  window.addEventListener("popstate", () => {
+    const rest = location.pathname.slice(BASE.length).split("/")[0];
+    switchTo(ORDER.includes(rest) ? rest : "ar");
   });
 
-  els.copyBtn.addEventListener("click", async () => {
-    if (outputIsPlaceholder) return;
+  /* ---------- tool ---------- */
+
+  outSelect.addEventListener("change", () => {
+    out = outSelect.value;
+    store.set(OUT_KEY, JSON.stringify({ ui, out }));
+    render();
+  });
+  currency.addEventListener("change", () => {
+    custom.hidden = currency.value !== "custom";
+    render();
+  });
+  [main, sub].forEach((el) => el.addEventListener("input", render));
+
+  $("convertBtn").addEventListener("click", generate);
+  [input, main, sub].forEach((el) => el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") generate();
+  }));
+
+  $("copyBtn").addEventListener("click", async () => {
+    if (!result || !result.parsed) return;
     try {
-      await navigator.clipboard.writeText(els.outputText.textContent);
-      const original = els.copyLabel.textContent;
-      els.copyLabel.textContent = I18N[lang].copied;
-      setTimeout(() => { els.copyLabel.textContent = I18N[lang].copy; }, 1400);
+      await navigator.clipboard.writeText(output.textContent);
+      setText("copyLabel", I18N[ui].copied);
+      setTimeout(() => setText("copyLabel", I18N[ui].copy), 1400);
     } catch (e) {
       // clipboard unavailable — silently ignore
     }
   });
 
-  applyLanguage();
+  applyInterface();
 })();
