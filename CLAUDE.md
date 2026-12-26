@@ -118,6 +118,13 @@ it) and `downloadSoon: true` on its app.js item («قريبًا» badge on the c
 
 ## Icons (ICONS in app.js)
 
+**Tool icons (soft 3D, sample under owner review)** — the `tools` items use `TOOL_ICONS` (app.js, after `ICON_DEFS`),
+all drawn with the `I3D` kit: extruded solid + top-lit gradient (`t3-*` in `ICON_DEFS`) + ground shadow; one colour per
+family: admin blue, calc green, edu orange, home purple, pdf red. A new tool icon is added there. Lettering inside icons
+is Tajawal (the site font), never Arial or a system font (owner's rule); preview pictures for the owner are rendered with
+Tajawal loaded too. The flat set below
+still covers every other icon until the owner approves the 3D style for the rest.
+
 One semi-flat set, based on the reference tools icon (`ICONS.tools` is that icon, its fills on the shared gradients).
 A new icon must match:
 `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6"
@@ -292,6 +299,20 @@ border, frame ring, shadow or filter, whatever the page's own logo rules say. CS
 - Worker `/api/invoice/*` (worker.js, "Invoice generator Premium templates"): same routes and checks as `/api/cv/*`
   (`INV_PRICE`, `INV_PREMIUM`, D1 `inv_orders`, `inv_entitlements`). `INV_SALES` in wrangler.jsonc: **"live"** (owner,
   2026-11-23), honoured only on dr.merabti.workers.dev (`INV_LIVE_HOSTS`).
+
+## Number to Words (tools/text-to-numbers)
+
+- 9 languages (ar, en, fr, es, pt, hi, tr, id, de). One static page per interface language: `/tools/text-to-numbers/`
+  (Arabic, also x-default) and `/tools/text-to-numbers/<lang>/`. **The nine `index.html` files are built**: edit
+  `i18n.js` (strings, titles, descriptions, currency order), `_build/content/<lang>.html` (long explanation,
+  `{{w:NUMBER:CUR:LANG}}` = converter output) or the template in `_build/build.js`, then run
+  `node tools/text-to-numbers/_build/build.js`. `node tools/text-to-numbers/_build/test.js` checks the converter.
+- Interface language (globe button, URL) and result language (list above the result) are separate; picking an
+  interface language also sets the result language. Switching is in place (`history.pushState`).
+- Only the Arabic main address redirects on a first visit (saved `t2n_ui`, else browser language; never robots).
+- `numToWords.js`: grammar per language + `CURRENCIES` (18, with gender / plural forms). Hindi uses लाख / करोड़.
+  The invoice generators have their own separate `numToWords.js`.
+- The top bar is `dir="rtl"` in every language so nothing moves when the language changes.
 
 ## Home order
 

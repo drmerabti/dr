@@ -7,3 +7,4 @@ wrangler.toml
 books/macbook-shortcuts/build
 wrangler.jsonc
 books/word/build-ad
+tools/text-to-numbers/_build
