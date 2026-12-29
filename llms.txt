@@ -39,6 +39,10 @@
 - [محوّل هجري/ميلادي](https://merabti.com/tools/hijri/)
 - [تحويل الأرقام إلى نص](https://merabti.com/tools/text-to-numbers/)
 
+## برامج Windows (متجر Microsoft)
+
+- [MeraPeek: معاينة محتوى المجلد دون فتحه، مجاني](https://merabti.com/apps/merapeek/) (English: https://merabti.com/apps/merapeek/en/)
+
 ## تطبيقات النصوص (تتطلب تسجيل الدخول)
 
 - [كاشف النص الآلي](https://merabti.com/tools/ai-detector/)

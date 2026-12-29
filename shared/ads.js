@@ -7,6 +7,7 @@
    data-side    (optional) the element whose content the side ads sit beside. A side ad appears
                 only on wide screens, only in empty side margins (checked on every resize), scrolls
                 with the page (never fixed or sticky) and never covers the tool.
+   data-side-both (optional, with data-side) one side ad in each margin instead of the end one only.
    The AdSense script is loaded once per page (not again if the page already has it).
    On a preview host (not merabti.com) a dashed box shows where each ad will go.
    When an AdSense anchor ad (Auto ads > Anchor) shows at the bottom of a phone screen, html gets
@@ -110,8 +111,11 @@
     });
   }
 
-  /* ---------- side ad, in an empty margin on wide screens ---------- */
-  var side = null;
+  /* ---------- side ads, in the empty margins on wide screens ----------
+     One ad in the end margin (left in Arabic, right in English); with data-side-both on the
+     script tag, a second one in the start margin too. */
+  var cfgBoth = !!(me && me.hasAttribute('data-side-both'));
+  var sides = {};
   function contentRect(el){
     var l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
     Array.prototype.forEach.call(el.children, function(c){
@@ -124,37 +128,42 @@
     });
     return l === Infinity ? null : { left: l, right: r, top: t, bottom: b };
   }
-  function placeSide(){
-    if (!cfgSide) return;
-    var main = document.querySelector(cfgSide);
-    var vw = document.documentElement.clientWidth;
-    var rc = main && contentRect(main);
+  function placeOne(key, onLeft, rc, vw){
+    var box = sides[key];
     var room = 0, x = 0, w = 0, top = 0, tall = 0;
     if (rc && vw >= 1180){
       var gap = 48;
-      room = rtl ? rc.left : vw - rc.right;            /* the end side: left in Arabic, right in English */
+      room = onLeft ? rc.left : vw - rc.right;
       w = Math.min(300, Math.floor(room - 2 * gap));
-      x = rtl ? Math.round((rc.left - w) / 2) : Math.round(rc.right + (room - w) / 2);
+      x = onLeft ? Math.round((rc.left - w) / 2) : Math.round(rc.right + (room - w) / 2);
       top = rc.top + window.scrollY;
       tall = rc.bottom - rc.top;
     }
     var ok = w >= 160 && tall >= 640;
-    if (!ok){ if (side) side.hidden = true; return; }
-    if (!side){
-      side = makeBox('side');
-      document.body.appendChild(side);
+    if (!ok){ if (box) box.hidden = true; return; }
+    if (!box){
+      box = sides[key] = makeBox('side');
+      document.body.appendChild(box);
     }
-    side.hidden = false;
-    side.style.width = w + 'px';
+    box.hidden = false;
+    box.style.width = w + 'px';
     /* absolute: against the body when it is positioned, else against the page */
     var ox = window.scrollX, oy = 0;
     if (getComputedStyle(document.body).position !== 'static'){
       var br = document.body.getBoundingClientRect();
       ox = -br.left; oy = -(br.top + window.scrollY);
     }
-    side.style.left = Math.round(x + ox) + 'px';
-    side.style.top = Math.round(top + oy) + 'px';
-    fill(side);
+    box.style.left = Math.round(x + ox) + 'px';
+    box.style.top = Math.round(top + oy) + 'px';
+    fill(box);
+  }
+  function placeSide(){
+    if (!cfgSide) return;
+    var main = document.querySelector(cfgSide);
+    var vw = document.documentElement.clientWidth;
+    var rc = main && contentRect(main);
+    placeOne('end', rtl, rc, vw);                      /* the end side: left in Arabic, right in English */
+    if (cfgBoth) placeOne('start', !rtl, rc, vw);
   }
 
   /* ---------- AdSense anchor ad at the bottom: lift floating buttons above it ---------- */

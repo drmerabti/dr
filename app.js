@@ -30,6 +30,8 @@ const ICONS = {
   excelApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 7H47L56 16V54Q56 57 53 57H27Q24 57 24 54V10Q24 7 27 7Z" fill="url(#miP) #e2f2fc"/><path d="M47 7V14Q47 16 49 16H56" fill="url(#miL) #b8ddf5"/><path d="M26 22h30M26 31h30M26 40h30M26 49h30M40 15v42" stroke="#75c6ed" stroke-width="1.8"/><rect x="8" y="20" width="25" height="25" rx="5" fill="url(#miG) #2f9e6e"/><path d="M16.2 27.55l8.6 9.89M24.8 27.55l-8.6 9.89" stroke="#f5fbff" stroke-width="2.8"/></g></svg>`,
   accessApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 14c0-3 6-5.5 13-5.5s13 2.5 13 5.5v34c0 3-6 5.5-13 5.5s-13-2.5-13-5.5Z" fill="url(#miP) #e2f2fc"/><path d="M28 14c0 3 6 5.5 13 5.5s13-2.5 13-5.5" fill="none"/><path d="M28 26c0 3 6 5.5 13 5.5s13-2.5 13-5.5M28 38c0 3 6 5.5 13 5.5s13-2.5 13-5.5" fill="none" stroke="#75c6ed" stroke-width="2"/><rect x="8" y="22" width="25" height="25" rx="5" fill="url(#miV) #7b5fc4"/><path d="M15.9 39.5L20.5 29.5L25.1 39.5M17.9 35.9h5.2" stroke="#f5fbff" stroke-width="2.8"/></g></svg>`,
   aiDetectorApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6H33L42 15V49Q42 52 39 52H11Q8 52 8 49V9Q8 6 11 6Z" fill="url(#miP) #e2f2fc"/><path d="M33 6V13Q33 15 35 15H42" fill="url(#miL) #b8ddf5"/><path d="M14 19h20M14 25h20M14 31h20M14 37h20M14 43h12" stroke="#75c6ed" stroke-width="2.4"/><circle cx="40" cy="38" r="12" fill="url(#miL) #b8ddf5"/><path d="M40 31Q41.96 36.04 47 38Q41.96 39.96 40 45Q38.04 39.96 33 38Q38.04 36.04 40 31Z" fill="url(#miA) #f0b23e" stroke="none"/><path d="M48.8 46.8L57 55" stroke="#07547f" stroke-width="5.5"/><path d="M48.8 46.8L57 55" stroke="#064b79" stroke-width="3.2"/></g></svg>`,
+  // MeraPeek: the program's own Store icon (yellow folder + magnifier), not the flat set
+  merapeekApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mpBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5BC2F"/><stop offset="1" stop-color="#DC9A17"/></linearGradient><linearGradient id="mpFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBCB48"/><stop offset="1" stop-color="#E8A621"/></linearGradient><radialGradient id="mpGlass" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#D8D9C8"/><stop offset="1" stop-color="#A3A68E"/></radialGradient><filter id="mpShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#5a3b00" flood-opacity=".28"/></filter></defs><g filter="url(#mpShadow)"><path d="M9 16.5a3.5 3.5 0 0 1 3.5-3.5h12.2a3 3 0 0 1 2.1.9l3.3 3.3h21.4a3.5 3.5 0 0 1 3.5 3.5V44a3.5 3.5 0 0 1-3.5 3.5h-39A3.5 3.5 0 0 1 9 44z" fill="url(#mpBack)"/><rect x="9" y="21.5" width="46" height="26" rx="3.5" fill="url(#mpFront)"/><path d="M12.5 22.6h39" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></g><path d="M42.6 41.6l8.6 8.6" stroke="#26375A" stroke-width="5.6" stroke-linecap="round"/><circle cx="35" cy="34" r="10.4" fill="url(#mpGlass)" stroke="#2E4068" stroke-width="3.6"/><path d="M29.6 30.6a6.6 6.6 0 0 1 5.2-3.4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   humanizerApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6v5" stroke="#07547f" stroke-width="1.6"/><circle cx="17" cy="5" r="2" fill="url(#miA) #f0b23e"/><rect x="6" y="11" width="22" height="19" rx="5" fill="url(#miL) #b8ddf5"/><circle cx="13" cy="20" r="2.4" fill="url(#miM) #2389b8" stroke="none"/><circle cx="21" cy="20" r="2.4" fill="url(#miM) #2389b8" stroke="none"/><path d="M13 25.5h8" stroke="#2389b8" stroke-width="2"/><path d="M18 36c0 10 6 15 14 15" fill="none" stroke="#2389b8" stroke-width="2.6"/><path d="M29 46.5l5 4.5-5 4.5" fill="none" stroke="#2389b8" stroke-width="2.6"/><circle cx="46" cy="19.06" r="5.06" fill="url(#miM) #2389b8"/><path d="M36.8 36.31V31.71Q36.8 25.96 42.55 25.96H49.45Q55.2 25.96 55.2 31.71V36.31Z" fill="url(#miM) #2389b8"/><path d="M36 9Q37.12 11.88 40 13Q37.12 14.12 36 17Q34.88 14.12 32 13Q34.88 11.88 36 9Z" fill="url(#miA) #f0b23e" stroke="none"/></g></svg>`,
   ageApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="24" width="36" height="12" rx="3" fill="url(#miP) #e2f2fc"/><rect x="8" y="34" width="48" height="20" rx="4" fill="url(#miL) #b8ddf5"/><path d="M8 41c4 3 8 3 12 0s8-3 12 0 8 3 12 0 8-3 12 0" fill="none" stroke="#2389b8" stroke-width="2.4"/><rect x="30" y="13" width="4" height="11" rx="1.2" fill="url(#miM) #2389b8"/><path d="M32 4c3 3.5 3 6.5 0 8-3-1.5-3-4.5 0-8Z" fill="url(#miA) #f0b23e"/><path d="M4 56h56" stroke="#07547f" stroke-width="1.6"/></g></svg>`,
   textCleanApp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#07547f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6H31L40 15V51Q40 54 37 54H9Q6 54 6 51V9Q6 6 9 6Z" fill="url(#miP) #e2f2fc"/><path d="M31 6V13Q31 15 33 15H40" fill="url(#miL) #b8ddf5"/><path d="M12 19h22M12 25h22M12 31h22M12 37h22" stroke="#75c6ed" stroke-width="2.4"/><path d="M12 43h8" stroke="#b8ddf5" stroke-width="2.4"/><path d="M38.5 50.5L32 44a2.8 2.8 0 0 1 0-4l15-15a2.8 2.8 0 0 1 4 0l6.5 6.5a2.8 2.8 0 0 1 0 4L45 48.2" fill="url(#miC) #e2694f"/><path d="M38.5 50.5L32 44a2.8 2.8 0 0 1 0-4l6.5-6.5 11 11-5 5Z" fill="#f5fbff"/><path d="M38.5 50.5H56" stroke="#07547f" stroke-width="1.6"/><path d="M55 7.5Q56.26 10.74 59.5 12Q56.26 13.26 55 16.5Q53.74 13.26 50.5 12Q53.74 10.74 55 7.5Z" fill="url(#miA) #f0b23e" stroke="none"/><path d="M47 3.9Q47.73 5.77 49.6 6.5Q47.73 7.23 47 9.1Q46.27 7.23 44.4 6.5Q46.27 5.77 47 3.9Z" fill="url(#miH) #75c6ed" stroke="none"/></g></svg>`,
@@ -410,32 +412,12 @@ const CONTENT = {
       icon: ICONS.refManagerApp, comingSoon: true },
   ],
   apps: [
-    { id: 'app-ai-detector', title_ar: 'كاشف النص الآلي', title_en: 'AI Text Detector', title_fr: 'Détecteur de texte IA',
-      desc_ar: 'تقدير استرشادي بمساعدة الذكاء الاصطناعي لاحتمال أن يكون نص معين مولّدًا آليًا — يتطلب تسجيل الدخول.',
-      desc_en: 'AI-assisted indicative estimate of how likely a text was AI-generated — requires login.',
-      url: 'tools/ai-detector/', icon: ICONS.aiDetectorApp },
-    { id: 'app-humanizer', title_ar: 'تحويل النص من آلي إلى بشري', title_en: 'AI to Humane', title_fr: 'IA vers Humain',
-      desc_ar: 'أعد صياغة نصك بأسلوب أكثر طبيعية مع الحفاظ التام على المعنى — يتطلب تسجيل الدخول.',
-      desc_en: 'Rewrite your text in a more natural style while fully preserving its meaning — requires login.',
-      url: 'tools/humanizer/', icon: ICONS.humanizerApp },
-    {
-      id: 'app-summarizer',
-      title_ar: 'AI Summarizer',
-      title_en: 'AI Summarizer',
-      desc_ar: 'لخّص أي نص طويل تلقائيًا بمساعدة الذكاء الاصطناعي.',
-      desc_en: 'Automatically summarize any long text with AI assistance.',
-      icon: ICONS.summarizeApp,
-      comingSoon: true,
-    },
-    {
-      id: 'app-text-cleaner',
-      title_ar: 'Text Cleaner',
-      title_en: 'Text Cleaner',
-      desc_ar: 'نظّف النص من المسافات والرموز الزائدة تلقائيًا.',
-      desc_en: 'Automatically clean text from extra spaces and symbols.',
-      icon: ICONS.textCleanApp,
-      comingSoon: true,
-    },
+    // His own Windows programs, published on the Microsoft Store. A new program = one more item
+    // here (page in apps/<name>/, built like apps/merapeek/_build).
+    { id: 'app-merapeek', title_ar: 'MeraPeek', title_en: 'MeraPeek',
+      desc_ar: 'برنامج لنظام Windows 11: مرّر الفأرة فوق أي مجلد لترى ما بداخله دون أن تفتحه.',
+      desc_en: 'A Windows 11 app: hover over any folder to see what is inside without opening it.',
+      url: '/apps/merapeek/', icon: ICONS.merapeekApp, badge: 'مجاني', badge_en: 'Free' },
   ],
   /* ============ الأدوات ============
      كل عنصر هنا = أداة قائمة بذاتها لها مجلدها ورابطها الخاص.
