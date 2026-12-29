@@ -14,6 +14,8 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 // Microsoft's official badge (Store badge maker); script.js falls back to the English one, then to a text button.
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
+// Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
+const VER = "20261229b";
 const SHOTS = ["shot-hover-light", "shot-hover-dark", "shot-settings-light", "shot-settings-dark"];
 
 const FEATURE_ICONS = [
@@ -122,7 +124,7 @@ ${alternates}
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${BASE}style.css">
+<link rel="stylesheet" href="${BASE}style.css?v=${VER}">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
@@ -233,9 +235,9 @@ ${alternates}
   <img id="lbImg" alt="">
 </dialog>
 
-<script src="${BASE}script.js"></script>
+<script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=${VER}" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
 </body>
 </html>
 `;
