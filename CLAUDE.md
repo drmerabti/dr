@@ -346,7 +346,7 @@ pages still exist). One card per program, with `badge: 'مجاني'` when free. 
 - `apps/merapeek/` (Store ID 9MWN7VRC9Q7C): one static page per language — `/apps/merapeek/` (Arabic, x-default)
   and `/apps/merapeek/<lang>/` for en, fr, de, es, pt. **The six `index.html` files are built**: edit
   `_build/i18n.js` (all text) or the template in `_build/build.js`, then run `node apps/merapeek/_build/build.js`.
-- Store button = Microsoft's official badge (`get.microsoft.com/images/<locale> dark.svg`), falling back to the
+- Store button = Microsoft's official badge (`get.microsoft.com/images/<code> dark.svg`, codes from the Store badge maker: ar, en-us, fr, de, es, pt-br), falling back to the
   English badge, then to a text button (`script.js`). Screenshots in `img/` are the app's own Store screenshots
   (popup side only, so no English headline); `icon.svg` redraws the Store icon (folder + magnifier).
 - Only the Arabic address redirects on a first visit: saved `apps_ui` (set by the globe menu), else `site_lang`,

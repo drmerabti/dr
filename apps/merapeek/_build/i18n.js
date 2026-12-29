@@ -8,7 +8,7 @@ const pathOf = (l) => (l === "ar" ? BASE : BASE + l + "/");
 
 const I18N = {
   ar: {
-    name: "العربية", dir: "rtl", badgeLoc: "ar-sa", storeHl: "ar-SA",
+    name: "العربية", dir: "rtl", badgeLoc: "ar", storeHl: "ar-SA",
     pageTitle: "MeraPeek | معاينة محتوى المجلد دون فتحه في Windows 11 — تحميل مجاني",
     metaDesc: "MeraPeek برنامج مجاني لنظام Windows 11: مرّر الفأرة فوق أي مجلد فترى ما بداخله في نافذة صغيرة دون فتحه، مع المجلدات الفرعية. حمّله مجانا من متجر Microsoft.",
     back: "التطبيقات", uiLangLabel: "لغة الصفحة",
@@ -158,7 +158,7 @@ const I18N = {
   },
 
   fr: {
-    name: "Français", dir: "ltr", badgeLoc: "fr-fr", storeHl: "fr-FR",
+    name: "Français", dir: "ltr", badgeLoc: "fr", storeHl: "fr-FR",
     pageTitle: "MeraPeek | Aperçu du contenu d'un dossier au survol sous Windows 11 — Gratuit",
     metaDesc: "MeraPeek est une application gratuite pour Windows 11 : survolez un dossier pour voir son contenu dans une petite fenêtre, sans l'ouvrir, sous-dossiers compris. Téléchargement gratuit sur le Microsoft Store.",
     back: "Applications", uiLangLabel: "Langue de la page",
@@ -233,7 +233,7 @@ const I18N = {
   },
 
   de: {
-    name: "Deutsch", dir: "ltr", badgeLoc: "de-de", storeHl: "de-DE",
+    name: "Deutsch", dir: "ltr", badgeLoc: "de", storeHl: "de-DE",
     pageTitle: "MeraPeek | Ordnerinhalt beim Darüberfahren anzeigen in Windows 11 — Kostenlos",
     metaDesc: "MeraPeek ist eine kostenlose App für Windows 11: Fahren Sie mit der Maus über einen Ordner und sehen Sie seinen Inhalt in einem kleinen Fenster, ohne ihn zu öffnen, samt Unterordnern. Kostenlos im Microsoft Store.",
     back: "Apps", uiLangLabel: "Sprache der Seite",
@@ -308,7 +308,7 @@ const I18N = {
   },
 
   es: {
-    name: "Español", dir: "ltr", badgeLoc: "es-es", storeHl: "es-ES",
+    name: "Español", dir: "ltr", badgeLoc: "es", storeHl: "es-ES",
     pageTitle: "MeraPeek | Ver el contenido de una carpeta al pasar el ratón en Windows 11 — Gratis",
     metaDesc: "MeraPeek es una app gratuita para Windows 11: pasa el ratón sobre una carpeta y ve su contenido en una pequeña ventana, sin abrirla, incluidas las subcarpetas. Descarga gratis en Microsoft Store.",
     back: "Aplicaciones", uiLangLabel: "Idioma de la página",
