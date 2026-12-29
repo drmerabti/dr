@@ -336,3 +336,20 @@ spots. A page opts in with `<link rel="stylesheet" href="/shared/ads.css">` and
 - Off merabti.com (previews) dashed boxes show the places instead of ads.
 - AdSense anchor ad (Auto ads › Anchor, set in the AdSense account): floating buttons (`.social-sidebar`, `.m-cta`,
   `.mtabs`) move above it via `html.m-anchor-on`.
+
+## Windows apps (apps.html, apps/<name>/)
+
+The Apps page (`/apps`, `CONTENT.apps` in app.js) lists only the owner's own Windows programs published on the
+Microsoft Store (2026-12-29: AI detector / humanizer / summarizer / text cleaner cards removed from it; their tool
+pages still exist). One card per program, with `badge: 'مجاني'` when free. Download is always the Store, never an EXE.
+
+- `apps/merapeek/` (Store ID 9MWN7VRC9Q7C): one static page per language — `/apps/merapeek/` (Arabic, x-default)
+  and `/apps/merapeek/<lang>/` for en, fr, de, es, pt. **The six `index.html` files are built**: edit
+  `_build/i18n.js` (all text) or the template in `_build/build.js`, then run `node apps/merapeek/_build/build.js`.
+- Store button = Microsoft's official badge (`get.microsoft.com/images/<locale> dark.svg`), falling back to the
+  English badge, then to a text button (`script.js`). Screenshots in `img/` are the app's own Store screenshots
+  (popup side only, so no English headline); `icon.svg` redraws the Store icon (folder + magnifier).
+- Only the Arabic address redirects on a first visit: saved `apps_ui` (set by the globe menu), else `site_lang`,
+  else the browser language; never robots. The top bar stays `dir="rtl"` so nothing moves between languages.
+- A new program: copy `apps/merapeek/`, change the text and Store ID, add its item to `CONTENT.apps`, its URLs to
+  `sitemap.xml`, and its `_build` folder to `.assetsignore` / `.vercelignore`.
