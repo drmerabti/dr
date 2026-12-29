@@ -330,7 +330,7 @@ spots. A page opts in with `<link rel="stylesheet" href="/shared/ads.css">` and
   trainings: `after:.about-tool`. Book pages (owner's choice): phones = one ad right under the preview pages
   (before `.pv-list-end`, else after `#preview`) and one at the end (before `.bk-foot`); computers = under the
   chapters list. Never inside a tool, quiz or next to its buttons.
-- `data-side`: only for tools whose content sits in a centred column; the side ad appears in the empty end margin
+- `data-side`: only for tools whose content sits in a centred column; the side ad appears in the empty end margin (`data-side-both`: one in each margin)
   on wide screens (measured on each resize), scrolls with the page, never fixed or sticky.
 - No ads on legal, contact, about, pricing, 404 or admin pages. The "+ شرح" boxes stay collapsed.
 - Off merabti.com (previews) dashed boxes show the places instead of ads.
@@ -349,6 +349,7 @@ pages still exist). One card per program, with `badge: 'مجاني'` when free. 
 - Store button = Microsoft's official badge (`get.microsoft.com/images/<code> dark.svg`, codes from the Store badge maker: ar, en-us, fr, de, es, pt-br), falling back to the
   English badge, then to a text button (`script.js`). Screenshots in `img/` are the app's own Store screenshots
   (popup side only, so no English headline); `icon.svg` redraws the Store icon (folder + magnifier).
+- Ads: one under the content (before the "+" explanation) and, on computers, one in each side margin (`data-side=".wrap" data-side-both`, owner's request 2026-12-29; the column is 940px wide to leave room).
 - Only the Arabic address redirects on a first visit: saved `apps_ui` (set by the globe menu), else `site_lang`,
   else the browser language; never robots. The top bar stays `dir="rtl"` so nothing moves between languages.
 - A new program: copy `apps/merapeek/`, change the text and Store ID, add its item to `CONTENT.apps`, its URLs to

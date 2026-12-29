@@ -235,7 +235,7 @@ ${alternates}
 
 <script src="${BASE}script.js"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js" data-inline="before:.about-tool" defer></script>
+<script src="/shared/ads.js" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
 </body>
 </html>
 `;
