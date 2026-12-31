@@ -18,6 +18,7 @@ const I18N = {
     badgeAlt: "احصل عليه من Microsoft",
     facts: ["لنظام Windows 11", "10 لغات منها العربية", "لا يتصل بالإنترنت"],
     why: "تبحث عن ملف؟ لا تفتح المجلدات واحدا بعد الآخر: مرّر الفأرة فوقها فقط.",
+    intro: "برنامج صغير ومجاني: ضع المؤشر على مجلد فيُريك ما بداخله. بلا نقر، وبلا نوافذ كثيرة.",
     stepsTitle: "خمس خطوات",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [
@@ -61,6 +62,7 @@ const I18N = {
     badgeAlt: "Get it from Microsoft",
     facts: ["For Windows 11", "10 languages", "Never goes online"],
     why: "Looking for a file? Stop opening folder after folder: just hover over them.",
+    intro: "A tiny free app: rest your pointer on a folder and it shows you what is inside. No clicks, no pile of windows.",
     stepsTitle: "Five steps",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [
@@ -104,6 +106,7 @@ const I18N = {
     badgeAlt: "Obtenir sur Microsoft",
     facts: ["Pour Windows 11", "10 langues", "Aucune connexion Internet"],
     why: "Vous cherchez un fichier ? N'ouvrez plus les dossiers un par un : survolez-les.",
+    intro: "Une petite application gratuite : posez le pointeur sur un dossier, elle vous montre son contenu. Sans clic ni fenêtres en pagaille.",
     stepsTitle: "Cinq étapes",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [
@@ -147,6 +150,7 @@ const I18N = {
     badgeAlt: "Bei Microsoft herunterladen",
     facts: ["Für Windows 11", "10 Sprachen", "Keine Internetverbindung"],
     why: "Eine Datei gesucht? Nicht mehr Ordner für Ordner öffnen: einfach darüberfahren.",
+    intro: "Eine kleine, kostenlose App: Zeiger auf einen Ordner, und sie zeigt, was darin ist. Ohne Klick, ohne Fensterchaos.",
     stepsTitle: "Fünf Schritte",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [
@@ -190,6 +194,7 @@ const I18N = {
     badgeAlt: "Obtener de Microsoft",
     facts: ["Para Windows 11", "10 idiomas", "No se conecta a Internet"],
     why: "¿Buscas un archivo? Deja de abrir carpeta tras carpeta: solo pasa el ratón.",
+    intro: "Una app pequeña y gratuita: deja el puntero sobre una carpeta y te enseña lo que hay dentro. Sin clics ni ventanas de más.",
     stepsTitle: "Cinco pasos",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [
@@ -233,6 +238,7 @@ const I18N = {
     badgeAlt: "Obter da Microsoft",
     facts: ["Para Windows 11", "10 idiomas", "Não se conecta à Internet"],
     why: "Procurando um arquivo? Pare de abrir pasta por pasta: basta passar o mouse.",
+    intro: "Um app pequeno e gratuito: deixe o ponteiro sobre uma pasta e ele mostra o que há dentro. Sem cliques nem janelas demais.",
     stepsTitle: "Cinco passos",
     // one per picture: the line, then the label(s) drawn over the picture
     steps: [

@@ -1,9 +1,9 @@
 /* MeraPeek product page (all languages). Same palette as the site's tools. */
 :root{
   --bg-top: #E9F1F6;
-  --bg-bottom: #C8DAE5;
-  --ink: #1E2F40;
-  --ink-soft: #5D6F83;
+  --bg-bottom: #D3E2EC;
+  --ink: #14263A;
+  --ink-soft: #40546A;
   --card-bg: #FFFFFF;
   --accent: #2F5770;
   --accent-dark: #22415A;
@@ -169,35 +169,96 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
 .fact-ico{ width: 16px; height: 16px; color: var(--free); }
 
 /* ---------------- Pictures ---------------- */
+.intro{ margin: 0 0 18px; max-width: 36em; color: var(--ink-soft); font-size: 1.04rem; }
 /* each picture's max-width is its own pixel width: it may shrink, never grow */
 .pic{ position: relative; width: 100%; margin-inline: auto; }
 .pic img{
   display: block; width: 100%; height: auto;
-  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  background: #fff; border-radius: 10px;
+  /* drawn outside the picture, so the frame costs it no pixels */
+  box-shadow: 0 0 0 1px #8CA3B8, 0 12px 28px rgba(16,42,70,.20);
 }
-.hero-pic img{ box-shadow: 0 12px 30px rgba(21,36,49,.14); }
 
-/* ---------------- Steps ---------------- */
-.step-list{
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-  margin: 0; padding: 0; list-style: none;
+/* ---------------- Animated simulation ---------------- */
+.sim{
+  position: relative; width: 100%; max-width: 470px; aspect-ratio: 470 / 300;
+  container-type: inline-size; overflow: hidden; text-align: left;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #7E99B3, 0 16px 34px rgba(16,42,70,.22);
+  background:
+    radial-gradient(60% 70% at 72% 72%, rgba(36,108,214,.55), transparent 70%),
+    radial-gradient(45% 55% at 58% 88%, rgba(120,90,220,.35), transparent 70%),
+    linear-gradient(150deg, #E4F2FF 0%, #A9D0F5 55%, #6FA8E6 100%);
 }
-.step{
-  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-  min-width: 0; padding: 20px;
-  background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); box-shadow: var(--shadow);
+.sim img, .sim > svg, .sim-folder, .sim-taskbar{ position: absolute; }
+.sim-folder{
+  top: 5%; width: 16%; padding: 1% 0; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; gap: .6cqw;
+  font: 600 2.7cqw/1.2 'Segoe UI', 'Inter', sans-serif; color: #0E1F33;
 }
-.step:nth-child(n+3){ grid-column: 1 / -1; }
-.step-line{
-  display: flex; align-items: center; gap: 12px; margin: 0;
-  font-size: 1.08rem; font-weight: 700;
+.sim-folder svg{ width: 62%; }
+.sim-folder.f1{ left: 6%; animation: sim-hot 9s infinite; }
+.sim-folder.f2{ left: 30%; }
+.sim-folder.f3{ left: 54%; }
+.sim-popup, .sim-popup-on, .sim-sub{ height: auto; border-radius: 1.8cqw; box-shadow: 0 8px 22px rgba(10,30,55,.30); }
+.sim-popup, .sim-popup-on{ left: 10.6%; top: 30.7%; width: 43.4%; }
+.sim-sub{ left: 53.2%; top: 31.7%; width: 42.55%; }
+.sim-popup{ animation: sim-popup 9s infinite; }
+.sim-popup-on{ animation: sim-second 9s infinite; }
+.sim-sub{ animation: sim-second 9s infinite; }
+.sim-taskbar{
+  left: 0; right: 0; bottom: 0; height: 12%;
+  display: flex; align-items: center; justify-content: center; gap: 2cqw;
+  background: rgba(243,248,253,.88); border-top: 1px solid rgba(20,38,58,.12);
 }
+.sim-taskbar i{ width: 4.2cqw; height: 4.2cqw; border-radius: 1cqw; background: #8FB4DC; }
+.sim-taskbar i:first-child{ background: #0A74DA; }
+.sim-taskbar img{ position: static; width: 4.8cqw; height: 4.8cqw; }
+.sim > .sim-cursor{ width: 3.6%; left: 25%; top: 37%; z-index: 2; animation: sim-cursor 9s ease-in-out infinite; }
+@keyframes sim-cursor{
+  0%, 6%{ left: 84%; top: 78%; }
+  22%, 40%{ left: 14%; top: 14%; }
+  52%, 64%{ left: 25%; top: 37%; }
+  78%, 92%{ left: 68%; top: 47%; }
+  100%{ left: 84%; top: 78%; }
+}
+@keyframes sim-hot{
+  0%, 20%, 94%, 100%{ background: transparent; }
+  23%, 91%{ background: rgba(255,255,255,.55); }
+}
+@keyframes sim-popup{
+  0%, 25%{ opacity: 0; transform: translateY(2%); }
+  29%, 91%{ opacity: 1; transform: none; }
+  95%, 100%{ opacity: 0; }
+}
+@keyframes sim-second{
+  0%, 51%{ opacity: 0; }
+  55%, 91%{ opacity: 1; }
+  95%, 100%{ opacity: 0; }
+}
+/* no movement wanted: the finished scene, standing still */
+@media (prefers-reduced-motion: reduce){
+  .sim *{ animation: none !important; }
+}
+
+/* ---------------- Steps: a timeline with a wavy line ---------------- */
+.step-list{ margin: 0; padding: 0; list-style: none; }
+.step{ position: relative; min-width: 0; padding-inline-start: 64px; padding-bottom: 38px; }
+.step::before{
+  content: ""; position: absolute; top: 40px; bottom: -4px; inset-inline-start: 12px; width: 20px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'20'%20height%3D'40'%3E%3Cpath%20d%3D'M10%200C18%2010%2018%2010%2010%2020S2%2030%2010%2040'%20fill%3D'none'%20stroke%3D'%235B87AD'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E") repeat-y top center;
+}
+.step:last-child{ padding-bottom: 0; }
+.step:last-child::before{ display: none; }
 .step-num{
-  width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+  position: absolute; z-index: 2; top: 0; inset-inline-start: 0;
+  width: 44px; height: 44px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: var(--accent); color: #fff; font: 700 15px/1 'Inter', sans-serif;
+  background: var(--accent); color: #fff; font: 800 18px/1 'Inter', sans-serif;
+  box-shadow: 0 0 0 4px #fff, 0 4px 12px rgba(16,42,70,.25);
 }
+.step-line{ margin: 0 0 14px; min-height: 44px; display: flex; align-items: center; font-size: 1.14rem; font-weight: 700; }
+.step .pic{ z-index: 1; margin-inline: 0; }
 .pic.tray-on, .pic.tray-off{ padding-bottom: 46px; }
 
 /* label with an arrow, drawn over a picture */
@@ -246,8 +307,16 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
   .hero{ padding: 22px 14px; }
   .hero h1{ font-size: 2.1rem; }
   .get-row{ justify-content: center; }
-  .step-list{ grid-template-columns: 1fr; }
-  .step{ padding: 16px 10px; }
+  .step{ padding-inline-start: 46px; padding-bottom: 30px; }
+  .step::before{ inset-inline-start: 7px; top: 30px; }
+  .step-num{ width: 34px; height: 34px; font-size: 15px; }
+  .step-line{ min-height: 34px; font-size: 1.04rem; }
+  /* the picture takes the full width, under the number too */
+  .step .pic{ width: calc(100% + 46px); margin: 0 0 0 -46px; }
+  /* the picture is left-to-right even on the Arabic page, so the side is named here */
+  html[dir="rtl"] .step .pic{ margin: 0 -46px 0 0; }
+  .step .pic.tray-on, .step .pic.tray-off, html[dir="rtl"] .step .pic.tray-on, html[dir="rtl"] .step .pic.tray-off{ width: 100%; margin: 0 auto; }
+  .sim-folder{ font-size: 3.2cqw; }
   .cta{ flex-direction: column; text-align: center; padding: 24px 20px; }
   /* the pictures get small here: smaller labels */
   .mark{ padding: 2px 7px; font-size: 10px; }

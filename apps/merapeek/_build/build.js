@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231";
+const VER = "20261231b";
 // The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
 // over its picture (% of the picture, the same in every language because the app window in it does not move);
 // the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
@@ -23,10 +23,23 @@ const HERO = { file: "hero", w: 622, h: 247 };
 const STEPS = [
   { file: "tray-on", w: 124, h: 94, marks: [["below", ""]] },
   { file: "tray-off", w: 124, h: 94, marks: [["below", ""]] },
-  { file: "hover-folder", w: 622, h: 247, marks: [["to-left", "left:47%;top:60%"]] },
-  { file: "hover-subfolder", w: 622, h: 247, marks: [["up", "left:50%;top:80%"]] },
+  { file: "hover-folder", w: 480, h: 247, marks: [["to-left", "left:58%;top:60%"]] },
+  { file: "hover-subfolder", w: 480, h: 247, marks: [["up", "left:76%;top:78%"]] },
   { file: "settings", w: 575, h: 775, marks: [["to-right", "right:17%;top:21.8%"], ["to-right", "right:17%;top:72.2%"]] },
 ];
+// The animated picture at the top: a drawn desktop, with the popups cut from real captures of the app.
+// Positions are in style.css (.sim), in % of a 470 x 300 scene, so it only ever shrinks.
+const FOLDER = '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg>';
+const CURSOR = '<svg class="sim-cursor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const simulation = (label) => `<div class="sim" dir="ltr" role="img" aria-label="${esc(label)}">
+      ${["Travel", "Recipes", "Work"].map((n, i) => `<div class="sim-folder f${i + 1}">${FOLDER}<span>${n}</span></div>`).join("")}
+      <img class="sim-popup" src="${BASE}img/sim-popup.png" alt="" width="204" height="145">
+      <img class="sim-popup-on" src="${BASE}img/sim-popup-on.png" alt="" width="204" height="145">
+      <img class="sim-sub" src="${BASE}img/sim-sub.png" alt="" width="200" height="109">
+      <div class="sim-taskbar"><i></i><i></i><i></i><img src="${BASE}icon.svg" alt="" width="20" height="20"></div>
+      ${CURSOR}
+    </div>`;
+
 const png = (p) => BASE + "img/" + p.file + ".png";
 const ico = (inner, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const CHECK = '<path d="M20 6L9 17l-5-5"/>';
@@ -69,7 +82,8 @@ function page(lang) {
     const s = STEPS[i];
     const marks = s.marks.map(([side, at], m) => `<span class="mark ${side}"${at ? ` style="${at}"` : ""} dir="${t.dir}">${esc(labels[m])}</span>`).join("");
     return `<li class="step">
-        <p class="step-line"><span class="step-num">${i + 1}</span>${esc(line)}</p>
+        <span class="step-num" aria-hidden="true">${i + 1}</span>
+        <p class="step-line">${esc(line)}</p>
         <div class="pic ${s.file}" dir="ltr" style="max-width:${s.w}px">${picture(s, line, true)}${marks}</div>
       </li>`;
   }).join("\n      ");
@@ -154,7 +168,8 @@ ${alternates}
       <span class="free-pill">${ico(CHECK, "")}${esc(t.free)}</span>
     </div>
     <p class="tagline">${esc(t.why)}</p>
-    <div class="pic hero-pic" dir="ltr" style="max-width:${HERO.w}px">${picture(HERO, t.why)}</div>
+    <p class="intro">${esc(t.intro)}</p>
+    ${simulation(t.why)}
     <ul class="facts">${facts}</ul>
   </section>
 

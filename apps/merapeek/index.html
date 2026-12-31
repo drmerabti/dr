@@ -45,7 +45,7 @@
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/apps/merapeek/style.css?v=20261231">
+<link rel="stylesheet" href="/apps/merapeek/style.css?v=20261231b">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
@@ -90,7 +90,15 @@
       <span class="free-pill"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مجاني بالكامل</span>
     </div>
     <p class="tagline">تبحث عن ملف؟ لا تفتح المجلدات واحدا بعد الآخر: مرّر الفأرة فوقها فقط.</p>
-    <div class="pic hero-pic" dir="ltr" style="max-width:622px"><img src="/apps/merapeek/img/hero.png" alt="تبحث عن ملف؟ لا تفتح المجلدات واحدا بعد الآخر: مرّر الفأرة فوقها فقط." width="622" height="247" decoding="async"></div>
+    <p class="intro">برنامج صغير ومجاني: ضع المؤشر على مجلد فيُريك ما بداخله. بلا نقر، وبلا نوافذ كثيرة.</p>
+    <div class="sim" dir="ltr" role="img" aria-label="تبحث عن ملف؟ لا تفتح المجلدات واحدا بعد الآخر: مرّر الفأرة فوقها فقط.">
+      <div class="sim-folder f1"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg><span>Travel</span></div><div class="sim-folder f2"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg><span>Recipes</span></div><div class="sim-folder f3"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg><span>Work</span></div>
+      <img class="sim-popup" src="/apps/merapeek/img/sim-popup.png" alt="" width="204" height="145">
+      <img class="sim-popup-on" src="/apps/merapeek/img/sim-popup-on.png" alt="" width="204" height="145">
+      <img class="sim-sub" src="/apps/merapeek/img/sim-sub.png" alt="" width="200" height="109">
+      <div class="sim-taskbar"><i></i><i></i><i></i><img src="/apps/merapeek/icon.svg" alt="" width="20" height="20"></div>
+      <svg class="sim-cursor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </div>
     <ul class="facts"><li><svg class="fact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>لنظام Windows 11</span></li><li><svg class="fact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>10 لغات منها العربية</span></li><li><svg class="fact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>لا يتصل بالإنترنت</span></li></ul>
   </section>
 
@@ -98,23 +106,28 @@
     <h2 class="block-title">خمس خطوات</h2>
     <ol class="step-list">
       <li class="step">
-        <p class="step-line"><span class="step-num">1</span>شغّل MeraPeek فتظهر أيقونته بجانب الساعة (أو خلف السهم ^).</p>
+        <span class="step-num" aria-hidden="true">1</span>
+        <p class="step-line">شغّل MeraPeek فتظهر أيقونته بجانب الساعة (أو خلف السهم ^).</p>
         <div class="pic tray-on" dir="ltr" style="max-width:124px"><img src="/apps/merapeek/img/tray-on.png" alt="شغّل MeraPeek فتظهر أيقونته بجانب الساعة (أو خلف السهم ^)." width="124" height="94" loading="lazy" decoding="async"><span class="mark below" dir="rtl">يعمل الآن</span></div>
       </li>
       <li class="step">
-        <p class="step-line"><span class="step-num">2</span>نقرة على الأيقونة توقفه، ونقرة أخرى تشغّله.</p>
+        <span class="step-num" aria-hidden="true">2</span>
+        <p class="step-line">نقرة على الأيقونة توقفه، ونقرة أخرى تشغّله.</p>
         <div class="pic tray-off" dir="ltr" style="max-width:124px"><img src="/apps/merapeek/img/tray-off.png" alt="نقرة على الأيقونة توقفه، ونقرة أخرى تشغّله." width="124" height="94" loading="lazy" decoding="async"><span class="mark below" dir="rtl">متوقف</span></div>
       </li>
       <li class="step">
-        <p class="step-line"><span class="step-num">3</span>ضع مؤشر الفأرة على مجلد وانتظر لحظة.</p>
-        <div class="pic hover-folder" dir="ltr" style="max-width:622px"><img src="/apps/merapeek/img/hover-folder.png" alt="ضع مؤشر الفأرة على مجلد وانتظر لحظة." width="622" height="247" loading="lazy" decoding="async"><span class="mark to-left" style="left:47%;top:60%" dir="rtl">المحتوى دون فتح</span></div>
+        <span class="step-num" aria-hidden="true">3</span>
+        <p class="step-line">ضع مؤشر الفأرة على مجلد وانتظر لحظة.</p>
+        <div class="pic hover-folder" dir="ltr" style="max-width:480px"><img src="/apps/merapeek/img/hover-folder.png" alt="ضع مؤشر الفأرة على مجلد وانتظر لحظة." width="480" height="247" loading="lazy" decoding="async"><span class="mark to-left" style="left:58%;top:60%" dir="rtl">المحتوى دون فتح</span></div>
       </li>
       <li class="step">
-        <p class="step-line"><span class="step-num">4</span>مرّر على مجلد فرعي فينفتح بجانبه.</p>
-        <div class="pic hover-subfolder" dir="ltr" style="max-width:622px"><img src="/apps/merapeek/img/hover-subfolder.png" alt="مرّر على مجلد فرعي فينفتح بجانبه." width="622" height="247" loading="lazy" decoding="async"><span class="mark up" style="left:50%;top:80%" dir="rtl">المجلد الفرعي</span></div>
+        <span class="step-num" aria-hidden="true">4</span>
+        <p class="step-line">مرّر على مجلد فرعي فينفتح بجانبه.</p>
+        <div class="pic hover-subfolder" dir="ltr" style="max-width:480px"><img src="/apps/merapeek/img/hover-subfolder.png" alt="مرّر على مجلد فرعي فينفتح بجانبه." width="480" height="247" loading="lazy" decoding="async"><span class="mark up" style="left:76%;top:78%" dir="rtl">المجلد الفرعي</span></div>
       </li>
       <li class="step">
-        <p class="step-line"><span class="step-num">5</span>اضبطه كما تحب من نافذة الإعدادات.</p>
+        <span class="step-num" aria-hidden="true">5</span>
+        <p class="step-line">اضبطه كما تحب من نافذة الإعدادات.</p>
         <div class="pic settings" dir="ltr" style="max-width:575px"><img src="/apps/merapeek/img/settings.png" alt="اضبطه كما تحب من نافذة الإعدادات." width="575" height="775" loading="lazy" decoding="async"><span class="mark to-right" style="right:17%;top:21.8%" dir="rtl">تشغيل أو إيقاف</span><span class="mark to-right" style="right:17%;top:72.2%" dir="rtl">البدء مع Windows</span></div>
       </li>
     </ol>
@@ -164,8 +177,8 @@
   </p>
 </footer>
 
-<script src="/apps/merapeek/script.js?v=20261231"></script>
+<script src="/apps/merapeek/script.js?v=20261231b"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=20261231" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=20261231b" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
 </body>
 </html>
