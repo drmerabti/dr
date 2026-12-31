@@ -1,4 +1,4 @@
-// MeraPeek page: language menu, picture zoom, Store badge fallback.
+// MeraPeek page: language menu, Store badge fallback.
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -17,21 +17,6 @@
     var a = e.target.closest("a[data-lang]");
     if (a) { try { localStorage.setItem("apps_ui", a.dataset.lang); } catch (err) {} }
   });
-
-  /* ---- picture zoom ---- */
-  var box = $("lightbox"), big = $("lbImg");
-  function closeBox() { if (box.open) box.close(); }
-  document.querySelectorAll(".shot-btn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var img = b.querySelector("img");
-      big.src = b.dataset.full;
-      big.alt = img ? img.alt : "";
-      if (typeof box.showModal === "function") box.showModal();
-      else window.open(b.dataset.full, "_blank", "noopener");
-    });
-  });
-  $("lbClose").addEventListener("click", closeBox);
-  box.addEventListener("click", function (e) { if (e.target === box || e.target === big) closeBox(); });
 
   /* ---- Microsoft Store badge: local badge → English badge → text button ---- */
   document.querySelectorAll(".ms-badge img").forEach(function (img) {

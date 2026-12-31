@@ -15,23 +15,19 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261229b";
-const SHOTS = ["shot-hover-light", "shot-hover-dark", "shot-settings-light", "shot-settings-dark"];
-
-const FEATURE_ICONS = [
-  // hover: folder + pointer
-  '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l1.6 1.6h8.4A1.5 1.5 0 0 1 20 9.1V17a1.5 1.5 0 0 1-1.5 1.5h-7"/><path d="M5 12l2.2 9 1.6-3.6L12.5 16z"/>',
-  // cascade: two panels
-  '<rect x="2.5" y="4" width="9" height="16" rx="2"/><rect x="12.5" y="8" width="9" height="10" rx="2"/><path d="M5 8h4M5 11.5h4M15 11.5h4M15 14.5h4"/>',
-  // click
-  '<path d="M9 9l11 4-4.6 1.6L13.8 19z"/><path d="M6 3.5v2M3.5 6h2M2.8 2.8l1.4 1.4M8.6 2.8L7.2 4.2"/>',
-  // windows 11
-  '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
-  // light / fast
-  '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
-  // private
-  '<path d="M12 2.8l7.5 3v6.2c0 4.4-3.1 8-7.5 9.2-4.4-1.2-7.5-4.8-7.5-9.2V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
+const VER = "20261231";
+// The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
+// over its picture (% of the picture, the same in every language because the app window in it does not move);
+// the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
+const HERO = { file: "hero", w: 622, h: 247 };
+const STEPS = [
+  { file: "tray-on", w: 124, h: 94, marks: [["below", ""]] },
+  { file: "tray-off", w: 124, h: 94, marks: [["below", ""]] },
+  { file: "hover-folder", w: 622, h: 247, marks: [["to-left", "left:47%;top:60%"]] },
+  { file: "hover-subfolder", w: 622, h: 247, marks: [["up", "left:50%;top:80%"]] },
+  { file: "settings", w: 575, h: 775, marks: [["to-right", "right:17%;top:21.8%"], ["to-right", "right:17%;top:72.2%"]] },
 ];
+const png = (p) => BASE + "img/" + p.file + ".png";
 const ico = (inner, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 const CHECK = '<path d="M20 6L9 17l-5-5"/>';
 
@@ -67,20 +63,16 @@ function page(lang) {
     `<li><a href="${pathOf(l)}" data-lang="${l}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}><b>${l.toUpperCase()}</b><span>${I18N[l].name}</span></a></li>`
   ).join("\n        ");
   const facts = t.facts.map((f) => `<li>${ico(CHECK, "fact-ico")}<span>${esc(f)}</span></li>`).join("");
-  const shots = SHOTS.map((s, i) => `<figure class="shot">
-        <button type="button" class="shot-btn" data-full="${BASE}img/${s}.webp" aria-label="${esc(t.zoom + ": " + t.captions[i])}">
-          <img src="${BASE}img/${s}.webp" alt="${esc(t.captions[i])}" width="766" height="814" loading="lazy" decoding="async">
-        </button>
-        <figcaption>${esc(t.captions[i])}</figcaption>
-      </figure>`).join("\n      ");
-  const features = t.features.map(([h, d], i) => `<div class="feat">
-        <span class="feat-ico">${ico(FEATURE_ICONS[i], "")}</span>
-        <h3>${esc(h)}</h3>
-        <p>${esc(d)}</p>
-      </div>`).join("\n      ");
-  const steps = t.steps.map((s) => `<li>${esc(s)}</li>`).join("\n        ");
-  const settings = t.settings.map(([k, v]) => `<div class="set-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("\n        ");
-  const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n        ");
+  const picture = (p, alt, lazy) => `<img src="${png(p)}" alt="${esc(alt)}" width="${p.w}" height="${p.h}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+  // The picture stays left-to-right (the app in it does); each label keeps the page's direction.
+  const steps = t.steps.map(([line, ...labels], i) => {
+    const s = STEPS[i];
+    const marks = s.marks.map(([side, at], m) => `<span class="mark ${side}"${at ? ` style="${at}"` : ""} dir="${t.dir}">${esc(labels[m])}</span>`).join("");
+    return `<li class="step">
+        <p class="step-line"><span class="step-num">${i + 1}</span>${esc(line)}</p>
+        <div class="pic ${s.file}" dir="ltr" style="max-width:${s.w}px">${picture(s, line, true)}${marks}</div>
+      </li>`;
+  }).join("\n      ");
   const ld = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -91,7 +83,7 @@ function page(lang) {
     inLanguage: lang,
     url,
     image: SITE + BASE + "icon.svg",
-    screenshot: SHOTS.map((s) => SITE + BASE + "img/" + s + ".webp"),
+    screenshot: [HERO, ...STEPS.slice(2)].map((p) => SITE + png(p)),
     downloadUrl: `https://apps.microsoft.com/detail/${STORE_ID}`,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Person", name: "Soufiane Merabti", url: SITE + "/" },
@@ -111,7 +103,7 @@ ${alternates}
 <meta property="og:title" content="${esc(t.pageTitle)}">
 <meta property="og:description" content="${esc(t.metaDesc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE + BASE}img/shot-hover-light.webp">
+<meta property="og:image" content="${SITE + png(HERO)}">
 <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
@@ -153,53 +145,24 @@ ${alternates}
 
 <main class="wrap">
   <section class="hero">
-    <img class="app-icon" src="${BASE}icon.svg" alt="MeraPeek" width="120" height="120">
-    <div class="hero-text">
+    <div class="hero-head">
+      <img class="app-icon" src="${BASE}icon.svg" alt="" width="64" height="64">
       <h1>MeraPeek</h1>
-      <p class="tagline">${esc(t.tagline)}</p>
-      <div class="get-row">
+    </div>
+    <div class="get-row">
       ${badge(t)}
-        <span class="free-pill">${ico(CHECK, "")}${esc(t.free)}</span>
-      </div>
-      <p class="store-note">${esc(t.storeNote)}</p>
-      <ul class="facts">${facts}</ul>
+      <span class="free-pill">${ico(CHECK, "")}${esc(t.free)}</span>
     </div>
+    <p class="tagline">${esc(t.why)}</p>
+    <div class="pic hero-pic" dir="ltr" style="max-width:${HERO.w}px">${picture(HERO, t.why)}</div>
+    <ul class="facts">${facts}</ul>
   </section>
 
   <section class="block">
-    <h2 class="block-title">${esc(t.galleryTitle)}</h2>
-    <div class="gallery">
-      ${shots}
-    </div>
-  </section>
-
-  <section class="block">
-    <h2 class="block-title">${esc(t.featuresTitle)}</h2>
-    <div class="feats">
-      ${features}
-    </div>
-  </section>
-
-  <section class="block two-col">
-    <div class="card">
-      <h2 class="block-title">${esc(t.howTitle)}</h2>
-      <ol class="steps">
-        ${steps}
-      </ol>
-    </div>
-    <div class="card">
-      <h2 class="block-title">${esc(t.settingsTitle)}</h2>
-      <dl class="settings">
-        ${settings}
-      </dl>
-    </div>
-  </section>
-
-  <section class="block card">
-    <h2 class="block-title">${esc(t.faqTitle)}</h2>
-    <div class="faq">
-        ${faq}
-    </div>
+    <h2 class="block-title">${esc(t.stepsTitle)}</h2>
+    <ol class="step-list">
+      ${steps}
+    </ol>
   </section>
 
   <section class="cta">
@@ -227,13 +190,6 @@ ${alternates}
     <a href="/terms-of-service">${esc(t.footTerms)}</a>
   </p>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="${esc(t.zoom)}">
-  <button type="button" class="lb-close" id="lbClose" aria-label="${esc(t.close)}" title="${esc(t.close)}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <img id="lbImg" alt="">
-</dialog>
 
 <script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>

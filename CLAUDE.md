@@ -347,8 +347,8 @@ pages still exist). One card per program, with `badge: 'مجاني'` when free. 
   and `/apps/merapeek/<lang>/` for en, fr, de, es, pt. **The six `index.html` files are built**: edit
   `_build/i18n.js` (all text) or the template in `_build/build.js`, then run `node apps/merapeek/_build/build.js`.
 - Store button = Microsoft's official badge (`get.microsoft.com/images/<code> dark.svg`, codes from the Store badge maker: ar, en-us, fr, de, es, pt-br), falling back to the
-  English badge, then to a text button (`script.js`). Screenshots in `img/` are the app's own Store screenshots
-  (popup side only, so no English headline); `icon.svg` redraws the Store icon (folder + magnifier).
+  English badge, then to a text button (`script.js`). The pictures in `img/` (hero + five steps) are real captures of the app at their own pixel size, never enlarged;
+  the labels over them are HTML (text in `i18n.js`, positions in `STEPS` of `build.js`). `icon.svg` redraws the Store icon (folder + magnifier).
 - Ads: one under the content (before the "+" explanation) and, on computers, one in each side margin (`data-side=".wrap" data-side-both`, owner's request 2026-12-29; the column is 940px wide to leave room).
 - Only the Arabic address redirects on a first visit: saved `apps_ui` (set by the globe menu), else `site_lang`,
   else the browser language; never robots. The top bar stays `dir="rtl"` so nothing moves between languages.
