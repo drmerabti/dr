@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231b";
+const VER = "20261231c";
 // The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
 // over its picture (% of the picture, the same in every language because the app window in it does not move);
 // the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
