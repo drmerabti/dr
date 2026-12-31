@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231e";
+const VER = "20261231f";
 // The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
 // over its picture (% of the picture, the same in every language because the app window in it does not move);
 // the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
@@ -77,16 +77,18 @@ function page(lang) {
   ).join("\n        ");
   const facts = t.facts.map((f) => `<li>${ico(CHECK, "fact-ico")}<span>${esc(f)}</span></li>`).join("");
   const picture = (p, alt, lazy) => `<img src="${png(p)}" alt="${esc(alt)}" width="${p.w}" height="${p.h}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+  // One picture per step, stacked in a sticky stage; script.js shows the one belonging to the step being read.
   // The picture stays left-to-right (the app in it does); each label keeps the page's direction.
-  const steps = t.steps.map(([line, ...labels], i) => {
+  const slides = t.steps.map(([line, ...labels], i) => {
     const s = STEPS[i];
     const marks = s.marks.map(([side, at], m) => `<span class="mark ${side}"${at ? ` style="${at}"` : ""} dir="${t.dir}">${esc(labels[m])}</span>`).join("");
-    return `<li class="step">
-        <span class="step-num" aria-hidden="true">${i + 1}</span>
-        <p class="step-line">${esc(line)}</p>
-        <div class="pic ${s.file}" dir="ltr" style="max-width:${s.w}px">${picture(s, line, true)}${marks}</div>
-      </li>`;
-  }).join("\n      ");
+    return `<div class="slide${i ? "" : " on"}">
+          <div class="pic ${s.file}" style="--w:${s.w};--h:${s.h}">${picture(s, line, i > 0)}${marks}</div>
+        </div>`;
+  }).join("\n        ");
+  const steps = t.steps.map(([line], i) => `<li class="step${i ? "" : " on"}">
+          <div class="step-card"><span class="step-num" aria-hidden="true">${i + 1}</span><p class="step-line">${esc(line)}</p></div>
+        </li>`).join("\n        ");
   const ld = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -175,9 +177,14 @@ ${alternates}
 
   <section class="block">
     <h2 class="block-title">${esc(t.stepsTitle)}</h2>
-    <ol class="step-list">
-      ${steps}
-    </ol>
+    <div class="tour">
+      <div class="tour-stage" dir="ltr">
+        ${slides}
+      </div>
+      <ol class="tour-steps">
+        ${steps}
+      </ol>
+    </div>
   </section>
 
   <section class="cta">

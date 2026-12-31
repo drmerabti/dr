@@ -31,7 +31,7 @@
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/apps/merapeek/style.css?v=20261231e">
+<link rel="stylesheet" href="/apps/merapeek/style.css?v=20261231f">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
@@ -90,33 +90,42 @@
 
   <section class="block">
     <h2 class="block-title">Cinco pasos</h2>
-    <ol class="step-list">
-      <li class="step">
-        <span class="step-num" aria-hidden="true">1</span>
-        <p class="step-line">Abre MeraPeek: su icono aparece junto al reloj (o detrás de la flecha ^).</p>
-        <div class="pic tray-on" dir="ltr" style="max-width:527px"><img src="/apps/merapeek/img/tray-on.png" alt="Abre MeraPeek: su icono aparece junto al reloj (o detrás de la flecha ^)." width="527" height="264" loading="lazy" decoding="async"><span class="mark below" style="left:47%" dir="ltr">Activado</span></div>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">2</span>
-        <p class="step-line">Un clic en el icono lo desactiva y otro lo vuelve a activar.</p>
-        <div class="pic tray-off" dir="ltr" style="max-width:527px"><img src="/apps/merapeek/img/tray-off.png" alt="Un clic en el icono lo desactiva y otro lo vuelve a activar." width="527" height="264" loading="lazy" decoding="async"><span class="mark below" style="left:47%" dir="ltr">Desactivado</span></div>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">3</span>
-        <p class="step-line">Deja el puntero un momento sobre una carpeta.</p>
-        <div class="pic hover-folder" dir="ltr" style="max-width:560px"><img src="/apps/merapeek/img/hover-folder.png" alt="Deja el puntero un momento sobre una carpeta." width="560" height="250" loading="lazy" decoding="async"><span class="mark to-left" style="left:47%;top:60%" dir="ltr">El contenido sin abrir</span></div>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">4</span>
-        <p class="step-line">Señala una subcarpeta y se abre al lado.</p>
-        <div class="pic hover-subfolder" dir="ltr" style="max-width:560px"><img src="/apps/merapeek/img/hover-subfolder.png" alt="Señala una subcarpeta y se abre al lado." width="560" height="250" loading="lazy" decoding="async"><span class="mark up" style="left:65%;top:68%" dir="ltr">La subcarpeta</span></div>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">5</span>
-        <p class="step-line">Ajústalo a tu gusto en la ventana de configuración.</p>
-        <div class="pic settings" dir="ltr" style="max-width:575px"><img src="/apps/merapeek/img/settings.png" alt="Ajústalo a tu gusto en la ventana de configuración." width="575" height="775" loading="lazy" decoding="async"><span class="mark to-right" style="right:17%;top:21.8%" dir="ltr">Activar o desactivar</span><span class="mark to-right" style="right:17%;top:72.2%" dir="ltr">Iniciar con Windows</span></div>
-      </li>
-    </ol>
+    <div class="tour">
+      <div class="tour-stage" dir="ltr">
+        <div class="slide on">
+          <div class="pic tray-on" style="--w:527;--h:264"><img src="/apps/merapeek/img/tray-on.png" alt="Abre MeraPeek: su icono aparece junto al reloj (o detrás de la flecha ^)." width="527" height="264" decoding="async"><span class="mark below" style="left:47%" dir="ltr">Activado</span></div>
+        </div>
+        <div class="slide">
+          <div class="pic tray-off" style="--w:527;--h:264"><img src="/apps/merapeek/img/tray-off.png" alt="Un clic en el icono lo desactiva y otro lo vuelve a activar." width="527" height="264" loading="lazy" decoding="async"><span class="mark below" style="left:47%" dir="ltr">Desactivado</span></div>
+        </div>
+        <div class="slide">
+          <div class="pic hover-folder" style="--w:560;--h:250"><img src="/apps/merapeek/img/hover-folder.png" alt="Deja el puntero un momento sobre una carpeta." width="560" height="250" loading="lazy" decoding="async"><span class="mark to-left" style="left:47%;top:60%" dir="ltr">El contenido sin abrir</span></div>
+        </div>
+        <div class="slide">
+          <div class="pic hover-subfolder" style="--w:560;--h:250"><img src="/apps/merapeek/img/hover-subfolder.png" alt="Señala una subcarpeta y se abre al lado." width="560" height="250" loading="lazy" decoding="async"><span class="mark up" style="left:65%;top:68%" dir="ltr">La subcarpeta</span></div>
+        </div>
+        <div class="slide">
+          <div class="pic settings" style="--w:575;--h:775"><img src="/apps/merapeek/img/settings.png" alt="Ajústalo a tu gusto en la ventana de configuración." width="575" height="775" loading="lazy" decoding="async"><span class="mark to-right" style="right:17%;top:21.8%" dir="ltr">Activar o desactivar</span><span class="mark to-right" style="right:17%;top:72.2%" dir="ltr">Iniciar con Windows</span></div>
+        </div>
+      </div>
+      <ol class="tour-steps">
+        <li class="step on">
+          <div class="step-card"><span class="step-num" aria-hidden="true">1</span><p class="step-line">Abre MeraPeek: su icono aparece junto al reloj (o detrás de la flecha ^).</p></div>
+        </li>
+        <li class="step">
+          <div class="step-card"><span class="step-num" aria-hidden="true">2</span><p class="step-line">Un clic en el icono lo desactiva y otro lo vuelve a activar.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-card"><span class="step-num" aria-hidden="true">3</span><p class="step-line">Deja el puntero un momento sobre una carpeta.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-card"><span class="step-num" aria-hidden="true">4</span><p class="step-line">Señala una subcarpeta y se abre al lado.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-card"><span class="step-num" aria-hidden="true">5</span><p class="step-line">Ajústalo a tu gusto en la ventana de configuración.</p></div>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <section class="cta">
@@ -163,8 +172,8 @@
   </p>
 </footer>
 
-<script src="/apps/merapeek/script.js?v=20261231e"></script>
+<script src="/apps/merapeek/script.js?v=20261231f"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=20261231e" data-inline="after:.sim|before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=20261231f" data-inline="after:.sim|before:.about-tool" data-side=".wrap" data-side-both defer></script>
 </body>
 </html>

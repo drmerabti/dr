@@ -241,33 +241,38 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
   .sim *{ animation: none !important; }
 }
 
-/* ---------------- Steps: a winding road, drawn by script.js behind the steps ---------------- */
-/* Each step sits on one side; its number stands on the road, which swings wider as it goes down. */
-.step-list{ position: relative; margin: 0 0 -36px; padding: 40px 0 70px; list-style: none; }
-.road{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.step{
-  position: relative; min-width: 0;
-  width: calc(50% + var(--a) + 22px); padding-inline-end: 62px; margin-bottom: 120px;
-  display: flex; flex-direction: column; align-items: flex-end;
+/* ---------------- Steps: a picture that stays put while the texts scroll past it ---------------- */
+.tour{ --stage-h: min(70vh, 600px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 28px; }
+.tour-stage{
+  grid-column: 2; grid-row: 1; align-self: start;
+  position: sticky; top: calc(50vh - var(--stage-h) / 2);
+  height: var(--stage-h); display: grid;
 }
-.step:nth-of-type(1){ --a: 30px; }
-.step:nth-of-type(2){ --a: 62px; }
-.step:nth-of-type(3){ --a: 94px; }
-.step:nth-of-type(4){ --a: 126px; }
-.step:nth-of-type(5){ --a: 150px; }
-.step:nth-of-type(even){ margin-inline-start: auto; padding-inline: 62px 0; align-items: flex-start; }
-.step:last-of-type{ margin-bottom: 0; }
-.step-num{
-  position: absolute; z-index: 2; top: 0; inset-inline-end: 0;
-  width: 44px; height: 44px; border-radius: 50%;
+.slide{
+  grid-area: 1 / 1; min-width: 0; min-height: 0;
   display: flex; align-items: center; justify-content: center;
-  background: #C2410C; color: #fff; font: 800 18px/1 'Inter', sans-serif;
-  box-shadow: 0 0 0 4px #fff, 0 4px 14px rgba(16,42,70,.35);
+  opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s;
 }
-.step:nth-of-type(even) .step-num{ inset-inline-end: auto; inset-inline-start: 0; }
-.step-line{ margin: 0 0 14px; min-height: 44px; display: flex; align-items: center; font-size: 1.14rem; font-weight: 700; }
-.step .pic{ z-index: 1; margin-inline: 0; flex-shrink: 0; }
-.pic.tray-on, .pic.tray-off{ padding-bottom: 46px; }
+.slide.on{ opacity: 1; visibility: visible; transition: opacity .45s ease; }
+/* as large as the stage allows, never wider than the picture's own pixels */
+.slide .pic{ --extra: 0px; flex-shrink: 0; width: min(100%, var(--w) * 1px, (var(--stage-h) - var(--extra)) * var(--w) / var(--h)); }
+.slide .pic.tray-on, .slide .pic.tray-off{ --extra: 46px; padding-bottom: 46px; }
+.tour-steps{ grid-column: 1; grid-row: 1; margin: 0; padding: 0; list-style: none; }
+.step{ min-height: 70vh; display: flex; align-items: center; }
+.step-card{
+  width: 100%; display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px; border-radius: 18px; border: 2px solid transparent;
+  opacity: .45; transition: opacity .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.step.on .step-card{ opacity: 1; background: var(--card-bg); border-color: #C2410C; box-shadow: var(--shadow); }
+.step-num{
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; font: 800 16px/1 'Inter', sans-serif; transition: background .3s ease;
+}
+.step.on .step-num{ background: #C2410C; }
+.step-line{ margin: 0; min-height: 36px; display: flex; align-items: center; font-size: 1.14rem; font-weight: 700; }
+@media (prefers-reduced-motion: reduce){ .slide, .slide.on, .step-card, .step-num{ transition: none; } }
 
 /* label with an arrow, drawn over a picture */
 .mark{
@@ -329,17 +334,18 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
   .mark.up::before, .mark.below::before{ margin-left: -5px; }
 }
 
-/* narrow screens: the road keeps to a lane beside the steps and still winds, more gently */
+/* phones and narrow windows: the picture stays at the top of the screen, the texts scroll under it */
 @media (max-width: 759px){
-  .step-list{ padding: 30px 0 60px; }
-  .step, .step:nth-of-type(even){ width: auto; margin-inline: 0; margin-bottom: 46px; padding-inline: 62px 0; align-items: flex-start; }
-  .step:last-of-type{ margin-bottom: 0; }
-  .step-num, .step:nth-of-type(even) .step-num{ width: 32px; height: 32px; font-size: 14px; box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(16,42,70,.3); inset-inline-end: auto; inset-inline-start: var(--x); }
-  .step:nth-of-type(1){ --x: 14px; }
-  .step:nth-of-type(2){ --x: 5px; }
-  .step:nth-of-type(3){ --x: 21px; }
-  .step:nth-of-type(4){ --x: 1px; }
-  .step:nth-of-type(5){ --x: 24px; }
+  .tour{ --stage-h: clamp(220px, 40vh, 340px); display: block; }
+  .tour-stage{
+    position: sticky; top: 0; z-index: 2;
+    height: calc(var(--stage-h) + 20px); padding: 10px 0;
+    margin-inline: -14px; padding-inline: 14px;
+    background: #DFEAF2; box-shadow: 0 8px 16px -8px rgba(16,42,70,.28);
+  }
+  .step{ min-height: 42vh; align-items: flex-start; padding-top: 14px; }
+  .step-card{ padding: 14px; gap: 12px; }
+  .step-num{ width: 32px; height: 32px; font-size: 14px; }
   .step-line{ min-height: 32px; font-size: 1.04rem; }
 }
 @media (max-width: 360px) { .pic.hover-folder .mark{ left: 42% !important; } }
