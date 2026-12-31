@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231c";
+const VER = "20261231d";
 // The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
 // over its picture (% of the picture, the same in every language because the app window in it does not move);
 // the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
@@ -158,7 +158,7 @@ ${alternates}
 </div>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="hero" data-ad-small>
     <div class="hero-head">
       <img class="app-icon" src="${BASE}icon.svg" alt="" width="64" height="64">
       <h1>MeraPeek</h1>
@@ -208,7 +208,7 @@ ${alternates}
 
 <script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=${VER}" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=${VER}" data-inline="after:.sim|before:.about-tool" data-side=".wrap" data-side-both defer></script>
 </body>
 </html>
 `;

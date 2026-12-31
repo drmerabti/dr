@@ -91,7 +91,7 @@ a{ color: inherit; text-decoration: none; }
 .wrap{
   flex: 1;
   width: 100%;
-  max-width: 940px;   /* leaves room for a side ad in each margin on computers */
+  max-width: 860px;   /* leaves room for a side ad in each margin on computers */
   margin: 0 auto;
   padding: 8px 24px 40px;
 }
@@ -303,7 +303,9 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
 .cta p{ margin: 4px 0 0; opacity: .88; }
 
 /* ---------------- Footer / explanation ---------------- */
-.about-tool{ max-width: 892px; }
+.about-tool{ max-width: 812px; }
+/* the small ad under the simulation */
+.hero .m-ad-inline{ width: 100%; max-width: 470px; margin: 18px auto 0; }
 .about-tool[dir="ltr"] .about-body li{ margin-bottom: 6px; }
 .site-footer{ text-align: center; padding: 20px; font-size: .82rem; color: var(--ink-soft); }
 .site-footer p{ margin: 4px 0; }

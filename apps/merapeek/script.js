@@ -105,6 +105,8 @@
         fill: "none", stroke: "#FFD25E", "stroke-width": phone ? 1.4 : 2.6, "stroke-dasharray": phone ? "6 7" : "12 12" });
     }
     draw();
+    window.addEventListener("load", draw);
+    if (document.fonts) document.fonts.ready.then(draw);
     // redraw when the layout changes (window size, fonts, pictures)
     if (window.ResizeObserver) new ResizeObserver(draw).observe(list);
     else window.addEventListener("resize", draw);

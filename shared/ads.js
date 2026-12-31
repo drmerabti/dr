@@ -49,8 +49,13 @@
     ins.style.display = 'block';
     ins.setAttribute('data-ad-client', CLIENT);
     ins.setAttribute('data-ad-slot', SLOT);
-    ins.setAttribute('data-ad-format', 'auto');
-    ins.setAttribute('data-full-width-responsive', box.classList.contains('m-ad-side') ? 'false' : 'true');
+    var small = box.closest('[data-ad-small]');          /* a low banner inside such a block */
+    if (small){
+      ins.style.display = 'inline-block';
+      ins.style.width = Math.floor(box.clientWidth) + 'px';
+      ins.style.height = '100px';
+    } else ins.setAttribute('data-ad-format', 'auto');
+    if (!small) ins.setAttribute('data-full-width-responsive', box.classList.contains('m-ad-side') ? 'false' : 'true');
     box.appendChild(ins);
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ignore */ }
   }
