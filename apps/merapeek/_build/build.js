@@ -15,16 +15,16 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231d";
+const VER = "20261231e";
 // The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
 // over its picture (% of the picture, the same in every language because the app window in it does not move);
 // the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
-const HERO = { file: "hero", w: 622, h: 247 };
+const HERO = { file: "hero", w: 560, h: 250 };
 const STEPS = [
-  { file: "tray-on", w: 124, h: 94, marks: [["below", ""]] },
-  { file: "tray-off", w: 124, h: 94, marks: [["below", ""]] },
-  { file: "hover-folder", w: 480, h: 247, marks: [["to-left", "left:58%;top:60%"]] },
-  { file: "hover-subfolder", w: 480, h: 247, marks: [["up", "left:76%;top:78%"]] },
+  { file: "tray-on", w: 527, h: 264, marks: [["below", "left:47%"]] },
+  { file: "tray-off", w: 527, h: 264, marks: [["below", "left:47%"]] },
+  { file: "hover-folder", w: 560, h: 250, marks: [["to-left", "left:47%;top:60%"]] },
+  { file: "hover-subfolder", w: 560, h: 250, marks: [["up", "left:65%;top:68%"]] },
   { file: "settings", w: 575, h: 775, marks: [["to-right", "right:17%;top:21.8%"], ["to-right", "right:17%;top:72.2%"]] },
 ];
 // The animated picture at the top: a drawn desktop, with the popups cut from real captures of the app.

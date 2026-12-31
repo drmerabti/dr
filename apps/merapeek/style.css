@@ -332,7 +332,6 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
 /* narrow screens: the road keeps to a lane beside the steps and still winds, more gently */
 @media (max-width: 759px){
   .step-list{ padding: 30px 0 60px; }
-  .pic.hover-folder .mark{ left: 52% !important; }
   .step, .step:nth-of-type(even){ width: auto; margin-inline: 0; margin-bottom: 46px; padding-inline: 62px 0; align-items: flex-start; }
   .step:last-of-type{ margin-bottom: 0; }
   .step-num, .step:nth-of-type(even) .step-num{ width: 32px; height: 32px; font-size: 14px; box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(16,42,70,.3); inset-inline-end: auto; inset-inline-start: var(--x); }
@@ -343,3 +342,4 @@ html[lang="ar"] .tagline{ font-size: 1.45rem; }
   .step:nth-of-type(5){ --x: 24px; }
   .step-line{ min-height: 32px; font-size: 1.04rem; }
 }
+@media (max-width: 360px) { .pic.hover-folder .mark{ left: 42% !important; } }
