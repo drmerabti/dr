@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20270101a";
+const VER = "20270101c";
 // The real screenshots, one per step, and the white icon drawn in its circle.
 const HERO = { file: "hero", w: 560, h: 250 };
 const STEPS = [
@@ -30,13 +30,19 @@ const STEPS = [
 const FOLDER = '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg>';
 const CURSOR = '<svg class="sim-cursor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const simulation = (label) => `<div class="sim" dir="ltr" role="img" aria-label="${esc(label)}">
-      ${["Travel", "Recipes", "Work"].map((n, i) => `<div class="sim-folder f${i + 1}">${FOLDER}<span>${n}</span></div>`).join("")}
-      <img class="sim-popup" src="${BASE}img/sim-popup.png" alt="" width="204" height="145">
-      <img class="sim-popup-on" src="${BASE}img/sim-popup-on.png" alt="" width="204" height="145">
-      <img class="sim-sub" src="${BASE}img/sim-sub.png" alt="" width="200" height="109">
-      <div class="sim-taskbar"><i></i><i></i><i></i><img src="${BASE}icon.svg" alt="" width="20" height="20"></div>
-      ${CURSOR}
-    </div>`;
+        <div class="sim-stage">
+          ${["Travel", "Recipes", "Work"].map((n, i) => `<div class="sim-folder f${i + 1}">${FOLDER}<span>${n}</span></div>`).join("")}
+          <img class="sim-popup" src="${BASE}img/sim-popup.png" alt="" width="204" height="145">
+          <img class="sim-popup-on" src="${BASE}img/sim-popup-on.png" alt="" width="204" height="145">
+          <img class="sim-sub" src="${BASE}img/sim-sub.png" alt="" width="200" height="109">
+          ${CURSOR}
+        </div>
+        <div class="sim-taskbar"><i></i><i></i><i></i><i></i><img src="${BASE}icon.svg" alt="" width="20" height="20"><span>10:47 PM</span></div>
+      </div>`;
+
+// Artwork of the approved design: the icon tile and the four squares on the download button.
+const APP_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#fff" opacity=".96"/><circle cx="38" cy="36" r="9" fill="none" stroke="#1d5fb4" stroke-width="4"/><path d="M45 43l7 7" stroke="#1d5fb4" stroke-width="5" stroke-linecap="round"/></svg>';
+const MS_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0b2f7a"/><path fill="#f25022" d="M11 11h12v12H11z"/><path fill="#7fba00" d="M25 11h12v12H25z"/><path fill="#00a4ef" d="M11 25h12v12H11z"/><path fill="#ffb900" d="M25 25h12v12H25z"/></svg>';
 
 const png = (p) => BASE + "img/" + p.file + ".png";
 const ico = (inner, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -58,12 +64,6 @@ const redirect = `<script>
 })();
 </script>`;
 
-function badge(t, extra) {
-  return `<a class="ms-badge${extra ? " " + extra : ""}" href="${esc(storeUrl(t))}" target="_blank" rel="noopener" data-fallback="${esc(t.badgeAlt)}">
-        <img src="${badgeSrc(t)}" data-en="https://get.microsoft.com/images/en-us%20dark.svg" alt="${esc(t.badgeAlt)}" width="200" height="72" onerror="this.setAttribute('data-failed','1')">
-      </a>`;
-}
-
 function page(lang) {
   const t = I18N[lang];
   const url = SITE + pathOf(lang);
@@ -74,7 +74,7 @@ function page(lang) {
   ).join("\n        ");
   const chips = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
   const chain = t.steps.map(([title, short], i) => `<li><button type="button" class="st" data-i="${i}" aria-controls="step${i + 1}">
-            <span class="dot"><i>${ico(STEPS[i].icon, "st-ico")}</i></span>
+            <span class="ring"><span class="dot"><i>${ico(STEPS[i].icon, "st-ico")}</i></span></span>
             <span class="st-text"><b>${esc(title)}</b><small>${esc(short)}</small></span>
           </button></li>`).join("\n          ");
   const panels = t.steps.map(([title, , bullets], i) => {
@@ -158,32 +158,34 @@ ${alternates}
   </div>
 </div>
 
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path d="M0 250C240 170 480 330 720 260S1200 140 1440 220V500H0Z" fill="#fff" fill-opacity=".06"/><path d="M0 330C300 260 520 400 800 340S1240 250 1440 300V500H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 420C280 370 560 470 860 420S1280 360 1440 400V500H0Z" fill="#00143c" fill-opacity=".25"/></svg></div>
+
 <!-- The ad column is on the right in every language. -->
 <div class="page" dir="ltr">
 <main class="wrap" dir="${t.dir}">
-  <section class="hero card">
-    <div class="brand" dir="ltr">
-      <img class="app-icon" src="${BASE}icon.svg" alt="" width="200" height="200">
-      <h1>MeraPeek</h1>
+  <section class="hero" dir="ltr">
+    <div class="demo">
+      ${simulation(t.headline)}
     </div>
-    <div class="desc">
-      <h2>${esc(t.headline)}</h2>
-      <p>${esc(t.lead)}</p>
-      <div class="chips"><span class="free">${esc(t.free)}</span>${chips}</div>
-      ${badge(t)}
+    <div class="info" dir="${t.dir}">
+      <div class="brand">
+        <div class="icon">${APP_ICON}</div>
+        <h1 dir="ltr">MeraPeek</h1>
+      </div>
+      <div class="desc">
+        <h2>${esc(t.headline)}</h2>
+        <p>${esc(t.lead)}</p>
+        <div class="feat"><span class="free">${esc(t.free)}</span>${chips}</div>
+        <a class="dl" href="${esc(storeUrl(t))}" target="_blank" rel="noopener">${MS_LOGO}<span><small>${esc(t.dlSmall)}</small><b dir="ltr">Microsoft Store</b></span></a>
+      </div>
     </div>
   </section>
 
-  <section class="demo card">
-    ${simulation(t.headline)}
-  </section>
-
-  <section class="steps card" id="steps">
+  <section class="steps" id="steps">
     <h2 class="block-title">${esc(t.stepsTitle)}</h2>
     <p class="hint">${esc(t.hint)}</p>
     <div class="steps-body">
       <div class="chain">
-        <svg class="band" aria-hidden="true"><defs><linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#c2c9d4"/></linearGradient></defs><path fill="url(#bandFill)"/></svg>
         <ol>
           ${chain}
         </ol>
@@ -215,7 +217,7 @@ ${alternates}
 
 <script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=${VER}" data-inline="after:.demo|after:.steps|after:.adcol-mark" defer></script>
+<script src="/shared/ads.js?v=${VER}" data-inline="after:.steps|after:.adcol-mark" defer></script>
 </body>
 </html>
 `;
