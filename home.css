@@ -1,9 +1,7 @@
 /* Home page: flat, calm look. Everything here is scoped to body.home-flat. */
-body.ui-v2.home-flat{ --h-bg: #f3f6fa; --h-ink: #13294b; --h-mut: #5d6b85; --h-ln: #e1e7ef; background: var(--h-bg); color: var(--h-ink); }
-body.ui-v2.home-flat::before, body.ui-v2.home-flat::after{ display: none; }
+body.ui-v2.home-flat{ --h-ink: #13294b; --h-mut: #5d6b85; --h-ln: #e1e7ef; color: var(--h-ink); }
 
-/* header: same buttons, square corners */
-.home-flat .topbar{ background: #fff; border-bottom: 1px solid var(--h-ln); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* header: the site's own background, buttons with square corners */
 .home-flat .topbar-actions button, .home-flat .topbar-actions a{ border: 1px solid var(--h-ln); border-radius: 10px; background: #fff; box-shadow: none; }
 .home-flat .topbar-actions .auth-btn > *:first-child{ border-radius: 8px; }
 .home-flat .social-sidebar{ border-radius: 14px; box-shadow: none; border: 1px solid var(--h-ln); }
