@@ -134,14 +134,14 @@
   /* ---- it plays by itself: chain, step 1, 2 ... 5, chain again; the first click hands it to the visitor ---- */
   var auto = null, at = -1;
   function tick() {
-    auto = setTimeout(tick, 5000);
+    auto = setTimeout(tick, 3000);
     var r = steps.querySelector(".steps-body").getBoundingClientRect();
     if (document.hidden || r.top > window.innerHeight * 0.8 || r.bottom < 80) return;   // never move the page under a reader elsewhere
     at = at + 1 < panels.length ? at + 1 : -1;
     open(at < 0 ? null : at);
   }
   function stopAuto() { clearTimeout(auto); }
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) auto = setTimeout(tick, 4000);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) auto = setTimeout(tick, 3000);
   steps.addEventListener("click", stopAuto, true);
 
   steps.addEventListener("click", function (e) {

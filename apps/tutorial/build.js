@@ -15,7 +15,7 @@ const storeUrl = (app, t) => `https://apps.microsoft.com/detail/${app.storeId}?h
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when a style, script or picture changes, so browsers do not keep the old copy.
-const VER = "20270101g";
+const VER = "20270101h";
 
 // Artwork of the approved design: the icon tile and the four squares on the download button.
 const MS_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0b2f7a"/><path fill="#f25022" d="M11 11h12v12H11z"/><path fill="#7fba00" d="M25 11h12v12H25z"/><path fill="#00a4ef" d="M11 25h12v12H11z"/><path fill="#ffb900" d="M25 25h12v12H25z"/></svg>';
