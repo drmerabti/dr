@@ -15,25 +15,36 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261229b";
-const SHOTS = ["shot-hover-light", "shot-hover-dark", "shot-settings-light", "shot-settings-dark"];
-
-const FEATURE_ICONS = [
-  // hover: folder + pointer
-  '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l1.6 1.6h8.4A1.5 1.5 0 0 1 20 9.1V17a1.5 1.5 0 0 1-1.5 1.5h-7"/><path d="M5 12l2.2 9 1.6-3.6L12.5 16z"/>',
-  // cascade: two panels
-  '<rect x="2.5" y="4" width="9" height="16" rx="2"/><rect x="12.5" y="8" width="9" height="10" rx="2"/><path d="M5 8h4M5 11.5h4M15 11.5h4M15 14.5h4"/>',
-  // click
-  '<path d="M9 9l11 4-4.6 1.6L13.8 19z"/><path d="M6 3.5v2M3.5 6h2M2.8 2.8l1.4 1.4M8.6 2.8L7.2 4.2"/>',
-  // windows 11
-  '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
-  // light / fast
-  '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
-  // private
-  '<path d="M12 2.8l7.5 3v6.2c0 4.4-3.1 8-7.5 9.2-4.4-1.2-7.5-4.8-7.5-9.2V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
+const VER = "20270101h";
+// The real screenshots, one per step, and the white icon drawn in its circle.
+const HERO = { file: "hero", w: 560, h: 250 };
+const STEPS = [
+  { file: "tray-on", w: 527, h: 264, icon: '<path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/>' },
+  { file: "tray-off", w: 527, h: 264, icon: '<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.6"/>' },
+  { file: "hover-folder", w: 560, h: 250, icon: '<path d="M3 6a1.5 1.5 0 0 1 1.5-1.5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 8.5V10"/><path d="M3 6v11a1.5 1.5 0 0 0 1.5 1.5H9"/><path d="M12 11l9 3.6-3.8 1.4-1.6 3.8z"/>' },
+  { file: "hover-subfolder", w: 560, h: 250, icon: '<rect x="2.5" y="4" width="8.5" height="12" rx="1.5"/><rect x="13" y="8" width="8.5" height="12" rx="1.5"/><path d="M5 8h3.5M5 11h3.5M15.5 12h3.5M15.5 15h3.5"/>' },
+  { file: "settings", w: 575, h: 775, icon: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>' },
 ];
+// The animated picture at the top: a drawn desktop, with the popups cut from real captures of the app.
+// Positions are in style.css (.sim), in % of a 470 x 300 scene, so it only ever shrinks.
+const FOLDER = '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 13a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg>';
+const CURSOR = '<svg class="sim-cursor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const simulation = (label) => `<div class="sim" dir="ltr" role="img" aria-label="${esc(label)}">
+        <div class="sim-stage">
+          ${["Travel", "Recipes", "Work"].map((n, i) => `<div class="sim-folder f${i + 1}">${FOLDER}<span>${n}</span></div>`).join("")}
+          <img class="sim-popup" src="${BASE}img/sim-popup.png" alt="" width="204" height="145">
+          <img class="sim-popup-on" src="${BASE}img/sim-popup-on.png" alt="" width="204" height="145">
+          <img class="sim-sub" src="${BASE}img/sim-sub.png" alt="" width="200" height="109">
+          ${CURSOR}
+        </div>
+        <div class="sim-taskbar"><i></i><i></i><i></i><i></i><img src="${BASE}icon.svg" alt="" width="20" height="20"><span>10:47 PM</span></div>
+      </div>`;
+
+// Artwork of the approved design: the icon tile and the four squares on the download button.
+const MS_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0b2f7a"/><path fill="#f25022" d="M11 11h12v12H11z"/><path fill="#7fba00" d="M25 11h12v12H25z"/><path fill="#00a4ef" d="M11 25h12v12H11z"/><path fill="#ffb900" d="M25 25h12v12H25z"/></svg>';
+
+const png = (p) => BASE + "img/" + p.file + ".png";
 const ico = (inner, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-const CHECK = '<path d="M20 6L9 17l-5-5"/>';
 
 // First visit of the Arabic (main) address: the choice saved here, else the site's AR/EN choice, else the browser's language.
 // Robots are never redirected; the other language pages never redirect.
@@ -52,12 +63,6 @@ const redirect = `<script>
 })();
 </script>`;
 
-function badge(t, extra) {
-  return `<a class="ms-badge${extra ? " " + extra : ""}" href="${esc(storeUrl(t))}" target="_blank" rel="noopener" data-fallback="${esc(t.badgeAlt)}">
-        <img src="${badgeSrc(t)}" data-en="https://get.microsoft.com/images/en-us%20dark.svg" alt="${esc(t.badgeAlt)}" width="200" height="72" onerror="this.setAttribute('data-failed','1')">
-      </a>`;
-}
-
 function page(lang) {
   const t = I18N[lang];
   const url = SITE + pathOf(lang);
@@ -66,21 +71,22 @@ function page(lang) {
   const menu = ORDER.map((l) =>
     `<li><a href="${pathOf(l)}" data-lang="${l}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}><b>${l.toUpperCase()}</b><span>${I18N[l].name}</span></a></li>`
   ).join("\n        ");
-  const facts = t.facts.map((f) => `<li>${ico(CHECK, "fact-ico")}<span>${esc(f)}</span></li>`).join("");
-  const shots = SHOTS.map((s, i) => `<figure class="shot">
-        <button type="button" class="shot-btn" data-full="${BASE}img/${s}.webp" aria-label="${esc(t.zoom + ": " + t.captions[i])}">
-          <img src="${BASE}img/${s}.webp" alt="${esc(t.captions[i])}" width="766" height="814" loading="lazy" decoding="async">
-        </button>
-        <figcaption>${esc(t.captions[i])}</figcaption>
-      </figure>`).join("\n      ");
-  const features = t.features.map(([h, d], i) => `<div class="feat">
-        <span class="feat-ico">${ico(FEATURE_ICONS[i], "")}</span>
-        <h3>${esc(h)}</h3>
-        <p>${esc(d)}</p>
-      </div>`).join("\n      ");
-  const steps = t.steps.map((s) => `<li>${esc(s)}</li>`).join("\n        ");
-  const settings = t.settings.map(([k, v]) => `<div class="set-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("\n        ");
-  const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n        ");
+  const chips = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+  const chain = t.steps.map(([title, short], i) => `<li><button type="button" class="st" data-i="${i}" aria-controls="step${i + 1}">
+            <span class="ring"><span class="dot"><i>${ico(STEPS[i].icon, "st-ico")}</i></span></span>
+            <span class="st-text"><b>${esc(title)}</b><small>${esc(short)}</small></span>
+          </button></li>`).join("\n          ");
+  const panels = t.steps.map(([title, , bullets], i) => {
+    const s = STEPS[i];
+    return `<article class="panel" id="step${i + 1}">
+          <div class="shot ${s.file}" dir="ltr" style="--w:${s.w};--h:${s.h}"><img src="${png(s)}?v=${VER}" alt="${esc(title)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">${i + 1}</span>${esc(title)}</h3>
+            <ul>${bullets.map((x) => `<li>${x}</li>`).join("")}</ul>
+            <div class="tools">${i < STEPS.length - 1 ? `<button type="button" class="pri" data-go="${i + 1}">${esc(t.next)}</button>` : ""}${i ? `<button type="button" data-go="${i - 1}">${esc(t.prev)}</button>` : ""}<button type="button" data-all>${esc(t.all)}</button></div>
+          </div>
+        </article>`;
+  }).join("\n        ");
   const ld = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -91,7 +97,7 @@ function page(lang) {
     inLanguage: lang,
     url,
     image: SITE + BASE + "icon.svg",
-    screenshot: SHOTS.map((s) => SITE + BASE + "img/" + s + ".webp"),
+    screenshot: [HERO, ...STEPS.slice(2)].map((p) => SITE + png(p)),
     downloadUrl: `https://apps.microsoft.com/detail/${STORE_ID}`,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Person", name: "Soufiane Merabti", url: SITE + "/" },
@@ -111,7 +117,7 @@ ${alternates}
 <meta property="og:title" content="${esc(t.pageTitle)}">
 <meta property="og:description" content="${esc(t.metaDesc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE + BASE}img/shot-hover-light.webp">
+<meta property="og:image" content="${SITE + png(HERO)}">
 <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
@@ -123,7 +129,7 @@ ${alternates}
 </script>
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${BASE}style.css?v=${VER}">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
@@ -132,7 +138,7 @@ ${alternates}
 <link rel="stylesheet" href="/shared/ads.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
+<body class="t-peek">
 
 <!-- The bar stays right-to-left in every language, so nothing moves when the language changes. -->
 <div class="topbar" dir="rtl">
@@ -151,72 +157,53 @@ ${alternates}
   </div>
 </div>
 
-<main class="wrap">
-  <section class="hero">
-    <img class="app-icon" src="${BASE}icon.svg" alt="MeraPeek" width="120" height="120">
-    <div class="hero-text">
-      <h1>MeraPeek</h1>
-      <p class="tagline">${esc(t.tagline)}</p>
-      <div class="get-row">
-      ${badge(t)}
-        <span class="free-pill">${ico(CHECK, "")}${esc(t.free)}</span>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path d="M0 250C240 170 480 330 720 260S1200 140 1440 220V500H0Z" fill="#fff" fill-opacity=".06"/><path d="M0 330C300 260 520 400 800 340S1240 250 1440 300V500H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 420C280 370 560 470 860 420S1280 360 1440 400V500H0Z" fill="#00143c" fill-opacity=".25"/></svg></div>
+
+<!-- The ad column is on the right in every language. -->
+<div class="page" dir="ltr">
+<main class="wrap" dir="${t.dir}">
+  <section class="hero" dir="ltr">
+    <div class="demo">
+      ${simulation(t.headline)}
+    </div>
+    <div class="info" dir="${t.dir}">
+      <div class="brand">
+        <img class="icon" src="${BASE}icon.svg" alt="" width="120" height="120">
+        <h1 dir="ltr">MeraPeek</h1>
       </div>
-      <p class="store-note">${esc(t.storeNote)}</p>
-      <ul class="facts">${facts}</ul>
+      <div class="desc">
+        <h2>${esc(t.headline)}</h2>
+        <p>${esc(t.lead)}</p>
+        <div class="feat"><span class="free">${esc(t.free)}</span>${chips}</div>
+        <a class="dl" href="${esc(storeUrl(t))}" target="_blank" rel="noopener">${MS_LOGO}<span><small>${esc(t.dlSmall)}</small><b dir="ltr">Microsoft Store</b></span></a>
+      </div>
     </div>
   </section>
 
-  <section class="block">
-    <h2 class="block-title">${esc(t.galleryTitle)}</h2>
-    <div class="gallery">
-      ${shots}
+  <section class="steps" id="steps">
+    <h2 class="block-title">${esc(t.stepsTitle)}</h2>
+    <p class="hint">${esc(t.hint)}</p>
+    <div class="steps-body">
+      <div class="chain">
+        <svg class="band" aria-hidden="true"><defs><linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#c2c9d4"/></linearGradient></defs><path fill="url(#bandFill)"/></svg>
+        <ol>
+          ${chain}
+        </ol>
+      </div>
+      <div class="panels">
+        ${panels}
+      </div>
     </div>
   </section>
 
-  <section class="block">
-    <h2 class="block-title">${esc(t.featuresTitle)}</h2>
-    <div class="feats">
-      ${features}
+  <details class="about-tool" lang="${lang}" dir="${t.dir}">
+    <summary>${esc(t.aboutSummary)}</summary>
+    <div class="about-body">${t.about}
     </div>
-  </section>
-
-  <section class="block two-col">
-    <div class="card">
-      <h2 class="block-title">${esc(t.howTitle)}</h2>
-      <ol class="steps">
-        ${steps}
-      </ol>
-    </div>
-    <div class="card">
-      <h2 class="block-title">${esc(t.settingsTitle)}</h2>
-      <dl class="settings">
-        ${settings}
-      </dl>
-    </div>
-  </section>
-
-  <section class="block card">
-    <h2 class="block-title">${esc(t.faqTitle)}</h2>
-    <div class="faq">
-        ${faq}
-    </div>
-  </section>
-
-  <section class="cta">
-    <img src="${BASE}icon.svg" alt="" width="64" height="64">
-    <div class="cta-text">
-      <h2>${esc(t.ctaTitle)}</h2>
-      <p>${esc(t.ctaText)}</p>
-    </div>
-    ${badge(t, "cta-badge")}
-  </section>
+  </details>
 </main>
-
-<details class="about-tool" lang="${lang}" dir="${t.dir}">
-  <summary>${esc(t.aboutSummary)}</summary>
-  <div class="about-body">${t.about}
-  </div>
-</details>
+<aside class="adcol"><div class="adcol-stick"><span class="adcol-mark"></span></div></aside>
+</div>
 
 <footer class="site-footer">
   <p>© 2026 ${esc(t.owner)}</p>
@@ -228,16 +215,9 @@ ${alternates}
   </p>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="${esc(t.zoom)}">
-  <button type="button" class="lb-close" id="lbClose" aria-label="${esc(t.close)}" title="${esc(t.close)}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <img id="lbImg" alt="">
-</dialog>
-
 <script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=${VER}" data-inline="before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=${VER}" data-inline="after:.steps|after:.adcol-mark" defer></script>
 </body>
 </html>
 `;

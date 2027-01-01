@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- Built by _build/build.js — edit _build/i18n.js or the template there, not this file. -->
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeraUndo | Desfazer exclusão, movimentação e renomeação no Windows — Grátis</title>
+<meta name="description" content="O MeraUndo guarda o histórico de renomeações, movimentações, exclusões e cópias e desfaz com um clique sem substituir arquivos. Windows 10 e 11, Microsoft Store.">
+<link rel="canonical" href="https://merabti.com/apps/meraundo/pt/">
+<link rel="alternate" hreflang="ar" href="https://merabti.com/apps/meraundo/">
+<link rel="alternate" hreflang="en" href="https://merabti.com/apps/meraundo/en/">
+<link rel="alternate" hreflang="fr" href="https://merabti.com/apps/meraundo/fr/">
+<link rel="alternate" hreflang="de" href="https://merabti.com/apps/meraundo/de/">
+<link rel="alternate" hreflang="es" href="https://merabti.com/apps/meraundo/es/">
+<link rel="alternate" hreflang="pt" href="https://merabti.com/apps/meraundo/pt/">
+<link rel="alternate" hreflang="x-default" href="https://merabti.com/apps/meraundo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MeraUndo | Desfazer exclusão, movimentação e renomeação no Windows — Grátis">
+<meta property="og:description" content="O MeraUndo guarda o histórico de renomeações, movimentações, exclusões e cópias e desfaz com um clique sem substituir arquivos. Windows 10 e 11, Microsoft Store.">
+<meta property="og:url" content="https://merabti.com/apps/meraundo/pt/">
+<meta property="og:image" content="https://merabti.com/apps/meraundo/img/history.png">
+<link rel="icon" href="/apps/meraundo/icon.png" type="image/png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKBD7XR0M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6PKBD7XR0M');
+</script>
+<script src="/analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/apps/merapeek/style.css?v=20270101h">
+<link rel="stylesheet" href="/apps/tutorial/demo.css?v=20270101h">
+<link rel="stylesheet" href="/shared/site-logo.css">
+<link rel="stylesheet" href="/shared/about-tool.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/shared/ads.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MeraUndo","description":"O MeraUndo guarda o histórico de renomeações, movimentações, exclusões e cópias e desfaz com um clique sem substituir arquivos. Windows 10 e 11, Microsoft Store.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","inLanguage":"pt","url":"https://merabti.com/apps/meraundo/pt/","image":"https://merabti.com/apps/meraundo/icon.png","screenshot":["https://merabti.com/apps/meraundo/img/history.png","https://merabti.com/apps/meraundo/img/undone.png","https://merabti.com/apps/meraundo/img/paused.png","https://merabti.com/apps/meraundo/img/settings.png"],"downloadUrl":"https://apps.microsoft.com/detail/9P1VHNVNQSPJ","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Soufiane Merabti","url":"https://merabti.com/"}}</script>
+</head>
+<body class="t-undo">
+
+<!-- The bar stays right-to-left in every language, so nothing moves when the language changes. -->
+<div class="topbar" dir="rtl">
+  <a href="/apps" class="icon-btn" id="backBtn" aria-label="Aplicativos" title="Aplicativos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+  </a>
+  <a href="/" class="tb-logo" aria-label="Dr Soufiane Merabti"><img class="site-logo" src="/logo-mark.png" alt="Dr Soufiane Merabti"></a>
+  <div class="ui-lang" dir="ltr">
+    <button type="button" class="ui-lang-btn" id="uiLangBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uiLangMenu" aria-label="Idioma da página: Português" title="Idioma da página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>
+      <span id="uiLangCode">PT</span>
+    </button>
+    <ul class="ui-lang-menu" id="uiLangMenu" hidden>
+        <li><a href="/apps/meraundo/" data-lang="ar" hreflang="ar" lang="ar"><b>AR</b><span>العربية</span></a></li>
+        <li><a href="/apps/meraundo/en/" data-lang="en" hreflang="en" lang="en"><b>EN</b><span>English</span></a></li>
+        <li><a href="/apps/meraundo/fr/" data-lang="fr" hreflang="fr" lang="fr"><b>FR</b><span>Français</span></a></li>
+        <li><a href="/apps/meraundo/de/" data-lang="de" hreflang="de" lang="de"><b>DE</b><span>Deutsch</span></a></li>
+        <li><a href="/apps/meraundo/es/" data-lang="es" hreflang="es" lang="es"><b>ES</b><span>Español</span></a></li>
+        <li><a href="/apps/meraundo/pt/" data-lang="pt" hreflang="pt" lang="pt" aria-current="true"><b>PT</b><span>Português</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path d="M0 250C240 170 480 330 720 260S1200 140 1440 220V500H0Z" fill="#fff" fill-opacity=".06"/><path d="M0 330C300 260 520 400 800 340S1240 250 1440 300V500H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 420C280 370 560 470 860 420S1280 360 1440 400V500H0Z" fill="#00143c" fill-opacity=".25"/></svg></div>
+
+<!-- The ad column is on the right in every language. -->
+<div class="page" dir="ltr">
+<main class="wrap" dir="ltr">
+  <section class="hero" dir="ltr">
+    <div class="demo">
+      <div class="sim" dir="ltr" role="img" aria-label="Errou com um arquivo? Desfaça">
+        <div class="sim-stage" aria-hidden="true">
+          <div class="d-ico u-trip"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#7B8AA8" stroke-width="3"/></svg><span><span class="swap"><span class="u-old">Trip plan - final.txt</span><span class="u-new">Summer trip.txt</span></span></span></div>
+          <div class="d-ico u-budget"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#3D9A5F" stroke-width="3"/></svg><span>Budget sample.txt</span></div>
+          <div class="d-ico u-tickets"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 15a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg><span>Tickets</span></div>
+          <div class="d-ico u-song"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#C7702C" stroke-width="3"/></svg><span>Song ideas.txt</span></div>
+          <div class="d-ico u-bin"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M7 12h26l-3 33H10z" fill="#E8EEF5" stroke="#8B99AD" stroke-width="2"/><path d="M5 12h30M15 12V7h10v5" stroke="#8B99AD" stroke-width="2.5" fill="none"/><path d="M15 20l2 17M25 20l-2 17" stroke="#8B99AD" stroke-width="2"/></svg><span>Recycle Bin</span></div>
+          <div class="u-app">
+            <img class="" src="/apps/meraundo/img/sim-head.png" alt="" width="486" height="76">
+            <div class="u-row r-del"><img class="" src="/apps/meraundo/img/sim-deleted.png" alt="" width="460" height="76"><span class="u-mark">Undone</span></div>
+            <div class="u-row r-mov"><img class="" src="/apps/meraundo/img/sim-moved.png" alt="" width="460" height="76"></div>
+            <div class="u-row r-ren"><img class="a" src="/apps/meraundo/img/sim-renamed.png" alt="" width="460" height="75"><img class="b" src="/apps/meraundo/img/sim-undone.png" alt="" width="460" height="93"></div>
+          </div>
+          <svg class="cur u-cur" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="sim-taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="/apps/meraundo/icon.png" alt="" width="20" height="20"><span>10:47 PM</span></div>
+      </div>
+    </div>
+    <div class="info" dir="ltr">
+      <div class="brand">
+        <img class="icon" src="/apps/meraundo/icon.png" alt="" width="120" height="120">
+        <h1 dir="ltr">MeraUndo</h1>
+      </div>
+      <div class="desc">
+        <h2>Errou com um arquivo? Desfaça</h2>
+        <p>O MeraUndo fica ao lado do relógio e anota renomeações, movimentações, exclusões e cópias. Se algo der errado, ache na lista e desfaça, sem substituir nenhum arquivo.</p>
+        <div class="feat"><span class="free">Versão grátis</span><span>Windows 10 e 11</span><span>10 idiomas</span><span>Funciona offline</span><span>Ctrl+Alt+Z</span></div>
+        <a class="dl" href="https://apps.microsoft.com/detail/9P1VHNVNQSPJ?hl=pt-BR&amp;referrer=appbadge&amp;mode=direct" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0b2f7a"/><path fill="#f25022" d="M11 11h12v12H11z"/><path fill="#7fba00" d="M25 11h12v12H25z"/><path fill="#00a4ef" d="M11 25h12v12H11z"/><path fill="#ffb900" d="M25 25h12v12H25z"/></svg><span><small>Baixe grátis na</small><b dir="ltr">Microsoft Store</b></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <h2 class="block-title">Cinco passos para começar</h2>
+    <p class="hint">Clique num passo para vê-lo explicado com imagem.</p>
+    <div class="steps-body">
+      <div class="chain">
+        <svg class="band" aria-hidden="true"><defs><linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#c2c9d4"/></linearGradient></defs><path fill="url(#bandFill)"/></svg>
+        <ol>
+          <li><button type="button" class="st" data-i="0" aria-controls="step1">
+            <span class="ring"><span class="dot"><i><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M6 13l6-6 6 6"/></svg></i></span></span>
+            <span class="st-text"><b>Abra</b><small>Pelo ícone ao lado do relógio.</small></span>
+          </button></li>
+          <li><button type="button" class="st" data-i="1" aria-controls="step2">
+            <span class="ring"><span class="dot"><i><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg></i></span></span>
+            <span class="st-text"><b>Leia o histórico</b><small>Uma linha por ação.</small></span>
+          </button></li>
+          <li><button type="button" class="st" data-i="2" aria-controls="step3">
+            <span class="ring"><span class="dot"><i><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10"/></svg></i></span></span>
+            <span class="st-text"><b>Desfaça</b><small>Um clique.</small></span>
+          </button></li>
+          <li><button type="button" class="st" data-i="3" aria-controls="step4">
+            <span class="ring"><span class="dot"><i><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></i></span></span>
+            <span class="st-text"><b>Pause</b><small>Quando quiser.</small></span>
+          </button></li>
+          <li><button type="button" class="st" data-i="4" aria-controls="step5">
+            <span class="ring"><span class="dot"><i><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></i></span></span>
+            <span class="st-text"><b>Configurações</b><small>Do seu jeito.</small></span>
+          </button></li>
+        </ol>
+      </div>
+      <div class="panels">
+        <article class="panel" id="step1">
+          <div class="shot tray" dir="ltr" style="--w:527;--h:264"><img src="/apps/meraundo/img/tray.png?v=20270101h" alt="Abra" width="527" height="264" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">1</span>Abra</h3>
+            <ul><li>Instale o MeraUndo pela <b>Microsoft Store</b> e abra.</li><li>O <b>ícone aparece ao lado do relógio</b>, talvez atrás da setinha ^.</li><li><b>Clique nele</b> ou tecle <b>Ctrl+Alt+Z</b> para ver o histórico.</li></ul>
+            <div class="tools"><button type="button" class="pri" data-go="1">Próximo passo</button><button type="button" data-all>Ver todos os passos</button></div>
+          </div>
+        </article>
+        <article class="panel" id="step2">
+          <div class="shot history" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/history.png?v=20270101h" alt="Leia o histórico" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">2</span>Leia o histórico</h3>
+            <ul><li>As ações vêm <b>agrupadas por dia</b>.</li><li>Cada uma diz <b>Renamed</b>, <b>Moved</b>, <b>Deleted</b> ou <b>New folder</b>.</li><li>Cada uma tem seu botão <b>Undo</b>.</li></ul>
+            <div class="tools"><button type="button" class="pri" data-go="2">Próximo passo</button><button type="button" data-go="0">Anterior</button><button type="button" data-all>Ver todos os passos</button></div>
+          </div>
+        </article>
+        <article class="panel" id="step3">
+          <div class="shot undone" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/undone.png?v=20270101h" alt="Desfaça" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">3</span>Desfaça</h3>
+            <ul><li><b>Clique em Undo</b> ao lado da ação.</li><li>O arquivo volta e a linha mostra <b>Undone</b>.</li><li>Se outro arquivo estiver no caminho, <b>nada é substituído</b> e você é avisado.</li></ul>
+            <div class="tools"><button type="button" class="pri" data-go="3">Próximo passo</button><button type="button" data-go="1">Anterior</button><button type="button" data-all>Ver todos os passos</button></div>
+          </div>
+        </article>
+        <article class="panel" id="step4">
+          <div class="shot paused" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/paused.png?v=20270101h" alt="Pause" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">4</span>Pause</h3>
+            <ul><li>Clique no botão de <b>pausa</b> no topo.</li><li>A janela mostra <b>Recording is paused</b>.</li><li>O que acontece na pausa <b>não é anotado</b>.</li></ul>
+            <div class="tools"><button type="button" class="pri" data-go="4">Próximo passo</button><button type="button" data-go="2">Anterior</button><button type="button" data-all>Ver todos os passos</button></div>
+          </div>
+        </article>
+        <article class="panel" id="step5">
+          <div class="shot settings" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/settings.png?v=20270101h" alt="Configurações" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">5</span>Configurações</h3>
+            <ul><li><b>Start with Windows</b>: ligado desde o início, pode desligar.</li><li>O <b>atalho</b> e o <b>tema</b> claro ou escuro.</li><li>Adicione pastas a observar ou exclua pastas.</li></ul>
+            <div class="tools"><button type="button" data-go="3">Anterior</button><button type="button" data-all>Ver todos os passos</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <details class="about-tool" lang="pt" dir="ltr">
+    <summary>Sobre o MeraUndo: desfazer operações com arquivos no Windows</summary>
+    <div class="about-body">
+    <h2>O que é o MeraUndo?</h2>
+    <p>O MeraUndo é um pequeno app para Windows 10 e 11 que guarda <strong>o histórico dos seus arquivos</strong>: renomeações, movimentações, envios à Lixeira, exclusões permanentes, cópias e novas pastas, em discos internos e USB. O histórico abre pelo ícone ou com Ctrl+Alt+Z.</p>
+    <h2>Por que usar?</h2>
+    <p>Um arquivo cai na pasta errada, você renomeia vários e esquece os nomes, ou apaga algo sem perceber. Em vez de procurar muito, veja o que houve e desfaça. Nenhum arquivo é substituído.</p>
+    <h2>Recursos</h2>
+    <ul>
+      <li>Histórico claro por dia.</li>
+      <li>Desfazer com um clique.</li>
+      <li>Inclui pen drives.</li>
+      <li>Offline, sem conta nem anúncios.</li>
+      <li>10 idiomas, claro e escuro.</li>
+    </ul>
+    <h2>Grátis e Pro</h2>
+    <p>Grátis: todas as unidades, o histórico completo e desfazer qualquer ação de hoje. Pro, compra única de US$ 3,99 via PayPal para um aparelho: ações mais antigas, desfazer várias ou voltar a um ponto, proteção Shift+Delete nas pastas escolhidas, busca, filtros e exportação para Excel. Obs.: nada é anotado com o app fechado ou pausado, e exclusão permanente só se desfaz em pastas protegidas.</p>
+    <h2>Baixar o MeraUndo</h2>
+    <p>O MeraUndo está na Microsoft Store. Clique no botão Microsoft Store no topo e instale. Feito pelo Dr. Soufiane Merabti.</p>
+    </div>
+  </details>
+</main>
+<aside class="adcol"><div class="adcol-stick"><span class="adcol-mark"></span></div></aside>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 Dr Soufiane Merabti</p>
+  <p class="footer-links">
+    <a href="/about">Sobre</a>
+    <a href="/contact">Contato</a>
+    <a href="/privacy-policy">Política de privacidade</a>
+    <a href="/terms-of-service">Termos de serviço</a>
+  </p>
+</footer>
+
+<script src="/apps/merapeek/script.js?v=20270101h"></script>
+<script src="/site-nav.js"></script>
+<script src="/shared/ads.js?v=20270101h" data-inline="after:.steps|after:.adcol-mark" defer></script>
+</body>
+</html>
