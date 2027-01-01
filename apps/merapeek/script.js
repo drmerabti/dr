@@ -1,4 +1,4 @@
-// MeraPeek page: language menu, Store badge fallback.
+// MeraPeek page: language menu, Store badge fallback, the steps chain.
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -33,28 +33,78 @@
     if (img.getAttribute("data-failed")) failed();
   });
 
-  /* ---- the steps: the picture and the highlight follow the step being read ---- */
-  var tour = document.querySelector(".tour");
-  if (tour) {
-    var stage = tour.querySelector(".tour-stage"), slides = stage.querySelectorAll(".slide"),
-      steps = tour.querySelectorAll(".step"), cards = tour.querySelectorAll(".step-card"), current = 0;
-    function follow() {
-      // the reading line: mid-screen, or just under the picture on phones
-      var phone = window.matchMedia("(max-width: 759px)").matches;
-      var line = phone ? stage.offsetHeight + 60 : window.innerHeight / 2;
-      var best = 0, dist = Infinity;
-      for (var i = 0; i < steps.length; i++) {
-        var r = cards[i].getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - line);
-        if (d < dist) { dist = d; best = i; }
-      }
-      if (best === current) return;
-      steps[current].classList.remove("on"); slides[current].classList.remove("on");
-      current = best;
-      steps[current].classList.add("on"); slides[current].classList.add("on");
+  /* ---- the steps: a chain that stands on the side once a step is opened ---- */
+  var steps = document.getElementById("steps");
+  if (!steps) return;
+  var chain = steps.querySelector(".chain"), path = chain.querySelector(".band path"),
+    grad = chain.querySelector(".band linearGradient"), buttons = chain.querySelectorAll(".st"), panels = steps.querySelectorAll(".panel");
+  steps.classList.add("js");
+
+  // The band: one shape that swells around every circle and narrows between neighbours.
+  function draw() {
+    var base = chain.getBoundingClientRect();
+    var c = Array.prototype.map.call(chain.querySelectorAll(".dot"), function (d) {
+      var r = d.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top, r: r.width / 2 };
+    });
+    var flat = Math.abs(c[1].x - c[0].x) > Math.abs(c[1].y - c[0].y);
+    // u runs along the chain, v across it
+    var p = c.map(function (k) { return { u: flat ? k.x : k.y, v: flat ? k.y : k.x, r: k.r }; })
+      .sort(function (a, b) { return a.u - b.u; });
+    var at = function (u, v) { return flat ? u.toFixed(1) + " " + v.toFixed(1) : v.toFixed(1) + " " + u.toFixed(1); };
+    var A = 50 * Math.PI / 180, cos = Math.cos(A), sin = Math.sin(A), turn = flat ? 1 : 0;
+    var arc = function (R, u, v) { return "A" + R + " " + R + " 0 0 " + turn + " " + at(u, v); };
+    function side(list, s, dir) {           // s: -1 one edge, 1 the other; dir: direction along u
+      var out = "";
+      list.forEach(function (k, i) {
+        var R = k.r, v = k.v + s * R * sin, n = list[i + 1];
+        // round the circle: from its near shoulder to its far shoulder
+        out += arc(R, k.u + dir * R * cos, v);
+        if (!n) return;
+        var neck = k.v + s * R * .44, a = k.u + dir * R * cos, b = n.u - dir * n.r * cos, mid = (a + b) / 2,
+          pull = (b - a) * .3, inward = v - s * Math.abs(pull) * cos;
+        out += "C" + at(a + pull * sin, inward) + " " + at(mid - (b - a) * .18, neck) + " " + at(mid, neck) +
+          "C" + at(mid + (b - a) * .18, neck) + " " + at(b - pull * sin, inward) + " " + at(b, v);
+      });
+      return out;
     }
-    // five boxes to measure: cheap enough to run on every scroll event
-    window.addEventListener("scroll", follow, { passive: true });
-    window.addEventListener("resize", follow);
-    follow();
+    var first = p[0], last = p[p.length - 1];
+    path.setAttribute("d", "M" + at(first.u - first.r * cos, first.v - first.r * sin) + side(p, -1, 1) +
+      arc(last.r, last.u + last.r * cos, last.v + last.r * sin) +                 // far end cap
+      side(p.slice().reverse(), 1, -1) +
+      arc(first.r, first.u - first.r * cos, first.v - first.r * sin) + "Z");
+    grad.setAttribute("x2", flat ? "0" : "1");
+    grad.setAttribute("y2", flat ? "1" : "0");
   }
+
+  function open(i) {
+    steps.classList.toggle("open", i !== null);
+    Array.prototype.forEach.call(buttons, function (b, j) {
+      if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      panels[j].classList.toggle("on", j === i);
+    });
+    draw();
+  }
+  function go(i) {
+    open(i);
+    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    steps.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+  steps.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("st")) go(+b.dataset.i);
+    else if (b.dataset.go !== undefined) {
+      var n = +b.dataset.go;
+      go(n);
+      panels[n].querySelector(".tools button").focus({ preventScroll: true });
+    } else {
+      open(null);
+      buttons[0].focus({ preventScroll: true });
+      steps.scrollIntoView({ block: "start" });
+    }
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(chain);
+  else window.addEventListener("resize", draw);
+  draw();
 })();

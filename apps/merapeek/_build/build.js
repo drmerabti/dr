@@ -15,17 +15,15 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20261231f";
-// The pictures, shown at their own pixel size and never enlarged. marks: where each step's label sits
-// over its picture (% of the picture, the same in every language because the app window in it does not move);
-// the side says where the label's arrow points. Tray pictures are tiny, so their label hangs below.
+const VER = "20270101a";
+// The real screenshots, one per step, and the white icon drawn in its circle.
 const HERO = { file: "hero", w: 560, h: 250 };
 const STEPS = [
-  { file: "tray-on", w: 527, h: 264, marks: [["below", "left:47%"]] },
-  { file: "tray-off", w: 527, h: 264, marks: [["below", "left:47%"]] },
-  { file: "hover-folder", w: 560, h: 250, marks: [["to-left", "left:47%;top:60%"]] },
-  { file: "hover-subfolder", w: 560, h: 250, marks: [["up", "left:65%;top:68%"]] },
-  { file: "settings", w: 575, h: 775, marks: [["to-right", "right:17%;top:21.8%"], ["to-right", "right:17%;top:72.2%"]] },
+  { file: "tray-on", w: 527, h: 264, icon: '<path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/>' },
+  { file: "tray-off", w: 527, h: 264, icon: '<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.6"/>' },
+  { file: "hover-folder", w: 560, h: 250, icon: '<path d="M3 6a1.5 1.5 0 0 1 1.5-1.5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 8.5V10"/><path d="M3 6v11a1.5 1.5 0 0 0 1.5 1.5H9"/><path d="M12 11l9 3.6-3.8 1.4-1.6 3.8z"/>' },
+  { file: "hover-subfolder", w: 560, h: 250, icon: '<rect x="2.5" y="4" width="8.5" height="12" rx="1.5"/><rect x="13" y="8" width="8.5" height="12" rx="1.5"/><path d="M5 8h3.5M5 11h3.5M15.5 12h3.5M15.5 15h3.5"/>' },
+  { file: "settings", w: 575, h: 775, icon: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>' },
 ];
 // The animated picture at the top: a drawn desktop, with the popups cut from real captures of the app.
 // Positions are in style.css (.sim), in % of a 470 x 300 scene, so it only ever shrinks.
@@ -42,7 +40,6 @@ const simulation = (label) => `<div class="sim" dir="ltr" role="img" aria-label=
 
 const png = (p) => BASE + "img/" + p.file + ".png";
 const ico = (inner, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-const CHECK = '<path d="M20 6L9 17l-5-5"/>';
 
 // First visit of the Arabic (main) address: the choice saved here, else the site's AR/EN choice, else the browser's language.
 // Robots are never redirected; the other language pages never redirect.
@@ -75,20 +72,22 @@ function page(lang) {
   const menu = ORDER.map((l) =>
     `<li><a href="${pathOf(l)}" data-lang="${l}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}><b>${l.toUpperCase()}</b><span>${I18N[l].name}</span></a></li>`
   ).join("\n        ");
-  const facts = t.facts.map((f) => `<li>${ico(CHECK, "fact-ico")}<span>${esc(f)}</span></li>`).join("");
-  const picture = (p, alt, lazy) => `<img src="${png(p)}" alt="${esc(alt)}" width="${p.w}" height="${p.h}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
-  // One picture per step, stacked in a sticky stage; script.js shows the one belonging to the step being read.
-  // The picture stays left-to-right (the app in it does); each label keeps the page's direction.
-  const slides = t.steps.map(([line, ...labels], i) => {
+  const chips = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+  const chain = t.steps.map(([title, short], i) => `<li><button type="button" class="st" data-i="${i}" aria-controls="step${i + 1}">
+            <span class="dot"><i>${ico(STEPS[i].icon, "st-ico")}</i></span>
+            <span class="st-text"><b>${esc(title)}</b><small>${esc(short)}</small></span>
+          </button></li>`).join("\n          ");
+  const panels = t.steps.map(([title, , bullets], i) => {
     const s = STEPS[i];
-    const marks = s.marks.map(([side, at], m) => `<span class="mark ${side}"${at ? ` style="${at}"` : ""} dir="${t.dir}">${esc(labels[m])}</span>`).join("");
-    return `<div class="slide${i ? "" : " on"}">
-          <div class="pic ${s.file}" style="--w:${s.w};--h:${s.h}">${picture(s, line, i > 0)}${marks}</div>
-        </div>`;
+    return `<article class="panel" id="step${i + 1}">
+          <div class="shot ${s.file}" dir="ltr" style="--w:${s.w};--h:${s.h}"><img src="${png(s)}?v=${VER}" alt="${esc(title)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></div>
+          <div class="explain">
+            <h3><span class="num">${i + 1}</span>${esc(title)}</h3>
+            <ul>${bullets.map((x) => `<li>${x}</li>`).join("")}</ul>
+            <div class="tools">${i < STEPS.length - 1 ? `<button type="button" class="pri" data-go="${i + 1}">${esc(t.next)}</button>` : ""}${i ? `<button type="button" data-go="${i - 1}">${esc(t.prev)}</button>` : ""}<button type="button" data-all>${esc(t.all)}</button></div>
+          </div>
+        </article>`;
   }).join("\n        ");
-  const steps = t.steps.map(([line], i) => `<li class="step${i ? "" : " on"}">
-          <div class="step-card"><span class="step-num" aria-hidden="true">${i + 1}</span><p class="step-line">${esc(line)}</p></div>
-        </li>`).join("\n        ");
   const ld = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -131,7 +130,7 @@ ${alternates}
 </script>
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${BASE}style.css?v=${VER}">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
@@ -159,49 +158,50 @@ ${alternates}
   </div>
 </div>
 
-<main class="wrap">
-  <section class="hero" data-ad-small>
-    <div class="hero-head">
-      <img class="app-icon" src="${BASE}icon.svg" alt="" width="64" height="64">
+<!-- The ad column is on the right in every language. -->
+<div class="page" dir="ltr">
+<main class="wrap" dir="${t.dir}">
+  <section class="hero card">
+    <div class="brand" dir="ltr">
+      <img class="app-icon" src="${BASE}icon.svg" alt="" width="200" height="200">
       <h1>MeraPeek</h1>
     </div>
-    <div class="get-row">
+    <div class="desc">
+      <h2>${esc(t.headline)}</h2>
+      <p>${esc(t.lead)}</p>
+      <div class="chips"><span class="free">${esc(t.free)}</span>${chips}</div>
       ${badge(t)}
-      <span class="free-pill">${ico(CHECK, "")}${esc(t.free)}</span>
     </div>
-    <p class="tagline">${esc(t.why)}</p>
-    <p class="intro">${esc(t.intro)}</p>
-    ${simulation(t.why)}
-    <ul class="facts">${facts}</ul>
   </section>
 
-  <section class="block">
+  <section class="demo card">
+    ${simulation(t.headline)}
+  </section>
+
+  <section class="steps card" id="steps">
     <h2 class="block-title">${esc(t.stepsTitle)}</h2>
-    <div class="tour">
-      <div class="tour-stage" dir="ltr">
-        ${slides}
+    <p class="hint">${esc(t.hint)}</p>
+    <div class="steps-body">
+      <div class="chain">
+        <svg class="band" aria-hidden="true"><defs><linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#c2c9d4"/></linearGradient></defs><path fill="url(#bandFill)"/></svg>
+        <ol>
+          ${chain}
+        </ol>
       </div>
-      <ol class="tour-steps">
-        ${steps}
-      </ol>
+      <div class="panels">
+        ${panels}
+      </div>
     </div>
   </section>
 
-  <section class="cta">
-    <img src="${BASE}icon.svg" alt="" width="64" height="64">
-    <div class="cta-text">
-      <h2>${esc(t.ctaTitle)}</h2>
-      <p>${esc(t.ctaText)}</p>
+  <details class="about-tool" lang="${lang}" dir="${t.dir}">
+    <summary>${esc(t.aboutSummary)}</summary>
+    <div class="about-body">${t.about}
     </div>
-    ${badge(t, "cta-badge")}
-  </section>
+  </details>
 </main>
-
-<details class="about-tool" lang="${lang}" dir="${t.dir}">
-  <summary>${esc(t.aboutSummary)}</summary>
-  <div class="about-body">${t.about}
-  </div>
-</details>
+<aside class="adcol"><div class="adcol-stick"><span class="adcol-mark"></span></div></aside>
+</div>
 
 <footer class="site-footer">
   <p>© 2026 ${esc(t.owner)}</p>
@@ -215,7 +215,7 @@ ${alternates}
 
 <script src="${BASE}script.js?v=${VER}"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=${VER}" data-inline="after:.sim|before:.about-tool" data-side=".wrap" data-side-both defer></script>
+<script src="/shared/ads.js?v=${VER}" data-inline="after:.demo|after:.steps|after:.adcol-mark" defer></script>
 </body>
 </html>
 `;
