@@ -270,3 +270,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{ outline: 3px solid
 .wrap > .about-tool > .about-body{ background: rgba(4,20,58,.82); color: #fff; font-size: 1.15rem; line-height: 1.9; padding: 14px 28px 20px; }
 .wrap > .about-tool > .about-body :is(p, li){ color: #fff; font-size: inherit; }
 .wrap > .about-tool > .about-body h2{ font-size: 1.45rem; }
+
+/* "Download it free from" above Microsoft Store: clearly readable */
+.dl{ padding-inline: 16px; gap: 14px; }
+.dl svg{ width: 56px; height: 56px; }
+.dl small{ font-size: clamp(18px, 4.8cqi, 27px); font-weight: 700; line-height: 1.35; color: #243B6E; }
+@media (max-width: 640px){ .dl small{ font-size: 18px; } }

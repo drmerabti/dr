@@ -1,0 +1,77 @@
+/* The animated pictures of MeraUndo, MeraLang and MeraLens. They sit in MeraPeek's .sim stage (470 x 300),
+   so every size is in cqw and the picture only ever scales. */
+.win{ position: absolute; display: flex; flex-direction: column; overflow: hidden; border-radius: 2cqw; background: #FBFBFC;
+  box-shadow: 0 2cqw 5cqw rgba(10,30,55,.32); color: #1B1B1B; font: 400 2.7cqw/1.35 'Segoe UI', 'Inter', 'Tajawal', sans-serif; }
+.win-bar{ display: flex; align-items: center; gap: 1.4cqw; padding: 1.5cqw 2cqw; background: #F3F3F3; font-size: 2.5cqw; }
+.win-bar img, .win-bar svg{ width: 3.6cqw; height: 3.6cqw; flex: none; }
+.win-bar .x{ margin-left: auto; font-style: normal; color: #555; letter-spacing: 2cqw; }
+.row{ position: relative; display: flex; align-items: center; gap: 1.8cqw; padding: 1.7cqw 2.4cqw; white-space: nowrap; }
+.row svg{ width: 4.4cqw; height: 5.2cqw; flex: none; }
+.swap{ position: relative; display: inline-grid; }
+.swap > *{ grid-area: 1 / 1; white-space: nowrap; }
+.btn{ display: inline-block; padding: .5cqw 2.2cqw; border-radius: 1cqw; border: 1px solid #D0D0D4; background: #fff; font-weight: 600; }
+.cur{ position: absolute; width: 3.6%; z-index: 5; }
+.sim-taskbar .lang{ position: absolute; right: 12px; left: auto; display: grid; font: 700 12px/1 'Segoe UI', 'Tajawal', sans-serif; color: #333; }
+.sim-taskbar .lang b{ grid-area: 1 / 1; text-align: right; }
+
+/* ---------- MeraUndo: a file is renamed, then Undo brings the old name back ---------- */
+.u-files{ left: 4%; top: 12%; width: 47%; }
+.u-files .row.sel{ animation: u-sel 10s infinite; }
+.u-old{ animation: u-old 10s infinite; }
+.u-new{ animation: u-new 10s infinite; }
+.u-hist{ left: 55%; top: 22%; width: 41%; animation: u-hist 10s infinite; }
+.u-item{ padding: 2.2cqw 2.4cqw 2.8cqw; display: grid; gap: 1cqw; justify-items: start; }
+.u-item b i{ font-style: normal; color: #1A6FD0; }
+.u-item small{ color: #666; font-size: 2.4cqw; }
+.u-item .swap{ margin-top: .6cqw; }
+.u-item .btn{ animation: u-btn 10s infinite; }
+.u-done{ color: #128a43; font-weight: 700; animation: u-done 10s infinite; }
+.u-cur{ animation: u-cur 10s ease-in-out infinite; }
+@keyframes u-sel{ 0%, 12%, 40%, 62%, 100%{ background: transparent; } 16%, 36%, 66%, 90%{ background: #CFE4FA; } }
+@keyframes u-old{ 0%, 22%, 66%, 100%{ opacity: 1; } 26%, 62%{ opacity: 0; } }
+@keyframes u-new{ 0%, 22%, 66%, 100%{ opacity: 0; } 26%, 62%{ opacity: 1; } }
+@keyframes u-hist{ 0%, 30%, 96%, 100%{ opacity: 0; transform: translateY(4%); } 35%, 92%{ opacity: 1; transform: none; } }
+@keyframes u-btn{ 0%, 56%{ opacity: 1; background: #fff; } 60%{ background: #B9D6F5; opacity: 1; } 64%, 100%{ opacity: 0; } }
+@keyframes u-done{ 0%, 62%{ opacity: 0; } 66%, 100%{ opacity: 1; } }
+@keyframes u-cur{ 0%, 10%{ left: 60%; top: 82%; } 16%, 40%{ left: 22%; top: 34%; } 54%, 74%{ left: 62%; top: 55%; } 100%{ left: 60%; top: 82%; } }
+
+/* ---------- MeraLang: words typed in the wrong layout turn into the right language ---------- */
+.l-doc{ left: 7%; top: 9%; width: 86%; height: 72%; }
+.l-page{ flex: 1; margin: 2.4cqw 7cqw 0; padding: 6cqw 6cqw; background: #fff; box-shadow: 0 0 2cqw rgba(0,0,0,.12); }
+.l-line{ display: grid; font-size: 6.4cqw; font-weight: 600; white-space: nowrap; }
+.l-line > span{ grid-area: 1 / 1; justify-self: center; position: relative; }
+.l-wrong{ animation: l-wrong 9s steps(12, end) infinite; color: #8A8F99; }
+.l-right{ animation: l-right 9s infinite; }
+.l-wrong.rtl{ animation-name: l-wrong-rtl; }
+@keyframes l-wrong-rtl{ 0%, 8%{ clip-path: inset(-10% 0 -10% 100%); opacity: 1; } 40%, 52%{ clip-path: inset(-10% 0 -10% 0); opacity: 1; } 56%, 100%{ clip-path: inset(-10% 0 -10% 0); opacity: 0; } }
+.l-note{ margin: 4cqw auto 0; width: max-content; max-width: 100%; padding: .8cqw 2.4cqw; border-radius: 99px; background: #E6F1FF; color: #0B4FA8; font-weight: 700; animation: l-right 9s infinite; }
+.l-in{ animation: l-in 9s infinite; }
+.l-out{ animation: l-right 9s infinite; }
+@keyframes l-wrong{ 0%, 8%{ clip-path: inset(-10% 100% -10% 0); opacity: 1; } 40%, 52%{ clip-path: inset(-10% 0 -10% 0); opacity: 1; } 56%, 100%{ clip-path: inset(-10% 0 -10% 0); opacity: 0; } }
+@keyframes l-right{ 0%, 53%{ opacity: 0; } 58%, 92%{ opacity: 1; } 96%, 100%{ opacity: 0; } }
+@keyframes l-in{ 0%, 53%, 96%, 100%{ opacity: 1; } 58%, 92%{ opacity: 0; } }
+
+/* ---------- MeraLens: one word, found inside Excel, PDF and Word files ---------- */
+.s-win{ left: 8%; top: 4%; width: 84%; height: 86%; }
+.s-win .win-bar{ padding-block: 1.1cqw; }
+.s-box{ display: flex; align-items: center; margin: 1.6cqw 2.4cqw .4cqw; padding: .8cqw 2.4cqw; background: #fff; border: 1px solid #D5D5DA; border-bottom: .6cqw solid #0067C0; border-radius: 1.2cqw; font-size: 3.6cqw; }
+.s-type{ display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: s-type 9s steps(6, end) infinite; }
+.s-caret{ width: .4cqw; height: 4.4cqw; background: #111; animation: s-blink 1s steps(1) infinite; }
+.s-res{ margin: .8cqw 2.4cqw 0; padding: .9cqw 2.2cqw; line-height: 1.25; border-radius: 1.4cqw; display: flex; align-items: center; gap: 2.4cqw; background: #fff; animation: s-res 9s infinite; }
+.s-res i{ width: 7cqw; height: 7cqw; flex: none; border-radius: 1.2cqw; display: grid; place-items: center; color: #fff; font: 700 2.5cqw 'Segoe UI', sans-serif; font-style: normal; }
+.s-res b{ display: block; font-size: 2.8cqw; }
+.s-res small{ display: block; font-size: 2.6cqw; color: #444; white-space: nowrap; }
+.s-res mark{ background: #FFD84D; color: inherit; }
+.s-res.r2{ animation-name: s-res2; }
+.s-res.r3{ animation-name: s-res3; }
+@keyframes s-type{ 0%, 10%{ width: 0; } 32%, 94%{ width: 3.4em; } 100%{ width: 0; } }
+@keyframes s-blink{ 50%{ opacity: 0; } }
+@keyframes s-res{ 0%, 34%{ opacity: 0; transform: translateY(12%); } 40%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes s-res2{ 0%, 40%{ opacity: 0; transform: translateY(12%); } 46%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes s-res3{ 0%, 46%{ opacity: 0; transform: translateY(12%); } 52%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+
+/* with reduced motion the pictures show the finished result */
+@media (prefers-reduced-motion: reduce){
+  .u-new, .l-wrong, .l-in, .u-item .btn, .s-caret{ opacity: 0; }
+  .s-type{ width: 3.4em; }
+}
