@@ -745,19 +745,22 @@ const CONTENT = {
 };
 
 /* ============ أيقونات SVG (ستايل شبه ثلاثي الأبعاد: ظلال + انعكاسات ضوء) ============ */
-// big = shown as a large frameless icon on the home page, glow = its hover / tap halo colour
 // Home order (right to left in RTL, top to bottom on phones): tools, books, lessons, then the rest.
-const SECTIONS_ROW1 = [
-  { key: 'tools',      icon: ICONS.tools,     badge: 'badge-tools',     href: '/tools',     big: true,     glow: '#3D7BC0' },
-  { key: 'services',  icon: ICONS.services, badge: 'badge-services',  href: '/books',     big: true,    glow: '#3D7BC0' },
-  { key: 'lessons',   icon: ICONS.lessons,  badge: 'badge-lessons',   href: '/lessons',   big: true,  glow: '#3D7BC0' },
+// Each card: a rounded square in the section's two colours with a simple white drawing (viewBox 58).
+const SECTIONS = [
+  { key: 'tools', href: '/tools', colors: ['#3b8ef0', '#1c4fa3'],
+    art: '<path d="M38 10a12 12 0 0 0-14.6 15.2L9 39.6 16.4 47l14.4-14.4A12 12 0 0 0 46 18l-7 7-6-1.5-1.5-6z" fill="#fff"/><circle cx="13" cy="43" r="2.4" fill="#2a6ad0"/>' },
+  { key: 'services', href: '/books', colors: ['#2fb6c9', '#1a6f9e'],
+    art: '<path d="M12 10h26a4 4 0 0 1 4 4v34H16a4 4 0 0 1-4-4z" fill="#fff" opacity=".55"/><path d="M16 8h28v36H20a4 4 0 0 0-4 4z" fill="#fff"/><path d="M16 48a4 4 0 0 1 4-4h24v4z" fill="#fff" opacity=".7"/><path d="M24 17h13M24 23h9" stroke="#1f7fb0" stroke-width="3" stroke-linecap="round"/>' },
+  { key: 'lessons', href: '/lessons', colors: ['#5b7cf7', '#2f3fb8'],
+    art: '<rect x="7" y="12" width="44" height="29" rx="5" fill="#fff"/><path d="M25 21l11 6-11 6z" fill="#3d55d8"/><path d="M20 49h18" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' },
+  { key: 'apps', href: '/apps', colors: ['#f59e3b', '#d2641c'],
+    art: '<rect x="9" y="9" width="17" height="17" rx="5" fill="#fff"/><rect x="32" y="9" width="17" height="17" rx="5" fill="#fff" opacity=".75"/><rect x="9" y="32" width="17" height="17" rx="5" fill="#fff" opacity=".75"/><rect x="32" y="32" width="17" height="17" rx="5" fill="#fff"/>' },
+  { key: 'favorites', href: 'favorites.html', colors: ['#f6c343', '#e0901a'],
+    art: '<path d="M29 8l6.3 13 14.2 2-10.3 10 2.5 14.2L29 40.5 16.3 47.2l2.5-14.2L8.5 23l14.2-2z" fill="#fff"/>' },
+  { key: 'trainings', href: '/resources', colors: ['#3cc98f', '#17885e'],
+    art: '<rect x="8" y="9" width="42" height="28" rx="4" fill="#fff"/><path d="M15 29l8-8 6 5 11-11" stroke="#1f9d6c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 37v7M21 49l8-5 8 5" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
 ];
-const SECTIONS_ROW2 = [
-  { key: 'apps',       icon: ICONS.apps,      badge: 'badge-apps',      href: '/apps',      big: true,      glow: '#3D7BC0' },
-  { key: 'favorites',  icon: ICONS.favorites, badge: 'badge-favorites', href: 'favorites.html', big: true, glow: '#3D7BC0' },
-  { key: 'trainings', icon: ICONS.training, badge: 'badge-training',  href: '/resources', big: true, glow: '#3D7BC0' },
-];
-const SECTIONS = [...SECTIONS_ROW1, ...SECTIONS_ROW2];
 
 // Items still "coming soon" or without a page of their own stay out of every
 // list for visitors (admins still see them, to preview).
@@ -784,6 +787,9 @@ const I18N = {
     go_to_training: 'الذهاب إلى التمرين', review_lesson: 'مراجعة الدرس',
     watch_video: 'مشاهدة الفيديو', open_app: 'فتح على Google Play',
     open_tool: 'فتح الأداة',
+    fact_followers: '+4.8 مليون', fact_followers_text: 'متابع على المنصات',
+    fact_books: 'كتب مجانية', fact_books_text: 'للتحميل',
+    fact_apps: 'برامج Windows', fact_apps_text: 'في متجر Microsoft',
     no_results: 'لا نتائج مطابقة', empty_section: 'لا يوجد محتوى هنا بعد.',
     type_lessons: 'درس', type_apps: 'تطبيق', type_tools: 'أداة',
     type_trainings: 'تدريب', type_services: 'كتاب',
@@ -811,6 +817,9 @@ const I18N = {
     go_to_training: 'Go to training', review_lesson: 'Review lesson',
     watch_video: 'Watch video', open_app: 'Open on Google Play',
     open_tool: 'Open tool',
+    fact_followers: '4.8M+', fact_followers_text: 'followers across platforms',
+    fact_books: 'Free books', fact_books_text: 'to download',
+    fact_apps: 'Windows apps', fact_apps_text: 'on the Microsoft Store',
     no_results: 'No matching results', empty_section: 'No content here yet.',
     type_lessons: 'Lesson', type_apps: 'App', type_tools: 'Tool',
     type_trainings: 'Training', type_services: 'Book',
@@ -850,12 +859,9 @@ function applyLanguage(){
 ===================================================================== */
 function renderHomeGrid(){
   const grid = document.getElementById('sectionGrid');
-  const grid2 = document.getElementById('sectionGridRow2');
   if (!grid) return;
   grid.innerHTML = '';
-  if (grid2) grid2.innerHTML = '';
-  SECTIONS_ROW1.forEach(s => grid.appendChild(sectionCard(s)));
-  SECTIONS_ROW2.forEach(s => (grid2 || grid).appendChild(sectionCard(s)));
+  SECTIONS.forEach(s => grid.appendChild(sectionCard(s)));
 }
 
 // A "coming soon" section shows its badge; for visitors it is a plain,
@@ -863,45 +869,18 @@ function renderHomeGrid(){
 function sectionCard(s){
   const locked = s.comingSoon && !homeAdmin;
   const card = document.createElement(locked ? 'div' : 'a');
-  card.className = 'section-card' + (s.big ? ' icon-card' : '') + (locked ? ' coming-soon-card' : '');
+  card.className = 'section-card' + (locked ? ' coming-soon-card' : '');
   if (!locked){
     card.href = s.href;
     card.style.textDecoration = 'none';
     card.style.color = 'inherit';
   }
-  card.style.display = 'block';
-  if (s.glow) card.style.setProperty('--glow', s.glow);
-  const visual = s.big
-    ? `<span class="section-icon" aria-hidden="true">${s.icon}</span>`
-    : `<span class="icon-badge ${s.badge}">${s.icon}</span>`;
   card.innerHTML = `
-      ${visual}
-      <h3>${t('section_' + s.key)}</h3>
-      <p>${t('section_' + s.key + '_desc')}</p>
+      <span class="home-ic" aria-hidden="true" style="background:linear-gradient(145deg,${s.colors[0]},${s.colors[1]})"><svg viewBox="0 0 58 58">${s.art}</svg></span>
+      <h2>${t('section_' + s.key)}</h2>
       ${s.comingSoon ? `<span class="coming-soon-badge" style="position:absolute; top:8px; inset-inline-start:8px; margin:0; font-size:.62rem; padding:2px 8px;">${lang === 'ar' ? 'قريبًا' : 'Coming soon'}</span>` : ''}
     `;
-  if (s.big && !locked) addTapEffect(card);
   return card;
-}
-
-// Touch screens: the icon pops and glows on tap, and the page opens once the
-// pop has played (a short delay) so the effect is actually seen.
-function addTapEffect(card){
-  let touched = false;
-  card.addEventListener('touchstart', () => {
-    touched = true;
-    card.classList.remove('tapped');
-    void card.offsetWidth; // restart the animation
-    card.classList.add('tapped');
-  }, { passive: true });
-  card.addEventListener('animationend', () => card.classList.remove('tapped'));
-  card.addEventListener('click', e => {
-    if (!touched || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    touched = false;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    e.preventDefault();
-    setTimeout(() => { window.location.href = card.href; }, 260);
-  });
 }
 
 /* =====================================================================
