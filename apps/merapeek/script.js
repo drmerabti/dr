@@ -39,7 +39,7 @@
     [info.querySelector("h2"), info.querySelector(".feat")].forEach(function (el) {
       el.style.fontSize = "";
       if (window.matchMedia("(max-width: 640px)").matches) return;
-      var size = parseFloat(getComputedStyle(el).fontSize), least = el.tagName === "H2" ? 19 : 8;
+      var size = parseFloat(getComputedStyle(el).fontSize), least = el.tagName === "H2" ? 19 : 6;
       el.style.whiteSpace = el.style.flexWrap = "";
       while (el.scrollWidth > el.clientWidth && size > least) { size -= 0.5; el.style.fontSize = size + "px"; }
       // still too long for one line (some languages): wrap at a readable size
@@ -61,12 +61,53 @@
   var buttons = steps.querySelectorAll(".st"), panels = steps.querySelectorAll(".panel");
   steps.classList.add("js");
 
+  // The band: one shape that swells around every circle and narrows between neighbours.
+  var chain = steps.querySelector(".chain"), path = chain.querySelector(".band path"), grad = chain.querySelector(".band linearGradient");
+  function draw() {
+    var base = chain.getBoundingClientRect();
+    var c = Array.prototype.map.call(chain.querySelectorAll(".dot"), function (d) {
+      var r = d.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top, r: r.width / 2 };
+    });
+    var flat = Math.abs(c[1].x - c[0].x) > Math.abs(c[1].y - c[0].y);
+    // u runs along the chain, v across it
+    var p = c.map(function (k) { return { u: flat ? k.x : k.y, v: flat ? k.y : k.x, r: k.r }; })
+      .sort(function (a, b) { return a.u - b.u; });
+    var at = function (u, v) { return flat ? u.toFixed(1) + " " + v.toFixed(1) : v.toFixed(1) + " " + u.toFixed(1); };
+    var A = 48 * Math.PI / 180, cos = Math.cos(A), sin = Math.sin(A), turn = flat ? 1 : 0;
+    var arc = function (R, u, v) { return "A" + R + " " + R + " 0 0 " + turn + " " + at(u, v); };
+    function side(list, s, dir) {           // s: -1 one edge, 1 the other; dir: direction along u
+      var out = "";
+      list.forEach(function (k, i) {
+        var R = k.r, v = k.v + s * R * sin, n = list[i + 1];
+        out += arc(R, k.u + dir * R * cos, v);
+        if (!n) return;
+        var neck = k.v + s * R * .34, a = k.u + dir * R * cos, b = n.u - dir * n.r * cos, mid = (a + b) / 2,
+          pull = (b - a) * .3, inward = v - s * Math.abs(pull) * (cos / sin);
+        out += "C" + at(a + pull, inward) + " " + at(mid - (b - a) * .18, neck) + " " + at(mid, neck) +
+          "C" + at(mid + (b - a) * .18, neck) + " " + at(b - pull, inward) + " " + at(b, v);
+      });
+      return out;
+    }
+    var first = p[0], last = p[p.length - 1];
+    path.setAttribute("d", "M" + at(first.u - first.r * cos, first.v - first.r * sin) + side(p, -1, 1) +
+      arc(last.r, last.u + last.r * cos, last.v + last.r * sin) +
+      side(p.slice().reverse(), 1, -1) +
+      arc(first.r, first.u - first.r * cos, first.v - first.r * sin) + "Z");
+    grad.setAttribute("x2", flat ? "0" : "1");
+    grad.setAttribute("y2", flat ? "1" : "0");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(chain);
+  window.addEventListener("resize", draw);
+  draw();
+
   function open(i) {
     steps.classList.toggle("open", i !== null);
     Array.prototype.forEach.call(buttons, function (b, j) {
       if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       panels[j].classList.toggle("on", j === i);
     });
+    draw();
   }
   function go(i) {
     open(i);

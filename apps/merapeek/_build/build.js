@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20270101c";
+const VER = "20270101d";
 // The real screenshots, one per step, and the white icon drawn in its circle.
 const HERO = { file: "hero", w: 560, h: 250 };
 const STEPS = [
@@ -41,7 +41,6 @@ const simulation = (label) => `<div class="sim" dir="ltr" role="img" aria-label=
       </div>`;
 
 // Artwork of the approved design: the icon tile and the four squares on the download button.
-const APP_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#fff" opacity=".96"/><circle cx="38" cy="36" r="9" fill="none" stroke="#1d5fb4" stroke-width="4"/><path d="M45 43l7 7" stroke="#1d5fb4" stroke-width="5" stroke-linecap="round"/></svg>';
 const MS_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0b2f7a"/><path fill="#f25022" d="M11 11h12v12H11z"/><path fill="#7fba00" d="M25 11h12v12H25z"/><path fill="#00a4ef" d="M11 25h12v12H11z"/><path fill="#ffb900" d="M25 25h12v12H25z"/></svg>';
 
 const png = (p) => BASE + "img/" + p.file + ".png";
@@ -169,7 +168,7 @@ ${alternates}
     </div>
     <div class="info" dir="${t.dir}">
       <div class="brand">
-        <div class="icon">${APP_ICON}</div>
+        <img class="icon" src="${BASE}icon.svg" alt="" width="120" height="120">
         <h1 dir="ltr">MeraPeek</h1>
       </div>
       <div class="desc">
@@ -186,6 +185,7 @@ ${alternates}
     <p class="hint">${esc(t.hint)}</p>
     <div class="steps-body">
       <div class="chain">
+        <svg class="band" aria-hidden="true"><defs><linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#c2c9d4"/></linearGradient></defs><path fill="url(#bandFill)"/></svg>
         <ol>
           ${chain}
         </ol>
