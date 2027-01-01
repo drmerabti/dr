@@ -31,8 +31,8 @@
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/apps/merapeek/style.css?v=20270101e">
-<link rel="stylesheet" href="/apps/tutorial/demo.css?v=20270101e">
+<link rel="stylesheet" href="/apps/merapeek/style.css?v=20270101g">
+<link rel="stylesheet" href="/apps/tutorial/demo.css?v=20270101g">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="/shared/ads.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MeraUndo","description":"MeraUndo garde l'historique des renommages, déplacements, suppressions et copies, et les annule en un clic sans écraser de fichier. Windows 10 et 11, Microsoft Store.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","inLanguage":"fr","url":"https://merabti.com/apps/meraundo/fr/","image":"https://merabti.com/apps/meraundo/icon.png","screenshot":["https://merabti.com/apps/meraundo/img/history.png","https://merabti.com/apps/meraundo/img/undone.png","https://merabti.com/apps/meraundo/img/paused.png","https://merabti.com/apps/meraundo/img/settings.png"],"downloadUrl":"https://apps.microsoft.com/detail/9P1VHNVNQSPJ","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Soufiane Merabti","url":"https://merabti.com/"}}</script>
 </head>
-<body>
+<body class="t-undo">
 
 <!-- The bar stays right-to-left in every language, so nothing moves when the language changes. -->
 <div class="topbar" dir="rtl">
@@ -73,13 +73,16 @@
     <div class="demo">
       <div class="sim" dir="ltr" role="img" aria-label="Une erreur de fichier ? Annulez-la">
         <div class="sim-stage" aria-hidden="true">
-          <div class="win u-files"><div class="win-bar"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#E8A317" stroke-width="3"/></svg><span>Documents</span></div>
-            <div class="row sel"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#7B8AA8" stroke-width="3"/></svg><span class="swap"><span class="u-old">Voyage.txt</span><span class="u-new">Été.txt</span></span></div>
-            <div class="row"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#7B8AA8" stroke-width="3"/></svg><span>Recette.txt</span></div>
-            <div class="row"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#7B8AA8" stroke-width="3"/></svg><span>Courses.txt</span></div>
-          </div>
-          <div class="win u-hist"><div class="win-bar"><img src="/apps/meraundo/icon.png" alt=""><span>MeraUndo · Historique</span></div>
-            <div class="u-item"><b><i>Renommé</i> · Voyage.txt</b><small>Nouveau nom : Été.txt</small><span class="swap"><span class="btn">Annuler</span><span class="u-done">✓ Annulé</span></span></div>
+          <div class="d-ico u-trip"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#7B8AA8" stroke-width="3"/></svg><span><span class="swap"><span class="u-old">Trip plan - final.txt</span><span class="u-new">Summer trip.txt</span></span></span></div>
+          <div class="d-ico u-budget"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#3D9A5F" stroke-width="3"/></svg><span>Budget sample.txt</span></div>
+          <div class="d-ico u-tickets"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 15a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg><span>Tickets</span></div>
+          <div class="d-ico u-song"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#fff" stroke="#9AA3B2" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#9AA3B2" stroke-width="2"/><path d="M10 22h20M10 29h20M10 36h13" stroke="#C7702C" stroke-width="3"/></svg><span>Song ideas.txt</span></div>
+          <div class="d-ico u-bin"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M7 12h26l-3 33H10z" fill="#E8EEF5" stroke="#8B99AD" stroke-width="2"/><path d="M5 12h30M15 12V7h10v5" stroke="#8B99AD" stroke-width="2.5" fill="none"/><path d="M15 20l2 17M25 20l-2 17" stroke="#8B99AD" stroke-width="2"/></svg><span>Recycle Bin</span></div>
+          <div class="u-app">
+            <img class="" src="/apps/meraundo/img/sim-head.png" alt="" width="486" height="76">
+            <div class="u-row r-del"><img class="" src="/apps/meraundo/img/sim-deleted.png" alt="" width="460" height="76"><span class="u-mark">Undone</span></div>
+            <div class="u-row r-mov"><img class="" src="/apps/meraundo/img/sim-moved.png" alt="" width="460" height="76"></div>
+            <div class="u-row r-ren"><img class="a" src="/apps/meraundo/img/sim-renamed.png" alt="" width="460" height="75"><img class="b" src="/apps/meraundo/img/sim-undone.png" alt="" width="460" height="93"></div>
           </div>
           <svg class="cur u-cur" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
         </div>
@@ -131,7 +134,7 @@
       </div>
       <div class="panels">
         <article class="panel" id="step1">
-          <div class="shot tray" dir="ltr" style="--w:527;--h:264"><img src="/apps/meraundo/img/tray.png?v=20270101e" alt="Ouvrez-le" width="527" height="264" loading="lazy" decoding="async"></div>
+          <div class="shot tray" dir="ltr" style="--w:527;--h:264"><img src="/apps/meraundo/img/tray.png?v=20270101g" alt="Ouvrez-le" width="527" height="264" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">1</span>Ouvrez-le</h3>
             <ul><li>Installez MeraUndo depuis le <b>Microsoft Store</b>, puis lancez-le.</li><li>Son <b>icône apparaît près de l'horloge</b>, parfois derrière la petite flèche ^.</li><li><b>Cliquez dessus</b> ou tapez <b>Ctrl+Alt+Z</b> pour voir l'historique.</li></ul>
@@ -139,7 +142,7 @@
           </div>
         </article>
         <article class="panel" id="step2">
-          <div class="shot history" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/history.png?v=20270101e" alt="Lisez l'historique" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="shot history" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/history.png?v=20270101g" alt="Lisez l'historique" width="486" height="653" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">2</span>Lisez l'historique</h3>
             <ul><li>Les opérations sont <b>classées par jour</b>.</li><li>Chacune indique <b>Renamed</b>, <b>Moved</b>, <b>Deleted</b> ou <b>New folder</b>.</li><li>Chacune a son bouton <b>Undo</b>.</li></ul>
@@ -147,7 +150,7 @@
           </div>
         </article>
         <article class="panel" id="step3">
-          <div class="shot undone" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/undone.png?v=20270101e" alt="Annulez" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="shot undone" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/undone.png?v=20270101g" alt="Annulez" width="486" height="653" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">3</span>Annulez</h3>
             <ul><li><b>Cliquez sur Undo</b> à côté de l'opération.</li><li>Le fichier revient et la ligne affiche <b>Undone</b>.</li><li>Si un autre fichier gêne, <b>rien n'est écrasé</b> et vous êtes prévenu.</li></ul>
@@ -155,7 +158,7 @@
           </div>
         </article>
         <article class="panel" id="step4">
-          <div class="shot paused" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/paused.png?v=20270101e" alt="Mettez en pause" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="shot paused" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/paused.png?v=20270101g" alt="Mettez en pause" width="486" height="653" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">4</span>Mettez en pause</h3>
             <ul><li>Cliquez sur le bouton <b>pause</b> en haut.</li><li>La fenêtre indique <b>Recording is paused</b>.</li><li>Ce qui se passe en pause <b>n'est pas noté</b>.</li></ul>
@@ -163,7 +166,7 @@
           </div>
         </article>
         <article class="panel" id="step5">
-          <div class="shot settings" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/settings.png?v=20270101e" alt="Réglages" width="486" height="653" loading="lazy" decoding="async"></div>
+          <div class="shot settings" dir="ltr" style="--w:486;--h:653"><img src="/apps/meraundo/img/settings.png?v=20270101g" alt="Réglages" width="486" height="653" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">5</span>Réglages</h3>
             <ul><li><b>Start with Windows</b> : activé au départ, désactivable.</li><li>Le <b>raccourci</b> et le <b>thème</b> clair ou sombre.</li><li>Ajoutez des dossiers à surveiller ou excluez-en.</li></ul>
@@ -209,8 +212,8 @@
   </p>
 </footer>
 
-<script src="/apps/merapeek/script.js?v=20270101e"></script>
+<script src="/apps/merapeek/script.js?v=20270101g"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=20270101e" data-inline="after:.steps|after:.adcol-mark" defer></script>
+<script src="/shared/ads.js?v=20270101g" data-inline="after:.steps|after:.adcol-mark" defer></script>
 </body>
 </html>

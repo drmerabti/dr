@@ -276,3 +276,42 @@ a:focus-visible, button:focus-visible, summary:focus-visible{ outline: 3px solid
 .dl svg{ width: 56px; height: 56px; }
 .dl small{ font-size: clamp(18px, 4.8cqi, 27px); font-weight: 700; line-height: 1.35; color: #243B6E; }
 @media (max-width: 640px){ .dl small{ font-size: 18px; } }
+
+/* ---------------- Each program has its own colour, taken from its icon ---------------- */
+body{ --deep: #0A2A6B; --b1: #0B2F7A; --b2: #0F4FB8; --g1: #2F8CFF; --g2: #00B4D8; --bi: #0B2F7A; --c1: #3D7BD1; --c2: #2F3440; --hl: #9CC7FF; --mt: #CFE0FF; --panel: rgba(4,20,58,.82); }
+body.t-peek{ --deep: #3A2400; --b1: #5E3B00; --b2: #98620A; --g1: #E9A81C; --g2: #D97706; --bi: #573500; --c1: #D69A0C; --c2: #3A4050; --hl: #FFE08A; --mt: #FFEDC8; --panel: rgba(40,24,0,.84); }
+body.t-lang{ --deep: #04313B; --b1: #064656; --b2: #047A93; --g1: #17BBD6; --g2: #0067C0; --bi: #064656; --c1: #0A8CA6; --c2: #2F3440; --hl: #9BEAF5; --mt: #D2F3F8; --panel: rgba(2,30,38,.84); }
+body.t-lens{ --deep: #220F44; --b1: #331466; --b2: #6229A6; --g1: #9A4DF0; --g2: #C04FC8; --bi: #3B1773; --c1: #8645D4; --c2: #2E2945; --hl: #E2C8FF; --mt: #EADDFF; --panel: rgba(24,8,50,.84); }
+body{ background: var(--deep); --mut: var(--mt); }
+.bg{ background:
+  radial-gradient(1200px 600px at 85% -10%, var(--g1) 0, transparent 60%),
+  radial-gradient(900px 600px at 0% 100%, var(--g2) 0, transparent 55%),
+  linear-gradient(160deg, var(--b1), var(--b2) 50%, var(--deep)); }
+.dl, .dl small, .tools .pri{ color: var(--bi); }
+.dot i{ background: var(--c1); }
+.chain li:nth-child(even) .dot i{ background: var(--c2); }
+.chain li:nth-child(odd) .st-text b{ color: var(--hl); }
+.explain li{ color: #fff; }
+body.t-peek .explain b{ color: #FFF29A; }
+.wrap > .about-tool > summary, .wrap > .about-tool > .about-body{ background: var(--panel); }
+
+/* phones: icon, name, headline and the Store button first, then the moving picture (script.js moves them) */
+.desc > .dl{ margin-top: 0; }
+@media (max-width: 640px){
+  .desc > .dl{ margin-bottom: 16px; }
+  .desc > .demo{ margin: 0 -6px 18px; }
+}
+
+/* MeraPeek's own wallpaper: warm sand, to go with its folder-gold page */
+.t-peek .sim{ background:
+  radial-gradient(30% 45% at 80% 22%, #FFF3CF 0, rgba(255,243,207,0) 70%),
+  radial-gradient(100% 45% at 15% 112%, #B9781F 0 55%, transparent 56%),
+  radial-gradient(85% 40% at 88% 112%, #D69B3C 0 55%, transparent 56%),
+  linear-gradient(180deg, #9CC9EE, #EAF0EC 55%, #F3D9A4); }
+
+@media (max-width: 640px){
+  .sim-taskbar{ min-height: 0; gap: 6px; }
+  .sim-taskbar i{ width: 11px; height: 11px; border-radius: 3px; }
+  .sim-taskbar img{ width: 13px; height: 13px; }
+  .sim-taskbar span{ font-size: 9px; left: 8px; }
+}

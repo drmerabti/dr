@@ -3,29 +3,27 @@
 const { step, FILE, CURSOR, scene, pack } = require("../../tutorial/kit.js");
 const base = "/apps/meraundo/";
 
-const W = {
-  ar: ["الرحلة", "أُعيدت تسميته", "الاسم الجديد: رحلة الصيف.txt", "تراجع", "تم التراجع", "الرحلة.txt", "رحلة الصيف.txt", "وصفة الكعكة.txt", "قائمة التسوق.txt", "السجل", "مستنداتي"],
-  en: ["", "Renamed", "New name: Summer trip.txt", "Undo", "Undone", "Trip plan.txt", "Summer trip.txt", "Cake recipe.txt", "Shopping list.txt", "History", "Documents"],
-  fr: ["", "Renommé", "Nouveau nom : Été.txt", "Annuler", "Annulé", "Voyage.txt", "Été.txt", "Recette.txt", "Courses.txt", "Historique", "Documents"],
-  de: ["", "Umbenannt", "Neuer Name: Sommer.txt", "Rückgängig", "Erledigt", "Reiseplan.txt", "Sommer.txt", "Rezept.txt", "Einkauf.txt", "Verlauf", "Dokumente"],
-  es: ["", "Renombrado", "Nombre nuevo: Verano.txt", "Deshacer", "Deshecho", "Viaje.txt", "Verano.txt", "Receta.txt", "Compras.txt", "Historial", "Documentos"],
-  pt: ["", "Renomeado", "Novo nome: Verão.txt", "Desfazer", "Desfeito", "Viagem.txt", "Verão.txt", "Receita.txt", "Compras.txt", "Histórico", "Documentos"],
-};
+// The story, with the app's own window (pieces of real screenshots): a file is renamed, one is moved, one is deleted;
+// MeraUndo lists the three; Undo brings back the deleted file, then the old name.
+const FOLDER = '<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E8A317"/><path d="M2 15a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#FFD25E"/></svg>';
+const BIN = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M7 12h26l-3 33H10z" fill="#E8EEF5" stroke="#8B99AD" stroke-width="2"/><path d="M5 12h30M15 12V7h10v5" stroke="#8B99AD" stroke-width="2.5" fill="none"/><path d="M15 20l2 17M25 20l-2 17" stroke="#8B99AD" stroke-width="2"/></svg>';
+const img = (name, w, h, cls = "") => `<img class="${cls}" src="${base}img/${name}.png" alt="" width="${w}" height="${h}">`;
+const icon = (cls, svg, label) => `<div class="d-ico ${cls}">${svg}<span>${label}</span></div>`;
 
-const sim = (lang, t) => {
-  const w = W[lang], rtl = lang === "ar" ? ' dir="rtl"' : "";
-  return scene(t.headline, `
-          <div class="win u-files"><div class="win-bar"${rtl}>${FILE("#E8A317")}<span>${w[10]}</span></div>
-            <div class="row sel"${rtl}>${FILE("#7B8AA8")}<span class="swap"><span class="u-old">${w[5]}</span><span class="u-new">${w[6]}</span></span></div>
-            <div class="row"${rtl}>${FILE("#7B8AA8")}<span>${w[7]}</span></div>
-            <div class="row"${rtl}>${FILE("#7B8AA8")}<span>${w[8]}</span></div>
-          </div>
-          <div class="win u-hist"><div class="win-bar"${rtl}><img src="${base}icon.png" alt=""><span>MeraUndo · ${w[9]}</span></div>
-            <div class="u-item"${rtl}><b><i>${w[1]}</i> · ${w[5]}</b><small>${w[2]}</small><span class="swap"><span class="btn">${w[3]}</span><span class="u-done">✓ ${w[4]}</span></span></div>
+const sim = (lang, t) => scene(t.headline, `
+          ${icon("u-trip", FILE("#7B8AA8"), '<span class="swap"><span class="u-old">Trip plan - final.txt</span><span class="u-new">Summer trip.txt</span></span>')}
+          ${icon("u-budget", FILE("#3D9A5F"), "Budget sample.txt")}
+          ${icon("u-tickets", FOLDER, "Tickets")}
+          ${icon("u-song", FILE("#C7702C"), "Song ideas.txt")}
+          ${icon("u-bin", BIN, "Recycle Bin")}
+          <div class="u-app">
+            ${img("sim-head", 486, 76)}
+            <div class="u-row r-del">${img("sim-deleted", 460, 76)}<span class="u-mark">Undone</span></div>
+            <div class="u-row r-mov">${img("sim-moved", 460, 76)}</div>
+            <div class="u-row r-ren">${img("sim-renamed", 460, 75, "a")}${img("sim-undone", 460, 93, "b")}</div>
           </div>
           ${CURSOR("u-cur")}
         `, base);
-};
 
 const text = pack({
   ar: {
@@ -167,4 +165,4 @@ const steps = () => [
   step("paused", 486, 653, "pause"), step("settings", 486, 653, "gear"),
 ];
 
-module.exports = { name: "MeraUndo", base, storeId: "9P1VHNVNQSPJ", text, steps, sim };
+module.exports = { theme: "undo", name: "MeraUndo", base, storeId: "9P1VHNVNQSPJ", text, steps, sim };

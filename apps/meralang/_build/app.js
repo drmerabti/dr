@@ -9,6 +9,7 @@ const NOTE = { ar: "صُحّح النص وتبدّلت اللغة", en: "Text fi
 const sim = (lang, t) => {
   const ar = lang === "ar";
   const [wrong, right, from, to] = ar ? ["hgsghl ugd;l", "السلام عليكم", "ENG", "ع"] : ["اثممخ صخقمي", "hello world", "ع", "ENG"];
+  const shot = ar ? ["arabic", 804, 611] : ["general", 806, 613];
   return scene(t.headline, `
           <div class="win l-doc"><div class="win-bar">${WORD}<span>Document - Word</span><i class="x">─□✕</i></div>
             <div class="l-page">
@@ -16,6 +17,8 @@ const sim = (lang, t) => {
               <div class="l-note" dir="${ar ? "rtl" : "ltr"}">✓ ${NOTE[lang]}</div>
             </div>
           </div>
+          <img class="l-app" src="${base}img/${shot[0]}.png" alt="" width="${shot[1]}" height="${shot[2]}">
+          ${CURSOR("l-cur")}
         `, base, `<span class="lang"><b class="l-in">${from}</b><b class="l-out">${to}</b></span>`);
 };
 
@@ -160,4 +163,4 @@ const steps = (lang) => [
   step("correction", 806, 613, "undo"), step("languages", 844, 637, "globe"), step("pro", 806, 613, "star"),
 ];
 
-module.exports = { name: "MeraLang", base, storeId: "9NDTR1V8T687", text, steps, sim };
+module.exports = { theme: "lang", name: "MeraLang", base, storeId: "9NDTR1V8T687", text, steps, sim };

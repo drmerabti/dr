@@ -415,9 +415,52 @@ const CONTENT = {
     // His own Windows programs, published on the Microsoft Store. A new program = one more item
     // here (page in apps/<name>/, built like apps/merapeek/_build).
     { id: 'app-merapeek', title_ar: 'MeraPeek', title_en: 'MeraPeek',
-      desc_ar: 'برنامج لنظام Windows 11: مرّر الفأرة فوق أي مجلد لترى ما بداخله دون أن تفتحه.',
-      desc_en: 'A Windows 11 app: hover over any folder to see what is inside without opening it.',
-      url: '/apps/merapeek/', icon: ICONS.merapeekApp, badge: 'مجاني', badge_en: 'Free' },
+      desc_ar: 'مرّر الفأرة فوق المجلد فترى ما بداخله.',
+      desc_en: 'Hover a folder to see what is inside.',
+      url: '/apps/merapeek/', store: 'https://apps.microsoft.com/detail/9MWN7VRC9Q7C',
+      icon: '<img src="/images/apps/merapeek.svg" alt="" width="104" height="104">', badge: 'جاهز', badge_en: 'Ready' },
+    { id: 'app-meraundo', title_ar: 'MeraUndo', title_en: 'MeraUndo',
+      desc_ar: 'تراجع عن حذف الملفات ونقلها وإعادة تسميتها.',
+      desc_en: 'Undo file deletes, moves and renames.',
+      url: '/apps/meraundo/', store: 'https://apps.microsoft.com/detail/9P1VHNVNQSPJ',
+      icon: '<img src="/images/apps/meraundo.png" alt="" width="104" height="104">', badge: 'جاهز', badge_en: 'Ready' },
+    { id: 'app-meralang', title_ar: 'MeraLang', title_en: 'MeraLang',
+      desc_ar: 'يصحّح ما كتبته بلغة لوحة مفاتيح خاطئة.',
+      desc_en: 'Fixes text typed in the wrong keyboard language.',
+      url: '/apps/meralang/', store: 'https://apps.microsoft.com/detail/9NDTR1V8T687',
+      icon: '<img src="/images/apps/meralang.png" alt="" width="104" height="104">', badge: 'جاهز', badge_en: 'Ready' },
+    { id: 'app-meralens', title_ar: 'MeraLens', title_en: 'MeraLens',
+      desc_ar: 'ابحث داخل كل ملفاتك دفعة واحدة.',
+      desc_en: 'Search inside all your files at once.',
+      url: '/apps/meralens/', store: 'https://apps.microsoft.com/detail/9NQT0KXM4P35',
+      icon: '<img src="/images/apps/meralens.png" alt="" width="104" height="104">', badge: 'جاهز', badge_en: 'Ready' },
+    { id: 'app-meraback', title_ar: 'MeraBack', title_en: 'MeraBack', soon: true,
+      desc_ar: 'نسخة من ملفك مع كل حفظ.', desc_en: 'A copy of your file with every save.',
+      icon: '<img src="/images/apps/meraback.png" alt="" width="104" height="104">' },
+    { id: 'app-meranew', title_ar: 'MeraNew', title_en: 'MeraNew', soon: true,
+      desc_ar: 'قوالبك في قائمة «جديد» بالزر الأيمن.', desc_en: 'Your templates in the right-click New menu.',
+      icon: '<img src="/images/apps/meranew.png" alt="" width="104" height="104">' },
+    { id: 'app-merahide', title_ar: 'MeraHide', title_en: 'MeraHide', soon: true,
+      desc_ar: 'أخفِ ملفات سطح المكتب وأظهرها.', desc_en: 'Hide and show desktop files.',
+      icon: '<img src="/images/apps/merahide.png" alt="" width="104" height="104">' },
+    { id: 'app-meraoff', title_ar: 'MeraOff', title_en: 'MeraOff', soon: true,
+      desc_ar: 'يطفئ الحاسوب عند انتهاء المهمة.', desc_en: 'Shuts the PC down when a task ends.',
+      icon: '<img src="/images/apps/meraoff.png" alt="" width="104" height="104">' },
+    { id: 'app-meratag', title_ar: 'MeraTag', title_en: 'MeraTag', soon: true,
+      desc_ar: 'ألوان وملاحظات على ملفاتك ومجلداتك.', desc_en: 'Colours and notes on files and folders.',
+      icon: '<img src="/images/apps/meratag.png" alt="" width="104" height="104">' },
+    { id: 'app-manydesks', title_ar: 'ManyDesks', title_en: 'ManyDesks', soon: true,
+      desc_ar: 'أكثر من سطح مكتب في حاسوب واحد.', desc_en: 'More than one desktop on one PC.',
+      icon: '<img src="/images/apps/manydesks.png" alt="" width="104" height="104">' },
+    { id: 'app-arpdf', title_ar: 'AR-PDF', title_en: 'AR-PDF', soon: true,
+      desc_ar: 'من PDF العربي إلى Word منسّق.', desc_en: 'Arabic PDF to a formatted Word file.',
+      icon: '<img src="/images/apps/arpdf.png" alt="" width="104" height="104">' },
+    { id: 'app-verbaexcel', title_ar: 'Verba for Excel', title_en: 'Verba for Excel', soon: true,
+      desc_ar: 'كتابة الأرقام والمبالغ بالحروف في Excel.', desc_en: 'Numbers and amounts in words, in Excel.',
+      icon: '<img src="/images/apps/verbaexcel.png" alt="" width="104" height="104">' },
+    { id: 'app-verbaword', title_ar: 'Verba for Word', title_en: 'Verba for Word', soon: true,
+      desc_ar: 'كتابة الأرقام والمبالغ بالحروف في Word.', desc_en: 'Numbers and amounts in words, in Word.',
+      icon: '<img src="/images/apps/verbaword.png" alt="" width="104" height="104">' },
   ],
   /* ============ الأدوات ============
      كل عنصر هنا = أداة قائمة بذاتها لها مجلدها ورابطها الخاص.
@@ -1107,8 +1150,15 @@ async function renderSectionItems(){
         <h3>${lang === 'ar' ? item.title_ar : item.title_en}</h3>
         <p>${lang === 'ar' ? item.desc_ar : item.desc_en}</p>
         ${comingSoonBadge}
+        ${item.store ? `<button type="button" class="store-btn">${lang === 'ar' ? 'حمّله من Microsoft Store' : 'Get it from Microsoft Store'}</button>` : ''}
         `;
       wrap.appendChild(card);
+      const storeBtn = card.querySelector('.store-btn');
+      if (storeBtn) storeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(item.store, '_blank', 'noopener');
+      });
       if (showFav){
         const favBtn = card.querySelector('.fav-star-btn');
         favBtn.addEventListener('click', (e) => {

@@ -1,28 +1,19 @@
 // MeraLens tutorial page. Facts: the app's README, License.cs and interface strings (drmerabti/MeraLens).
 "use strict";
-const { step, scene, pack } = require("../../tutorial/kit.js");
+const { step, CURSOR, scene, pack } = require("../../tutorial/kit.js");
 const base = "/apps/meralens/";
 
-const W = {
-  ar: ["الحديقة", "الميزانية.xlsx", "محضر الاجتماع.pdf", "دليل الزراعة.docx", "خرطوم {} | 18", "تفتح {} أبوابها السبت.", "{} تحتاج إلى شمس الصباح."],
-  en: ["garden", "Shopping budget.xlsx", "Meeting notes.pdf", "Planting guide.docx", "{} hose | 18", "The {} opens on Saturday.", "The {} needs morning sun."],
-  fr: ["jardin", "Budget.xlsx", "Compte rendu.pdf", "Plantation.docx", "Tuyau de {} | 18", "Le {} ouvre samedi.", "Le {} aime le soleil."],
-  de: ["Garten", "Budget.xlsx", "Protokoll.pdf", "Pflanzplan.docx", "{}schlauch | 18", "Der {} öffnet Samstag.", "Der {} braucht Sonne."],
-  es: ["jardín", "Presupuesto.xlsx", "Acta.pdf", "Siembra.docx", "Manguera de {} | 18", "El {} abre el sábado.", "El {} necesita sol."],
-  pt: ["jardim", "Orçamento.xlsx", "Ata.pdf", "Plantio.docx", "Mangueira de {} | 18", "O {} abre sábado.", "O {} precisa de sol."],
-};
-
-const sim = (lang, t) => {
-  const w = W[lang], rtl = lang === "ar" ? ' dir="rtl"' : "";
-  const res = [["r1", "#107C41", "X", 1], ["r2", "#C42B1C", "PDF", 2], ["r3", "#185ABD", "W", 3]]
-    .map(([c, color, mark, i]) => `<div class="s-res ${c}"${rtl}><i style="background:${color}">${mark}</i><span><b><bdi>${w[i]}</bdi></b><small>${w[i + 3].replace("{}", `<mark>${w[0]}</mark>`)}</small></span></div>`).join("\n            ");
-  return scene(t.headline, `
-          <div class="win s-win"><div class="win-bar"><img src="${base}icon.png" alt=""><span>MeraLens</span><i class="x">─□✕</i></div>
-            <div class="s-box"${rtl}><span class="s-type">${w[0]}</span><span class="s-caret"></span></div>
-            ${res}
+// The app's own window (real screenshots): the word is typed, the places it was found appear, then only the PDF.
+const shot = (cls, name) => `<img class="${cls}" src="${base}img/${name}.png" alt="" width="846" height="633">`;
+const sim = (lang, t) => scene(t.headline, `
+          <div class="s-app">
+            ${shot("s-a", "sim-empty")}
+            <span class="s-typing"><span class="s-type">garden</span><i></i></span>
+            ${shot("s-b", "sim-results")}
+            ${shot("s-c", "sim-pdf")}
           </div>
+          ${CURSOR("s-cur")}
         `, base);
-};
 
 const text = pack({
   ar: {
@@ -164,4 +155,4 @@ const steps = (lang) => [
   step(lang === "ar" ? "arabic" : "search", 846, 633, "search"), step("filter", 846, 633, "filter"), step("settings", 846, 633, "gear"),
 ];
 
-module.exports = { name: "MeraLens", base, storeId: "9NQT0KXM4P35", text, steps, sim };
+module.exports = { theme: "lens", name: "MeraLens", base, storeId: "9NQT0KXM4P35", text, steps, sim };

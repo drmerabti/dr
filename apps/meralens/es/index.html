@@ -31,8 +31,8 @@
 <script src="/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/apps/merapeek/style.css?v=20270101e">
-<link rel="stylesheet" href="/apps/tutorial/demo.css?v=20270101e">
+<link rel="stylesheet" href="/apps/merapeek/style.css?v=20270101g">
+<link rel="stylesheet" href="/apps/tutorial/demo.css?v=20270101g">
 <link rel="stylesheet" href="/shared/site-logo.css">
 <link rel="stylesheet" href="/shared/about-tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6597793750103940"
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="/shared/ads.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MeraLens","description":"MeraLens encuentra cualquier palabra dentro de tus PDF, Word, Excel y PowerPoint y muestra la página o la celda. Sin conexión, Windows 10 y 11.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","inLanguage":"es","url":"https://merabti.com/apps/meralens/es/","image":"https://merabti.com/apps/meralens/icon.png","screenshot":["https://merabti.com/apps/meralens/img/add.png","https://merabti.com/apps/meralens/img/search.png","https://merabti.com/apps/meralens/img/filter.png","https://merabti.com/apps/meralens/img/settings.png"],"downloadUrl":"https://apps.microsoft.com/detail/9NQT0KXM4P35","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Soufiane Merabti","url":"https://merabti.com/"}}</script>
 </head>
-<body>
+<body class="t-lens">
 
 <!-- The bar stays right-to-left in every language, so nothing moves when the language changes. -->
 <div class="topbar" dir="rtl">
@@ -73,12 +73,13 @@
     <div class="demo">
       <div class="sim" dir="ltr" role="img" aria-label="Busca dentro de tus archivos">
         <div class="sim-stage" aria-hidden="true">
-          <div class="win s-win"><div class="win-bar"><img src="/apps/meralens/icon.png" alt=""><span>MeraLens</span><i class="x">─□✕</i></div>
-            <div class="s-box"><span class="s-type">jardín</span><span class="s-caret"></span></div>
-            <div class="s-res r1"><i style="background:#107C41">X</i><span><b><bdi>Presupuesto.xlsx</bdi></b><small>Manguera de <mark>jardín</mark> | 18</small></span></div>
-            <div class="s-res r2"><i style="background:#C42B1C">PDF</i><span><b><bdi>Acta.pdf</bdi></b><small>El <mark>jardín</mark> abre el sábado.</small></span></div>
-            <div class="s-res r3"><i style="background:#185ABD">W</i><span><b><bdi>Siembra.docx</bdi></b><small>El <mark>jardín</mark> necesita sol.</small></span></div>
+          <div class="s-app">
+            <img class="s-a" src="/apps/meralens/img/sim-empty.png" alt="" width="846" height="633">
+            <span class="s-typing"><span class="s-type">garden</span><i></i></span>
+            <img class="s-b" src="/apps/meralens/img/sim-results.png" alt="" width="846" height="633">
+            <img class="s-c" src="/apps/meralens/img/sim-pdf.png" alt="" width="846" height="633">
           </div>
+          <svg class="cur s-cur" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18l4.3-4 3 7.6 3.4-1.4-3-7.3H15z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
         </div>
         <div class="sim-taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="/apps/meralens/icon.png" alt="" width="20" height="20"><span>10:47 PM</span></div>
       </div>
@@ -128,7 +129,7 @@
       </div>
       <div class="panels">
         <article class="panel" id="step1">
-          <div class="shot tray" dir="ltr" style="--w:527;--h:264"><img src="/apps/meralens/img/tray.png?v=20270101e" alt="Ábrelo" width="527" height="264" loading="lazy" decoding="async"></div>
+          <div class="shot tray" dir="ltr" style="--w:527;--h:264"><img src="/apps/meralens/img/tray.png?v=20270101g" alt="Ábrelo" width="527" height="264" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">1</span>Ábrelo</h3>
             <ul><li>Instala MeraLens desde <b>Microsoft Store</b> y ábrelo.</li><li>Queda <b>junto al reloj</b>, quizá tras la flecha ^.</li><li><b>Ctrl+Espacio</b> abre la búsqueda rápida.</li></ul>
@@ -136,7 +137,7 @@
           </div>
         </article>
         <article class="panel" id="step2">
-          <div class="shot add" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/add.png?v=20270101e" alt="Añade una carpeta" width="846" height="633" loading="lazy" decoding="async"></div>
+          <div class="shot add" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/add.png?v=20270101g" alt="Añade una carpeta" width="846" height="633" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">2</span>Añade una carpeta</h3>
             <ul><li>Pulsa <b>Add folder</b>.</li><li>Elige una carpeta, <b>no un disco entero</b>.</li><li>Se indexan una vez y la búsqueda es inmediata.</li></ul>
@@ -144,7 +145,7 @@
           </div>
         </article>
         <article class="panel" id="step3">
-          <div class="shot search" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/search.png?v=20270101e" alt="Busca" width="846" height="633" loading="lazy" decoding="async"></div>
+          <div class="shot search" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/search.png?v=20270101g" alt="Busca" width="846" height="633" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">3</span>Busca</h3>
             <ul><li>Escribe en el cuadro de búsqueda.</li><li>Ves el <b>nombre del archivo</b> y la frase con la palabra marcada.</li><li>Y el lugar: <b>página</b>, <b>diapositiva</b> o <b>celda</b>.</li></ul>
@@ -152,7 +153,7 @@
           </div>
         </article>
         <article class="panel" id="step4">
-          <div class="shot filter" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/filter.png?v=20270101e" alt="Filtra" width="846" height="633" loading="lazy" decoding="async"></div>
+          <div class="shot filter" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/filter.png?v=20270101g" alt="Filtra" width="846" height="633" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">4</span>Filtra</h3>
             <ul><li>Elige <b>PDF</b>, <b>Word</b>, <b>Excel</b>…</li><li>Escoge un periodo en la lista de <b>fechas</b>.</li><li>Queda solo lo que buscas.</li></ul>
@@ -160,7 +161,7 @@
           </div>
         </article>
         <article class="panel" id="step5">
-          <div class="shot settings" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/settings.png?v=20270101e" alt="Ajustes" width="846" height="633" loading="lazy" decoding="async"></div>
+          <div class="shot settings" dir="ltr" style="--w:846;--h:633"><img src="/apps/meralens/img/settings.png?v=20270101g" alt="Ajustes" width="846" height="633" loading="lazy" decoding="async"></div>
           <div class="explain">
             <h3><span class="num">5</span>Ajustes</h3>
             <ul><li><b>Carpetas indexadas</b> y <b>atajo</b> de búsqueda.</li><li><b>Start with Windows</b> viene activado.</li><li><b>Idiomas de reconocimiento</b> para imágenes.</li></ul>
@@ -206,8 +207,8 @@
   </p>
 </footer>
 
-<script src="/apps/merapeek/script.js?v=20270101e"></script>
+<script src="/apps/merapeek/script.js?v=20270101g"></script>
 <script src="/site-nav.js"></script>
-<script src="/shared/ads.js?v=20270101e" data-inline="after:.steps|after:.adcol-mark" defer></script>
+<script src="/shared/ads.js?v=20270101g" data-inline="after:.steps|after:.adcol-mark" defer></script>
 </body>
 </html>

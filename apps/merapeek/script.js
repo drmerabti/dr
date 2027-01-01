@@ -55,6 +55,23 @@
     window.addEventListener("resize", fit);
   }
 
+  /* ---- phones: name, headline and button come before the moving picture ---- */
+  var hero = document.querySelector(".hero"), demo = hero && hero.querySelector(".demo"), dl = info && info.querySelector(".dl");
+  if (demo && dl) {
+    var narrow = window.matchMedia("(max-width: 640px)"), desc = dl.parentNode;
+    var place = function () {
+      if (narrow.matches) {
+        desc.insertBefore(dl, desc.querySelector("p"));
+        desc.insertBefore(demo, dl.nextSibling);
+      } else {
+        desc.appendChild(dl);
+        hero.insertBefore(demo, hero.firstChild);
+      }
+    };
+    place();
+    narrow.addEventListener("change", place);
+  }
+
   /* ---- the steps: a chain that stands on the side once a step is opened ---- */
   var steps = document.getElementById("steps");
   if (!steps) return;
@@ -114,6 +131,19 @@
     var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     steps.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
   }
+  /* ---- it plays by itself: chain, step 1, 2 ... 5, chain again; the first click hands it to the visitor ---- */
+  var auto = null, at = -1;
+  function tick() {
+    auto = setTimeout(tick, 5000);
+    var r = steps.querySelector(".steps-body").getBoundingClientRect();
+    if (document.hidden || r.top > window.innerHeight * 0.8 || r.bottom < 80) return;   // never move the page under a reader elsewhere
+    at = at + 1 < panels.length ? at + 1 : -1;
+    open(at < 0 ? null : at);
+  }
+  function stopAuto() { clearTimeout(auto); }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) auto = setTimeout(tick, 4000);
+  steps.addEventListener("click", stopAuto, true);
+
   steps.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;

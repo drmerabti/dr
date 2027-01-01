@@ -1436,3 +1436,23 @@ html:has(body.ui-v2){ scroll-behavior: smooth; }
   .ui-v2 .social-icon,
   .ui-v2 .social-icon svg{ width: 36px; height: 36px; }
 }
+
+/* ---------- the apps page: each program's own icon, large, one line about it, ready or coming soon ---------- */
+body.ui-v2[data-section="apps"] .item-card{ display: flex !important; flex-direction: column; align-items: center; padding: 34px 12px 14px; }
+body.ui-v2[data-section="apps"] .icon-badge{ width: 104px; height: 104px; margin: 0 0 10px; background: none; box-shadow: none; border: 0; border-radius: 0; }
+body.ui-v2[data-section="apps"] .icon-badge::before, body.ui-v2[data-section="apps"] .icon-badge::after{ display: none; }
+body[data-section="apps"] .icon-badge img{ width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(19,40,58,.18)); }
+body.ui-v2[data-section="apps"] .item-card h3{ margin: 0 0 4px; }
+body.ui-v2[data-section="apps"] .item-card p{ display: block; margin: 0; font-size: .84rem; line-height: 1.5; color: #5A6B7B; text-align: center; }
+body.ui-v2[data-section="apps"] .coming-soon-card{ opacity: 1; filter: none; }
+body.ui-v2[data-section="apps"] .coming-soon-badge{ margin-top: auto; }
+body[data-section="apps"] .store-btn{ margin-top: auto; border: 0; border-radius: 999px; padding: 8px 14px; background: #0067C0; color: #fff; font: 700 .8rem 'Tajawal', sans-serif; cursor: pointer; }
+body[data-section="apps"] .item-card p + .store-btn, body[data-section="apps"] .item-card p + .coming-soon-badge{ margin-top: auto; }
+body[data-section="apps"] .item-card p{ margin-bottom: 12px !important; }
+@media (max-width: 640px){
+  body.ui-v2[data-section="apps"] .item-card{ padding: 32px 8px 12px; }
+  body.ui-v2[data-section="apps"] .icon-badge{ width: 84px; height: 84px; }
+  body[data-section="apps"] .store-btn{ font-size: .7rem; padding: 7px 9px; }
+}
+body.ui-v2[data-section="apps"] .item-card{ aspect-ratio: auto; justify-content: flex-start; }
+body.ui-v2[data-section="apps"] .item-card h3{ flex: none; }

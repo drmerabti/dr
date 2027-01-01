@@ -15,7 +15,7 @@ const storeUrl = (t) => `https://apps.microsoft.com/detail/${STORE_ID}?hl=${t.st
 const badgeSrc = (t) => `https://get.microsoft.com/images/${t.badgeLoc}%20dark.svg`;
 
 // Bump when style.css / script.js / ads.js change, so browsers do not keep the old copy.
-const VER = "20270101e";
+const VER = "20270101g";
 // The real screenshots, one per step, and the white icon drawn in its circle.
 const HERO = { file: "hero", w: 560, h: 250 };
 const STEPS = [
@@ -138,7 +138,7 @@ ${alternates}
 <link rel="stylesheet" href="/shared/ads.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
+<body class="t-peek">
 
 <!-- The bar stays right-to-left in every language, so nothing moves when the language changes. -->
 <div class="topbar" dir="rtl">

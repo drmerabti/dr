@@ -14,26 +14,54 @@
 .sim-taskbar .lang{ position: absolute; right: 12px; left: auto; display: grid; font: 700 12px/1 'Segoe UI', 'Tajawal', sans-serif; color: #333; }
 .sim-taskbar .lang b{ grid-area: 1 / 1; text-align: right; }
 
-/* ---------- MeraUndo: a file is renamed, then Undo brings the old name back ---------- */
-.u-files{ left: 4%; top: 12%; width: 47%; }
-.u-files .row.sel{ animation: u-sel 10s infinite; }
-.u-old{ animation: u-old 10s infinite; }
-.u-new{ animation: u-new 10s infinite; }
-.u-hist{ left: 55%; top: 22%; width: 41%; animation: u-hist 10s infinite; }
-.u-item{ padding: 2.2cqw 2.4cqw 2.8cqw; display: grid; gap: 1cqw; justify-items: start; }
-.u-item b i{ font-style: normal; color: #1A6FD0; }
-.u-item small{ color: #666; font-size: 2.4cqw; }
-.u-item .swap{ margin-top: .6cqw; }
-.u-item .btn{ animation: u-btn 10s infinite; }
-.u-done{ color: #128a43; font-weight: 700; animation: u-done 10s infinite; }
-.u-cur{ animation: u-cur 10s ease-in-out infinite; }
-@keyframes u-sel{ 0%, 12%, 40%, 62%, 100%{ background: transparent; } 16%, 36%, 66%, 90%{ background: #CFE4FA; } }
-@keyframes u-old{ 0%, 22%, 66%, 100%{ opacity: 1; } 26%, 62%{ opacity: 0; } }
-@keyframes u-new{ 0%, 22%, 66%, 100%{ opacity: 0; } 26%, 62%{ opacity: 1; } }
-@keyframes u-hist{ 0%, 30%, 96%, 100%{ opacity: 0; transform: translateY(4%); } 35%, 92%{ opacity: 1; transform: none; } }
-@keyframes u-btn{ 0%, 56%{ opacity: 1; background: #fff; } 60%{ background: #B9D6F5; opacity: 1; } 64%, 100%{ opacity: 0; } }
-@keyframes u-done{ 0%, 62%{ opacity: 0; } 66%, 100%{ opacity: 1; } }
-@keyframes u-cur{ 0%, 10%{ left: 60%; top: 82%; } 16%, 40%{ left: 22%; top: 34%; } 54%, 74%{ left: 62%; top: 55%; } 100%{ left: 60%; top: 82%; } }
+/* ---------- a wallpaper of its own for each program ---------- */
+.t-undo .sim{ background:
+  radial-gradient(38% 30% at 78% 20%, #FFF1C4 0, rgba(255,241,196,0) 60%),
+  radial-gradient(90% 55% at 12% 108%, #1F6B55 0 52%, transparent 53%),
+  radial-gradient(80% 48% at 88% 110%, #2F8A67 0 55%, transparent 56%),
+  radial-gradient(70% 42% at 52% 112%, #56A97D 0 58%, transparent 59%),
+  linear-gradient(180deg, #7FB8EA, #CFE6F7 55%, #E9F3E4); }
+.t-lang .sim{ background:
+  radial-gradient(55% 40% at 15% 25%, rgba(120,255,214,.55), transparent 70%),
+  radial-gradient(60% 45% at 80% 15%, rgba(0,190,230,.6), transparent 70%),
+  radial-gradient(80% 60% at 60% 95%, rgba(20,60,120,.75), transparent 70%),
+  linear-gradient(160deg, #0B7F93, #0E4F6E 55%, #092B45); }
+.t-lens .sim{ background:
+  radial-gradient(26% 40% at 76% 30%, #FFD9A8 0 30%, rgba(255,190,150,.35) 45%, transparent 70%),
+  radial-gradient(100% 50% at 20% 112%, #3B1C6E 0 55%, transparent 56%),
+  radial-gradient(90% 45% at 90% 112%, #5A2A93 0 55%, transparent 56%),
+  linear-gradient(180deg, #5B3FA8, #A367C4 55%, #EF9DA6); }
+
+/* ---------- MeraUndo ---------- */
+.d-ico{ width: 17%; display: flex; flex-direction: column; align-items: center; gap: .8cqw; text-align: center; font: 600 2.35cqw/1.2 'Segoe UI', 'Inter', sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.75); }
+.d-ico svg{ width: 8.4cqw; height: 9.6cqw; filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.3)); }
+.u-trip{ left: 1%; top: 4%; }
+.u-budget{ left: 20%; top: 4%; animation: u-move 12s ease-in-out infinite; z-index: 2; }
+.u-song{ left: 1%; top: 35%; animation: u-drop 12s ease-in-out infinite; z-index: 2; }
+.u-tickets{ left: 20%; top: 35%; }
+.u-bin{ left: 1%; top: 66%; }
+.u-old{ animation: u-old 12s infinite; }
+.u-new{ animation: u-new 12s infinite; }
+.u-app{ position: absolute; left: 41%; top: 4%; width: 57%; padding-bottom: 1.6cqw; background: #F8F2F1; border-radius: 1.8cqw; overflow: hidden; box-shadow: 0 2cqw 5cqw rgba(10,30,55,.38); }
+.u-app img{ display: block; width: 100%; height: auto; }
+.u-row{ position: relative; margin: 1cqw 1.2cqw 0; }
+.u-row img{ border-radius: 1cqw; }
+.u-row.r-del{ animation: u-in-del 12s infinite; }
+.u-row.r-mov{ animation: u-in-mov 12s infinite; }
+.u-row.r-ren{ animation: u-in-ren 12s infinite; }
+.u-row.r-ren .b{ position: absolute; left: 0; top: 0; animation: u-undone 12s infinite; }
+.u-mark{ position: absolute; left: 76.8%; top: 30%; width: 13%; height: 40%; display: grid; place-items: center; background: #FEFCFC; color: #128a43; font: 700 1.85cqw 'Segoe UI', sans-serif; animation: u-undel 12s infinite; }
+.u-cur{ animation: u-cur 12s ease-in-out infinite; }
+@keyframes u-old{ 0%, 9%, 74%, 100%{ opacity: 1; } 11%, 72%{ opacity: 0; } }
+@keyframes u-new{ 0%, 9%, 74%, 100%{ opacity: 0; } 11%, 72%{ opacity: 1; } }
+@keyframes u-move{ 0%, 19%{ left: 20%; top: 4%; opacity: 1; transform: none; } 25%{ left: 20%; top: 35%; opacity: 1; transform: scale(.5); } 27%, 95%{ left: 20%; top: 35%; opacity: 0; transform: scale(.4); } 98%, 100%{ left: 20%; top: 4%; opacity: 1; transform: none; } }
+@keyframes u-drop{ 0%, 31%{ left: 1%; top: 35%; opacity: 1; transform: none; } 37%{ left: 1%; top: 66%; opacity: 1; transform: scale(.5); } 39%, 57%{ left: 1%; top: 66%; opacity: 0; transform: scale(.4); } 63%, 100%{ left: 1%; top: 35%; opacity: 1; transform: none; } }
+@keyframes u-in-ren{ 0%, 13%{ opacity: 0; transform: translateX(6%); } 17%, 93%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes u-in-mov{ 0%, 26%{ opacity: 0; transform: translateX(6%); } 30%, 93%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes u-in-del{ 0%, 38%{ opacity: 0; transform: translateX(6%); } 42%, 93%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes u-undel{ 0%, 56%{ opacity: 0; } 57%, 100%{ opacity: 1; } }
+@keyframes u-undone{ 0%, 71%{ opacity: 0; } 73%, 100%{ opacity: 1; } }
+@keyframes u-cur{ 0%, 44%{ left: 62%; top: 84%; } 53%, 60%{ left: 88%; top: 26%; } 68%, 78%{ left: 88%; top: 57%; } 92%, 100%{ left: 62%; top: 84%; } }
 
 /* ---------- MeraLang: words typed in the wrong layout turn into the right language ---------- */
 .l-doc{ left: 7%; top: 9%; width: 86%; height: 72%; }
@@ -51,27 +79,31 @@
 @keyframes l-right{ 0%, 53%{ opacity: 0; } 58%, 92%{ opacity: 1; } 96%, 100%{ opacity: 0; } }
 @keyframes l-in{ 0%, 53%, 96%, 100%{ opacity: 1; } 58%, 92%{ opacity: 0; } }
 
-/* ---------- MeraLens: one word, found inside Excel, PDF and Word files ---------- */
-.s-win{ left: 8%; top: 4%; width: 84%; height: 86%; }
-.s-win .win-bar{ padding-block: 1.1cqw; }
-.s-box{ display: flex; align-items: center; margin: 1.6cqw 2.4cqw .4cqw; padding: .8cqw 2.4cqw; background: #fff; border: 1px solid #D5D5DA; border-bottom: .6cqw solid #0067C0; border-radius: 1.2cqw; font-size: 3.6cqw; }
-.s-type{ display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: s-type 9s steps(6, end) infinite; }
-.s-caret{ width: .4cqw; height: 4.4cqw; background: #111; animation: s-blink 1s steps(1) infinite; }
-.s-res{ margin: .8cqw 2.4cqw 0; padding: .9cqw 2.2cqw; line-height: 1.25; border-radius: 1.4cqw; display: flex; align-items: center; gap: 2.4cqw; background: #fff; animation: s-res 9s infinite; }
-.s-res i{ width: 7cqw; height: 7cqw; flex: none; border-radius: 1.2cqw; display: grid; place-items: center; color: #fff; font: 700 2.5cqw 'Segoe UI', sans-serif; font-style: normal; }
-.s-res b{ display: block; font-size: 2.8cqw; }
-.s-res small{ display: block; font-size: 2.6cqw; color: #444; white-space: nowrap; }
-.s-res mark{ background: #FFD84D; color: inherit; }
-.s-res.r2{ animation-name: s-res2; }
-.s-res.r3{ animation-name: s-res3; }
-@keyframes s-type{ 0%, 10%{ width: 0; } 32%, 94%{ width: 3.4em; } 100%{ width: 0; } }
+/* MeraLang's own window opens after the fix */
+.t-lang .l-doc{ left: 3%; top: 5%; width: 74%; height: 62%; }
+.t-lang .l-page{ margin-inline: 5cqw; padding: 4cqw 3cqw; }
+.l-app{ left: 43%; top: 31%; width: 55%; height: auto; border-radius: 1.6cqw; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.45); animation: l-app 9s infinite; z-index: 2; }
+.l-cur{ animation: l-cur 9s ease-in-out infinite; }
+@keyframes l-app{ 0%, 66%{ opacity: 0; transform: translateY(8%) scale(.94); } 72%, 93%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes l-cur{ 0%, 55%{ left: 20%; top: 70%; } 65%{ left: 50%; top: 88%; } 80%, 100%{ left: 60%; top: 66%; } }
+
+/* ---------- MeraLens ---------- */
+.s-app{ position: absolute; left: 10%; top: 1.5%; width: 80%; aspect-ratio: 846 / 633; border-radius: 1.6cqw; overflow: hidden; box-shadow: 0 2cqw 5cqw rgba(20,5,45,.5); container-type: inline-size; }
+.s-app img{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-typing{ position: absolute; left: 3%; top: 7.4%; width: 40%; height: 4.4%; display: flex; align-items: center; background: #fff; font: 400 2.1cqw 'Segoe UI', sans-serif; color: #111; }
+.s-typing i{ width: .25cqw; height: 2.6cqw; background: #111; animation: s-blink 1s steps(1) infinite; }
+.s-type{ display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: s-type 10s steps(6, end) infinite; }
+.s-b{ animation: s-b 10s infinite; }
+.s-c{ animation: s-c 10s infinite; }
+.s-cur{ animation: s-cur 10s ease-in-out infinite; }
+@keyframes s-type{ 0%, 12%{ width: 0; } 30%, 100%{ width: 6.6cqw; } }
 @keyframes s-blink{ 50%{ opacity: 0; } }
-@keyframes s-res{ 0%, 34%{ opacity: 0; transform: translateY(12%); } 40%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
-@keyframes s-res2{ 0%, 40%{ opacity: 0; transform: translateY(12%); } 46%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
-@keyframes s-res3{ 0%, 46%{ opacity: 0; transform: translateY(12%); } 52%, 92%{ opacity: 1; transform: none; } 97%, 100%{ opacity: 0; } }
+@keyframes s-b{ 0%, 33%{ opacity: 0; } 37%, 95%{ opacity: 1; } 98%, 100%{ opacity: 0; } }
+@keyframes s-c{ 0%, 66%{ opacity: 0; } 68%, 95%{ opacity: 1; } 98%, 100%{ opacity: 0; } }
+@keyframes s-cur{ 0%{ left: 80%; top: 80%; } 10%, 40%{ left: 32%; top: 9%; } 60%, 74%{ left: 22%; top: 16%; } 100%{ left: 80%; top: 80%; } }
 
 /* with reduced motion the pictures show the finished result */
 @media (prefers-reduced-motion: reduce){
-  .u-new, .l-wrong, .l-in, .u-item .btn, .s-caret{ opacity: 0; }
-  .s-type{ width: 3.4em; }
+  .u-old, .l-wrong, .l-in, .s-typing i{ opacity: 0; }
+  .s-type{ width: 6.6cqw; }
 }
