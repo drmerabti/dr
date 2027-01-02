@@ -457,10 +457,10 @@ const CONTENT = {
       icon: '<img src="/images/apps/arpdf.png" alt="" width="104" height="104">' },
     { id: 'app-verbaexcel', title_ar: 'Verba for Excel', title_en: 'Verba for Excel', soon: true,
       desc_ar: 'كتابة الأرقام والمبالغ بالحروف في Excel.', desc_en: 'Numbers and amounts in words, in Excel.',
-      icon: '<img src="/images/apps/verbaexcel.png" alt="" width="104" height="104">' },
+      icon: '<img src="/images/apps/verbaexcel.webp" alt="" width="104" height="104" style="border-radius:22px">' },
     { id: 'app-verbaword', title_ar: 'Verba for Word', title_en: 'Verba for Word', soon: true,
       desc_ar: 'كتابة الأرقام والمبالغ بالحروف في Word.', desc_en: 'Numbers and amounts in words, in Word.',
-      icon: '<img src="/images/apps/verbaword.png" alt="" width="104" height="104">' },
+      icon: '<img src="/images/apps/verbaword.webp" alt="" width="104" height="104" style="border-radius:22px">' },
   ],
   /* ============ الأدوات ============
      كل عنصر هنا = أداة قائمة بذاتها لها مجلدها ورابطها الخاص.
