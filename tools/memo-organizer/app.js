@@ -626,7 +626,7 @@
   els.paymentCancelBtn.addEventListener('click', () => els.paymentModalOverlay.classList.add('hidden'));
   els.paymentModalOverlay.addEventListener('click', (e) => { if (e.target === els.paymentModalOverlay) els.paymentModalOverlay.classList.add('hidden'); });
   els.payNowBtn.addEventListener('click', () => {
-    // Placeholder: real Chargily checkout will be wired here later.
+    // Placeholder: real checkout will be wired here later.
     // Once payment succeeds, call exportPdf() when requestedFormat === 'pdf',
     // or the future exportWord() when requestedFormat === 'word', then set unlocked = true.
     alert(lang === 'ar' ? 'لم تُفعَّل بوابة الدفع بعد — قريبًا.' : lang === 'fr' ? 'Le paiement sera bientôt disponible.' : 'Payment is coming soon.');
@@ -659,7 +659,7 @@
     renderCurrentSpread(); // restore the on-screen spread after using the left sheet for export rendering
   }
   // NOTE: exportPdf() is intentionally not yet wired to a button — it will
-  // be called after a successful Chargily payment confirmation (next phase).
+  // be called after a successful payment confirmation (next phase).
 
   /* ================= i18n apply ================= */
   function applyLanguage() {
