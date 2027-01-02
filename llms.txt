@@ -43,11 +43,6 @@
 
 - [MeraPeek: معاينة محتوى المجلد دون فتحه، مجاني](https://merabti.com/apps/merapeek/) (English: https://merabti.com/apps/merapeek/en/)
 
-## تطبيقات النصوص (تتطلب تسجيل الدخول)
-
-- [كاشف النص الآلي](https://merabti.com/tools/ai-detector/)
-- [تحويل النص من آلي إلى بشري](https://merabti.com/tools/humanizer/)
-
 ## الكتب المتاحة (عربية)
 
 - [الملخص الشامل لبكالوريا الرياضيات](https://merabti.com/books/bac-math-summary/)
