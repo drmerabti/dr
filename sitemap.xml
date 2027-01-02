@@ -51,6 +51,96 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://merabti.com/apps/meraundo/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meraundo/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meraundo/fr/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meraundo/de/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meraundo/es/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meraundo/pt/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/fr/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/de/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/es/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralang/pt/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/fr/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/de/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/es/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/apps/meralens/pt/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://merabti.com/lessons</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
@@ -313,6 +403,11 @@
   <url>
     <loc>https://merabti.com/eng-books</loc>
     <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://merabti.com/AR-books</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
